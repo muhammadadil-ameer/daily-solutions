@@ -12,7 +12,9 @@ export type PdfAction =
   | "rotate"
   | "extract"
   | "delete"
-  | "reorder";
+  | "reorder"
+  | "page-numbers"
+  | "watermark";
 
 export type MediaFormat =
   | "mp3"
@@ -53,6 +55,7 @@ export type ToolWidget =
   | { type: "media"; from?: MediaFormat; to?: MediaFormat }
   | { type: "video-compress"; targetMB?: number }
   | { type: "media-trim"; kind: "video" | "audio" }
+  | { type: "video-mute" }
   | { type: "health"; calc?: HealthCalc; hub?: boolean };
 
 export interface Faq {

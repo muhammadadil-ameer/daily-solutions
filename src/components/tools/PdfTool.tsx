@@ -36,6 +36,8 @@ const actions: { id: PdfAction; label: string }[] = [
   { id: "extract", label: "Extract Pages" },
   { id: "delete", label: "Delete Pages" },
   { id: "reorder", label: "Reorder Pages" },
+  { id: "page-numbers", label: "Page Numbers" },
+  { id: "watermark", label: "Watermark" },
 ];
 
 const userMessage = (e: unknown) =>
@@ -53,7 +55,12 @@ export default function PdfTool({ action = "compress", targetKB, toolkit = false
         </div>
       )}
       <Panel key={current} action={current} targetKB={current === action ? targetKB : undefined} />
-      {toolkit && <Notice>Coming later: PDF to Word, Word to PDF and PDF to Excel.</Notice>}
+      {toolkit && (
+        <Notice>
+          Every task here runs in your browser, so your PDFs are never uploaded. Converting to Word or Excel is
+          not offered, because doing it well needs a server and the browser-only versions lose the layout.
+        </Notice>
+      )}
     </div>
   );
 }
@@ -80,6 +87,10 @@ function Panel({ action, targetKB }: { action: PdfAction; targetKB?: number }) {
       return <PagesPanel mode="delete" />;
     case "reorder":
       return <ReorderPanel />;
+    case "page-numbers":
+      return <PageNumbersPanel />;
+    case "watermark":
+      return <WatermarkPanel />;
   }
 }
 
@@ -937,6 +948,279 @@ function ImagesToPdfPanel() {
           <p className="text-ink">PDF ready · {images.length} page{images.length === 1 ? "" : "s"} · {formatBytes(result.size)}</p>
           <DownloadButton blob={result} name="images.pdf" tool="images-to-pdf" />
         </section>
+      )}
+    </div>
+  );
+}
+
+/* ---------- page numbers ---------- */
+
+type NumberPosition = "bottom-center" | "bottom-right" | "bottom-left" | "top-center" | "top-right";
+type NumberFormat = "n" | "n-of-m" | "page-n-of-m";
+
+function PageNumbersPanel() {
+  const s = useSinglePdf("pdf-page-numbers");
+  const [position, setPosition] = useState<NumberPosition>("bottom-center");
+  const [format, setFormat] = useState<NumberFormat>("n");
+  const [start, setStart] = useState("1");
+  const [skipFirst, setSkipFirst] = useState(false);
+  const [result, setResult] = useState<Blob | null>(null);
+
+  async function run() {
+    if (!s.file) return;
+    s.setError("");
+    setResult(null);
+    const first = Number(start);
+    if (!Number.isInteger(first) || first < 0) return s.setError("Start number must be a whole number.");
+    try {
+      s.setBusy(true);
+      const { StandardFonts, rgb } = await loadPdfLib();
+      const doc = await openPdf(s.file);
+      const font = await doc.embedFont(StandardFonts.Helvetica);
+      const pages = doc.getPages();
+      const numbered = skipFirst ? pages.length - 1 : pages.length;
+      const size = 11;
+      const margin = 28;
+
+      pages.forEach((page, i) => {
+        if (skipFirst && i === 0) return;
+        const n = first + (skipFirst ? i - 1 : i);
+        const text =
+          format === "n" ? String(n) : format === "n-of-m" ? `${n} of ${numbered}` : `Page ${n} of ${numbered}`;
+        const { width, height } = page.getSize();
+        const textWidth = font.widthOfTextAtSize(text, size);
+        const x =
+          position.endsWith("left") ? margin : position.endsWith("right") ? width - margin - textWidth : (width - textWidth) / 2;
+        const y = position.startsWith("top") ? height - margin - size : margin;
+        page.drawText(text, { x, y, size, font, color: rgb(0.25, 0.25, 0.25) });
+      });
+
+      setResult(pdfBlob(await doc.save()));
+      track("conversion_complete", { tool: "pdf-page-numbers" });
+    } catch (e) {
+      s.setError(userMessage(e));
+    } finally {
+      s.setBusy(false);
+    }
+  }
+
+  if (!s.file)
+    return (
+      <div className="space-y-4">
+        <PdfDrop onFiles={s.load} busy={s.busy} />
+        <ErrorMessage>{s.error}</ErrorMessage>
+      </div>
+    );
+
+  return (
+    <div className="space-y-5">
+      <FileBar file={s.file} pages={s.pages} onReset={() => { s.reset(); setResult(null); }} />
+      <div>
+        <p className="field-label">Position</p>
+        <Segmented
+          label="Position"
+          value={position}
+          onChange={setPosition}
+          options={[
+            { id: "bottom-center", label: "Bottom centre" },
+            { id: "bottom-right", label: "Bottom right" },
+            { id: "bottom-left", label: "Bottom left" },
+            { id: "top-center", label: "Top centre" },
+            { id: "top-right", label: "Top right" },
+          ]}
+        />
+      </div>
+      <div>
+        <p className="field-label">Style</p>
+        <Segmented
+          label="Style"
+          value={format}
+          onChange={setFormat}
+          options={[
+            { id: "n", label: "1" },
+            { id: "n-of-m", label: "1 of 10" },
+            { id: "page-n-of-m", label: "Page 1 of 10" },
+          ]}
+        />
+      </div>
+      <div className="flex flex-wrap items-end gap-4">
+        <div>
+          <label htmlFor="start-at" className="field-label">
+            Start at
+          </label>
+          <input
+            id="start-at"
+            type="number"
+            min={0}
+            inputMode="numeric"
+            className="input max-w-[8rem]"
+            value={start}
+            onChange={(e) => setStart(e.target.value)}
+          />
+        </div>
+        <label className="flex min-h-11 items-center gap-2 text-sm text-ink">
+          <input type="checkbox" className="size-4" checked={skipFirst} onChange={(e) => setSkipFirst(e.target.checked)} />
+          Skip the first page (cover)
+        </label>
+      </div>
+      <button type="button" className="btn btn-primary w-full sm:w-auto" disabled={s.busy} onClick={run}>
+        {s.busy ? "Adding…" : "Add Page Numbers"}
+      </button>
+      <ErrorMessage>{s.error}</ErrorMessage>
+      {result && (
+        <div className="space-y-4 rounded-2xl border border-line p-4">
+          <dl className="grid grid-cols-2 gap-3">
+            <Stat label="Pages" value={s.pages} />
+            <Stat label="Size" value={formatBytes(result.size)} />
+          </dl>
+          <button
+            type="button"
+            className="btn btn-primary w-full sm:w-auto"
+            onClick={() => downloadBlob(result, `${sanitizeBaseName(s.file!.name)}-numbered.pdf`)}
+          >
+            <DownloadIcon width={18} height={18} /> Download PDF
+          </button>
+        </div>
+      )}
+    </div>
+  );
+}
+
+/* ---------- watermark ---------- */
+
+function WatermarkPanel() {
+  const s = useSinglePdf("pdf-watermark");
+  const [text, setText] = useState("CONFIDENTIAL");
+  const [layout, setLayout] = useState<"diagonal" | "horizontal">("diagonal");
+  const [strength, setStrength] = useState<"light" | "medium" | "strong">("medium");
+  const [result, setResult] = useState<Blob | null>(null);
+
+  const opacityOf = { light: 0.08, medium: 0.16, strong: 0.28 } as const;
+
+  async function run() {
+    if (!s.file) return;
+    const label = text.trim();
+    if (!label) return s.setError("Enter the text to stamp on each page.");
+    s.setError("");
+    setResult(null);
+    try {
+      s.setBusy(true);
+      const { StandardFonts, rgb, degrees } = await loadPdfLib();
+      const doc = await openPdf(s.file);
+      const font = await doc.embedFont(StandardFonts.HelveticaBold);
+      const opacity = opacityOf[strength];
+
+      for (const page of doc.getPages()) {
+        const { width, height } = page.getSize();
+        // Scale the text to about 70% of the page so it reads without covering the whole layout.
+        const target = width * 0.7;
+        const size = Math.max(12, (target / font.widthOfTextAtSize(label, 100)) * 100);
+        const textWidth = font.widthOfTextAtSize(label, size);
+
+        if (layout === "horizontal") {
+          page.drawText(label, {
+            x: (width - textWidth) / 2,
+            y: (height - size) / 2,
+            size,
+            font,
+            color: rgb(0.45, 0.45, 0.45),
+            opacity,
+          });
+        } else {
+          // Rotating about the text origin, so step back along the 45° line to land centred.
+          const rad = Math.PI / 4;
+          page.drawText(label, {
+            x: width / 2 - (textWidth / 2) * Math.cos(rad),
+            y: height / 2 - (textWidth / 2) * Math.sin(rad),
+            size,
+            font,
+            color: rgb(0.45, 0.45, 0.45),
+            opacity,
+            rotate: degrees(45),
+          });
+        }
+      }
+
+      setResult(pdfBlob(await doc.save()));
+      track("conversion_complete", { tool: "pdf-watermark" });
+    } catch (e) {
+      s.setError(userMessage(e));
+    } finally {
+      s.setBusy(false);
+    }
+  }
+
+  if (!s.file)
+    return (
+      <div className="space-y-4">
+        <PdfDrop onFiles={s.load} busy={s.busy} />
+        <ErrorMessage>{s.error}</ErrorMessage>
+      </div>
+    );
+
+  return (
+    <div className="space-y-5">
+      <FileBar file={s.file} pages={s.pages} onReset={() => { s.reset(); setResult(null); }} />
+      <div>
+        <label htmlFor="wm-text" className="field-label">
+          Watermark text
+        </label>
+        <input
+          id="wm-text"
+          type="text"
+          maxLength={40}
+          className="input"
+          value={text}
+          onChange={(e) => setText(e.target.value)}
+          placeholder="CONFIDENTIAL"
+        />
+      </div>
+      <div>
+        <p className="field-label">Layout</p>
+        <Segmented
+          label="Layout"
+          value={layout}
+          onChange={setLayout}
+          options={[
+            { id: "diagonal", label: "Diagonal" },
+            { id: "horizontal", label: "Across the middle" },
+          ]}
+        />
+      </div>
+      <div>
+        <p className="field-label">Strength</p>
+        <Segmented
+          label="Strength"
+          value={strength}
+          onChange={setStrength}
+          options={[
+            { id: "light", label: "Light" },
+            { id: "medium", label: "Medium" },
+            { id: "strong", label: "Strong" },
+          ]}
+        />
+        <p className="mt-1.5 text-xs text-muted">
+          The stamp sits over the page, so the text underneath stays selectable and searchable.
+        </p>
+      </div>
+      <button type="button" className="btn btn-primary w-full sm:w-auto" disabled={s.busy} onClick={run}>
+        {s.busy ? "Stamping…" : "Add Watermark"}
+      </button>
+      <ErrorMessage>{s.error}</ErrorMessage>
+      {result && (
+        <div className="space-y-4 rounded-2xl border border-line p-4">
+          <dl className="grid grid-cols-2 gap-3">
+            <Stat label="Pages stamped" value={s.pages} />
+            <Stat label="Size" value={formatBytes(result.size)} />
+          </dl>
+          <button
+            type="button"
+            className="btn btn-primary w-full sm:w-auto"
+            onClick={() => downloadBlob(result, `${sanitizeBaseName(s.file!.name)}-watermarked.pdf`)}
+          >
+            <DownloadIcon width={18} height={18} /> Download PDF
+          </button>
+        </div>
       )}
     </div>
   );

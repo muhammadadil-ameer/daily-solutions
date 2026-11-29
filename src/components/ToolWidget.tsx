@@ -117,6 +117,7 @@ const ImageResizer = dynamic(() => import("./tools/ImageResizer"), { ssr: false,
 const PdfTool = dynamic(() => import("./tools/PdfTool"), { ssr: false, loading: () => <Loading /> });
 const MediaConverter = dynamic(() => import("./tools/MediaConverter"), { ssr: false, loading: () => <Loading /> });
 const MediaTrimmer = dynamic(() => import("./tools/MediaTrimmer"), { ssr: false, loading: () => <Loading /> });
+const VideoMuter = dynamic(() => import("./tools/VideoMuter"), { ssr: false, loading: () => <Loading /> });
 const VideoCompressor = dynamic(() => import("./tools/VideoCompressor"), { ssr: false, loading: () => <Loading /> });
 
 
@@ -137,6 +138,8 @@ export function ToolWidget({ widget }: { widget: Widget }) {
       return <MediaConverter from={widget.from} to={widget.to} />;
     case "media-trim":
       return <MediaTrimmer kind={widget.kind} />;
+    case "video-mute":
+      return <VideoMuter />;
     case "video-compress":
       return <VideoCompressor targetMB={widget.targetMB} />;
     case "health":

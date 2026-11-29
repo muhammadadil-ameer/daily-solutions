@@ -9,6 +9,7 @@ import { kbTools } from "./kb";
 import { gapImageTools } from "./gap-image";
 import { gapPdfTools } from "./gap-pdf";
 import { gapMediaTools } from "./gap-media";
+import { officeTools } from "./office";
 import { trimTools } from "./trim";
 import { videoTools } from "./video";
 import { deviceExtras } from "./extras-devices";
@@ -29,6 +30,7 @@ const baseTools: Tool[] = [
   ...gapMediaTools,
   ...videoTools,
   ...trimTools,
+  ...officeTools,
   ...healthTools,
 ];
 

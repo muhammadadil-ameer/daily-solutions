@@ -23,6 +23,8 @@ export function toolFacts(tool: Tool): string[] {
     facts.push("Images up to 50 MB", "Set exact pixel sizes or a target size in KB");
   } else if (w.type === "video-compress") {
     facts.push("Videos up to 500 MB", "Set a target size in MB or pick a compression level");
+  } else if (w.type === "video-mute") {
+    facts.push("Videos up to 500 MB", "The picture is copied, not re-encoded, so quality is unchanged");
   } else if (w.type === "media-trim") {
     facts.push(
       w.kind === "video" ? "Videos up to 500 MB" : "Audio files up to 500 MB",
@@ -34,6 +36,8 @@ export function toolFacts(tool: Tool): string[] {
     facts.push("Audio and video files up to 500 MB", "One file at a time; no length limit");
   } else if (w.type === "pdf") {
     facts.push(w.action === "images-to-pdf" ? "Images up to 50 MB each" : "PDFs up to 100 MB, no page limit");
+    if (w.action === "page-numbers") facts.push("Choose the position and style, skip the cover, start from any number");
+    if (w.action === "watermark") facts.push("Text stamped on every page; the text underneath stays searchable");
   }
 
   return facts;
