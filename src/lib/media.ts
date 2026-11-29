@@ -179,3 +179,11 @@ export function trimArgs(input: string, output: string, o: TrimOptions): string[
     output,
   ];
 }
+
+/**
+ * FFmpeg arguments for dropping the audio track. The video is copied, not re-encoded, so this is
+ * instant whatever the length and the picture is bit-for-bit the original.
+ */
+export function muteVideoArgs(input: string, output: string): string[] {
+  return ["-i", input, "-c:v", "copy", "-an", "-movflags", "+faststart", output];
+}
