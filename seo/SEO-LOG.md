@@ -90,6 +90,23 @@ Gap backlog (from 2026-10-27 analysis; remove items once a page exists):
 
 ## Runs
 
+- 2026-11-29 (later) — Cleared every outstanding issue on the site.
+  Next.js 16.4.3 -> 16.4.6 (patch, not semver-major) plus `npm audit fix` for the dev dependencies
+  (@typescript-eslint/*, minimatch). npm audit went from 8 moderate to **0 vulnerabilities**. The seven
+  Next advisories covered `use cache`/unstable_cache leaks, an Edge-runtime HttpOnly cookie header, an
+  SVG bypass in image optimization and cache poisoning - none of which this static, client-side site
+  exercises, but they are gone now. The SecurityFatalError that had been interrupting builds was the
+  advisory check in the old version and no longer occurs.
+  Scoped a webpack ignoreWarnings rule to @jsquash/avif's multithreaded worker, whose computed worker
+  path webpack cannot trace. Rule is limited to that one file so real warnings still surface.
+  One build warning is left on purpose: "Circular dependency between chunks with runtime". madge reports
+  **no circular dependency in src**, so this is webpack's own chunk graph inside Next's output, with no
+  effect on the site. Silencing Next's own build diagnostics would hide future real ones.
+  Full audit of all 94 built pages - titles, descriptions, h1 count, canonicals, alt text, og/twitter tags,
+  html lang, viewport, broken internal links, JSON-LD validity, duplicate titles/descriptions,
+  vercel.app leaks: **zero issues**. (An earlier run flagged mp3-cutter's title at 62 chars; that was the
+  audit script counting `&amp;` rather than `&` - the real title is 57.)
+
 - 2026-11-29 — Indexing check and push. The Pages report is stale: it still reads 83 not indexed / 5 indexed,
   "Last update 11/23", i.e. from before any of the fixes. Checked everything live instead.
   Technical state is clean: no X-Robots-Tag on any live URL, robots.txt allows all, every page 200,
