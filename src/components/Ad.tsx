@@ -18,9 +18,9 @@ const CLIENT = "ca-pub-2235440105254747";
 
 /** Reserved heights, chosen to match the ad sizes AdSense actually serves at these widths. */
 const SLOTS = {
-  "tool-top": { id: "1972252634", className: "h-[100px]" },
-  "article-middle": { id: "8498519576", className: "h-[280px]" },
-  "tool-bottom": { id: "2667608399", className: "h-[280px]" },
+  "tool-top": { id: "1972252634", height: 100 },
+  "article-middle": { id: "8498519576", height: 280 },
+  "tool-bottom": { id: "2667608399", height: 280 },
 } as const;
 
 export type AdPlacement = keyof typeof SLOTS;
@@ -46,11 +46,17 @@ export function Ad({ placement, className = "" }: { placement: AdPlacement; clas
     // assistive tech is itself the failure Lighthouse reports. Labelled as an aside instead, so screen
     // reader users can skip it knowingly rather than tab into something that claims not to exist.
     <aside className={`not-prose mx-auto w-full max-w-3xl ${className}`} aria-label="Advertisement">
+      {/*
+        The size is an inline style, not a class: when a responsive ad fills, AdSense writes its own
+        inline height onto this element, and an inline rule beats a stylesheet class. Declaring the size
+        inline is also what tells AdSense to request an ad of exactly this size instead of picking one.
+        data-full-width-responsive is left off for the same reason - it lets the unit resize on mobile.
+      */}
       <ins
-        className={`adsbygoogle block w-full ${slot.className}`}
+        className="adsbygoogle"
+        style={{ display: "block", width: "100%", height: slot.height }}
         data-ad-client={CLIENT}
         data-ad-slot={slot.id}
-        data-full-width-responsive="true"
       />
     </aside>
   );
