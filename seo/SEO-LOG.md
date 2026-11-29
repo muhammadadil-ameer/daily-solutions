@@ -90,6 +90,17 @@ Gap backlog (from 2026-10-27 analysis; remove items once a page exists):
 
 ## Runs
 
+- 2026-11-29 (evening) — Replaced AdSense Auto ads with fixed, space-reserved units, to kill the CLS.
+  Proof it was the ads: on production the whole BODY shifted once, 0.4842 at 2387ms, with two injected
+  ad units on the page; the same build served locally, without ads, measured CLS 0.0008.
+  Created three display units in AdSense (pub-2235440105254747): Tool top 1972252634, Article middle
+  8498519576, Tool bottom 2667608399. New <Ad> component gives each <ins> an explicit height (100px for
+  the banner, 280px for the two rectangles) rather than only sizing a wrapper - AdSense reads the element's
+  own size, so a fixed height makes it request that size instead of picking one and resizing afterwards.
+  Placed below the tool, mid-article and after the FAQ. Never above the tool: people arrive to use the tool.
+  Order matters and was deliberate: manual units ship and are confirmed serving BEFORE Auto ads is switched
+  off, so the site is never left without ads.
+
 - 2026-11-29 (later still) — Three more tools, chosen from where Search Console says the site already ranks:
   the PDF category holds the best positions (/pdf-tools/ 4.2, /split-pdf/ 5.1, /merge-pdf/ 7.1).
   New: /add-page-numbers-to-pdf/, /watermark-pdf/ (both pdf-lib, no new dependency) and
