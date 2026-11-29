@@ -3,6 +3,7 @@ import { categoryHref, getCategory, relatedTools, similarTools, toolHref, toolsI
 import { toolFacts } from "@/lib/facts";
 import { absoluteUrl, seoPath, site } from "@/lib/site";
 import type { Tool } from "@/lib/types";
+import { Ad } from "./Ad";
 import { Breadcrumbs, categoryCrumb, FaqList, HealthDisclaimer, JsonLd, ToolGrid } from "./Blocks";
 import { ArrowRight, CheckIcon } from "./Icons";
 import { ToolWidget } from "./ToolWidget";
@@ -52,6 +53,8 @@ export function ToolPage({ tool }: { tool: Tool }) {
             <HealthDisclaimer />
           </div>
         )}
+
+        <Ad placement="tool-top" className="mt-6" />
 
         <div className="mt-6 grid gap-12 lg:grid-cols-[minmax(0,1fr)_280px]">
           <article className="prose-tool min-w-0">
@@ -132,10 +135,14 @@ export function ToolPage({ tool }: { tool: Tool }) {
               </section>
             )}
 
+            <Ad placement="article-middle" className="my-10" />
+
             <section>
               <h2>Frequently asked questions</h2>
               <FaqList faqs={tool.faqs} />
             </section>
+
+            <Ad placement="tool-bottom" className="mt-10" />
           </article>
 
           <aside className="space-y-6 lg:sticky lg:top-20 lg:self-start">
