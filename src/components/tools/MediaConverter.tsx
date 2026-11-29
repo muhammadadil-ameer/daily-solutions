@@ -123,7 +123,7 @@ export default function MediaConverter({ from, to = "mp3" }: { from?: MediaForma
           onFiles={pick}
           title={from ? `Drag & drop your ${mediaLabel[from]} file here` : "Drag & drop your audio or video file here"}
           buttonLabel="Choose File"
-          hint="MP3, WAV, M4A, AAC, OGG, FLAC, MP4, MOV, AVI, WebM, MKV · up to 500 MB · converted in your browser"
+          hint="Audio and video files up to 500 MB · converted in your browser"
         />
         <ErrorMessage>{error}</ErrorMessage>
       </div>

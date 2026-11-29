@@ -90,6 +90,37 @@ Gap backlog (from 2026-10-27 analysis; remove items once a page exists):
 
 ## Runs
 
+- 2026-11-29 (later) — Cleared every outstanding issue on the site.
+  Next.js 16.4.3 -> 16.4.6 (patch, not semver-major) plus `npm audit fix` for the dev dependencies
+  (@typescript-eslint/*, minimatch). npm audit went from 8 moderate to **0 vulnerabilities**. The seven
+  Next advisories covered `use cache`/unstable_cache leaks, an Edge-runtime HttpOnly cookie header, an
+  SVG bypass in image optimization and cache poisoning - none of which this static, client-side site
+  exercises, but they are gone now. The SecurityFatalError that had been interrupting builds was the
+  advisory check in the old version and no longer occurs.
+  Scoped a webpack ignoreWarnings rule to @jsquash/avif's multithreaded worker, whose computed worker
+  path webpack cannot trace. Rule is limited to that one file so real warnings still surface.
+  One build warning is left on purpose: "Circular dependency between chunks with runtime". madge reports
+  **no circular dependency in src**, so this is webpack's own chunk graph inside Next's output, with no
+  effect on the site. Silencing Next's own build diagnostics would hide future real ones.
+  CLS fix. PageSpeed (mobile, /compress-image/): Performance 71, **Accessibility 100, Best Practices 100,
+  SEO 100**, TBT 0 ms - but **CLS 0.313**, well past Google's 0.1 "good" threshold. Cause: the dynamic-import
+  placeholder was a flat h-64 (256px) while the dropzone every tool opens with renders at ~300-332px, so
+  everything below the widget jumped ~76px when the chunk landed. ImageConverter was far worse - it keeps its
+  format controls and Convert button on screen before any file is added, so that jump was +238px desktop /
+  +324px mobile.
+  The placeholder now mirrors the real dropzone's box (same padding, border, gap, typography) so it matches at
+  any width instead of one, and for image converters it is built from the page's own target format, since that
+  decides whether the quality slider (jpg/webp/avif) and the transparency/encoding notice (jpg/bmp/avif) are
+  there. Measured with headless Chrome at 412px and 1280px across 14 tool pages: every shift is now between
+  -10px and +16px. Also shortened MediaConverter's dropzone hint, which listed 11 formats and wrapped to four
+  lines on mobile.
+  Re-tested after the refactor: /jpg-to-png/, /heic-to-jpg/ and /compress-image/ all convert and offer a
+  download (compress-image: 8.0 KB -> 3.5 KB, 56%).
+  Full audit of all 94 built pages - titles, descriptions, h1 count, canonicals, alt text, og/twitter tags,
+  html lang, viewport, broken internal links, JSON-LD validity, duplicate titles/descriptions,
+  vercel.app leaks: **zero issues**. (An earlier run flagged mp3-cutter's title at 62 chars; that was the
+  audit script counting `&amp;` rather than `&` - the real title is 57.)
+
 - 2026-11-29 — Indexing check and push. The Pages report is stale: it still reads 83 not indexed / 5 indexed,
   "Last update 11/23", i.e. from before any of the fixes. Checked everything live instead.
   Technical state is clean: no X-Robots-Tag on any live URL, robots.txt allows all, every page 200,

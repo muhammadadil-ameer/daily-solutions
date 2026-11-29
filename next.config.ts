@@ -26,6 +26,16 @@ const siteRedirects = [
 const nextConfig: NextConfig = {
   trailingSlash: true,
   poweredByHeader: false,
+  webpack(config) {
+    // @jsquash/avif's multithreaded encoder loads its worker through a computed path, which webpack
+    // cannot trace statically. The warning is from inside that dependency, the AVIF encoder works, and
+    // the rule is scoped to that one file so genuine warnings elsewhere still surface.
+    config.ignoreWarnings = [
+      ...(config.ignoreWarnings ?? []),
+      { module: /@jsquash\/avif[\\/]codec[\\/]enc[\\/]avif_enc_mt\.worker\.mjs$/ },
+    ];
+    return config;
+  },
   async headers() {
     return [
       { source: "/:path*", headers: securityHeaders },
