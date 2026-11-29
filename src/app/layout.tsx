@@ -39,7 +39,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           crossOrigin="anonymous"
         />
       </head>
-      <body className="flex min-h-dvh flex-col">
+      {/*
+        min-h-svh, not min-h-dvh: dvh tracks the *dynamic* viewport, which changes the moment a mobile
+        browser hides or shows its address bar. That resized the body mid-load and moved everything in it,
+        which PageSpeed attributed to `body.flex` at a layout shift score of 0.290 - the whole of this
+        page's CLS. svh is the viewport with the browser UI showing, so it never changes.
+      */}
+      <body className="flex min-h-svh flex-col">
         <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded-lg focus:bg-white focus:px-3 focus:py-2">
           Skip to content
         </a>
