@@ -42,13 +42,16 @@ export function Ad({ placement, className = "" }: { placement: AdPlacement; clas
   }, []);
 
   return (
-    <div className={`not-prose mx-auto w-full max-w-3xl ${className}`} aria-hidden="true">
+    // Not aria-hidden: AdSense drops a focusable iframe in here, and hiding a focusable element from
+    // assistive tech is itself the failure Lighthouse reports. Labelled as an aside instead, so screen
+    // reader users can skip it knowingly rather than tab into something that claims not to exist.
+    <aside className={`not-prose mx-auto w-full max-w-3xl ${className}`} aria-label="Advertisement">
       <ins
         className={`adsbygoogle block w-full ${slot.className}`}
         data-ad-client={CLIENT}
         data-ad-slot={slot.id}
         data-full-width-responsive="true"
       />
-    </div>
+    </aside>
   );
 }
