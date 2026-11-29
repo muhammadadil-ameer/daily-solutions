@@ -90,6 +90,25 @@ Gap backlog (from 2026-10-27 analysis; remove items once a page exists):
 
 ## Runs
 
+- 2026-11-29 — Indexing check and push. The Pages report is stale: it still reads 83 not indexed / 5 indexed,
+  "Last update 11/23", i.e. from before any of the fixes. Checked everything live instead.
+  Technical state is clean: no X-Robots-Tag on any live URL, robots.txt allows all, every page 200,
+  sitemap served as application/xml, and dailysolutions.vercel.app returns a 308 permanent redirect to
+  dailysolution.org (verified in the browser's network panel - WebFetch had reported "302", which was its own
+  rendering of the 3xx and wrong; nothing needed changing in Vercel, where only www has a redirect and the
+  .vercel.app host is a plain production domain).
+  Why the canonical is still wrong on /compress-image/: Google's last crawl of it was Nov 26 11:43, and the
+  broad vercel redirect (de5cd8b) was committed Nov 26 12:08 - 25 minutes later. Google has not looked since.
+  The real mechanism behind slow indexing is crawl rate. Last crawl of the 5 reported-indexed pages:
+  homepage Nov 23, /pdf-tools/ Nov 10, /webp-to-pdf/ Nov 3, /m4a-to-mp3/ Oct 30, /privacy/ Oct 30.
+  Google visits this domain rarely, so every change takes a week or more to be seen.
+  Note: /heic-to-webp/ inspects as "Page is indexed" although the report counts only 5 - more pages are
+  indexed than the report admits; the count will catch up.
+  Actions: sitemap resubmitted (submitted Nov 29; Google last read it Nov 26). Requested indexing for 10 URLs,
+  no quota error: /resize-image-512x512/, /compress-image/, /compress-jpg/, /mov-to-mp3/, /mov-to-gif/,
+  /mkv-to-mp4/, /jpg-to-webp/, /m4a-to-wav/, /heic-to-webp/, /aac-to-mp3/ - the new page, one of the
+  duplicate-canonical cluster to force a recrawl, and the eight whose content changed on 11/28.
+
 - 2026-11-28 — Diagnosed the "no traffic" question against Search Console, then wrote content from the answer.
   Findings (29 days): 690 impressions, 5 clicks, average position 37, 151 queries. Not an indexing bug —
   the redirect fix is live (dailysolutions.vercel.app now 308s to dailysolution.org) and Google's own live
