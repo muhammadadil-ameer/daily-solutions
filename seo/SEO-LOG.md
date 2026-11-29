@@ -90,6 +90,18 @@ Gap backlog (from 2026-10-27 analysis; remove items once a page exists):
 
 ## Runs
 
+- 2026-11-29 (later still) — Three more tools, chosen from where Search Console says the site already ranks:
+  the PDF category holds the best positions (/pdf-tools/ 4.2, /split-pdf/ 5.1, /merge-pdf/ 7.1).
+  New: /add-page-numbers-to-pdf/, /watermark-pdf/ (both pdf-lib, no new dependency) and
+  /remove-audio-from-video/ (FFmpeg already on the site; the video stream is copied, not re-encoded).
+  Deliberately not built: PDF to Word / Word to PDF, PDF unlock and PDF password. The first two cannot be
+  done well in a browser and the last two need decryption pdf-lib does not do; shipping weak versions of
+  high-volume keywords would cost more in bounces than it earns. The PDF toolkit's notice used to promise
+  "Coming later: PDF to Word, Word to PDF and PDF to Excel" - replaced with what is actually true.
+  Verified by extracting the output PDFs: page numbers render as real text 1-5 on the right pages, and
+  CONFIDENTIAL is stamped on all five pages with the underlying text still extractable.
+  Sitemap 94 -> 97 URLs. Audit of all 97 pages: zero issues.
+
 - 2026-11-29 (later) — Cleared every outstanding issue on the site.
   Next.js 16.4.3 -> 16.4.6 (patch, not semver-major) plus `npm audit fix` for the dev dependencies
   (@typescript-eslint/*, minimatch). npm audit went from 8 moderate to **0 vulnerabilities**. The seven
