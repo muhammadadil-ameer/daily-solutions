@@ -4,57 +4,209 @@ function inches(px: number, dpi: number) {
   return Number((px / dpi).toFixed(2)).toString();
 }
 
-function squarePage(size: number, uses: string[], extra: string, metaUse: string, kb: number): Tool {
-  return {
-    slug: `resize-image-${size}x${size}`,
-    category: "image",
-    name: `Resize Image to ${size}×${size}`,
-    h1: `Resize Image to ${size}×${size} Pixels`,
-    title: `Resize Image to ${size}x${size} Pixels Online – Free`,
-    metaDescription: `Resize any photo to exactly ${size}x${size} pixels for ${metaUse}, under ${kb} KB if needed. Free ${size}x${size} image converter, no signup.`,
-    updated: "2026-10-27",
-    short: `Make a ${size}×${size} square image in one step.`,
-    intro: `Resize a photo to exactly ${size} × ${size} pixels. The width and height are already set; just add your image and download the result. ${extra} Need a file size limit too? This ${size}x${size} image converter can also keep the JPG under ${kb} KB.`,
-    widget: { type: "image-resize", width: size, height: size, focus: "resize" },
-    howTo: [
-      "Add your image.",
-      `The size is set to ${size} × ${size}. If your image is not square, choose “Crop to fill” to avoid stretching, or “Fit inside” to keep the full image.`,
-      "Pick an output format and quality.",
-      "Press “Apply” and download the resized image.",
+interface SquarePage {
+  size: number;
+  kb: number;
+  metaDescription: string;
+  metaUse: string;
+  extra: string;
+  uses: string[];
+  sections: { heading: string; paragraphs?: string[]; list?: string[] }[];
+  faqs: { q: string; a: string }[];
+}
+
+/**
+ * The four square sizes are asked for by different people for different reasons: 300 for avatars,
+ * 500 for marketplace and messaging photos, 512 because it is a power of two that icon formats and
+ * image models require, 1080 because Instagram says so. Each page is written about its own reason
+ * rather than being the same text with the number changed.
+ */
+const squarePages: SquarePage[] = [
+  {
+    size: 300,
+    kb: 100,
+    metaDescription: "Resize a photo to exactly 300x300 pixels free, for avatars and thumbnails. Also explains why a 300x300 avatar can look soft on a phone screen.",
+    metaUse: "profile pictures and thumbnails",
+    extra: "300\u00d7300 is a common size for thumbnails and profile pictures.",
+    uses: [
+      "Profile pictures on forums and websites",
+      "Product thumbnails in online stores",
+      "App and directory listing icons",
+      "Avatar images for email signatures",
     ],
     sections: [
       {
-        heading: `Where ${size}×${size} images are used`,
-        list: uses,
-      },
-      {
-        heading: "Non-square photos",
+        heading: "Why 300\u00d7300 can look soft",
         paragraphs: [
-          "If the original photo is not square, forcing it into a square shape would stretch it. Turn off “Lock aspect ratio” only if you really want that. Otherwise use “Crop to fill”, which trims the edges so the center of the photo fills the square, or “Fit inside”, which keeps the whole image and adds a white or transparent border.",
+          "300 pixels is small by modern standards, and the usual complaint about a 300\u00d7300 avatar is that it looks slightly fuzzy. That is almost always the display, not the file: most phones and laptops now have high-density screens that draw a 300-pixel image across 600 physical pixels, so the browser has to invent the difference.",
+          "If a site shows your avatar larger than 300 pixels on screen, give it a bigger source where you can. Where 300\u00d7300 is a hard requirement, start from a sharp original rather than an already-small image \u2014 downscaling a large photo looks good, upscaling a small one never does.",
         ],
       },
       {
-        heading: `Resize image to ${size}x${size} and under ${kb} KB`,
+        heading: "Cropping a face into a square",
         paragraphs: [
-          `Some forms and websites ask for a ${size}x${size} JPG that is also below a file size such as ${kb} KB. Add your photo, keep the size at ${size} × ${size}, switch compression to “Max file size” and type ${kb}. Press “Apply”: the tool picks the highest JPG quality that stays under the limit and shows the final size in KB before you download.`,
-          `A ${size}×${size} photo saved as JPG is usually far smaller than the original, so most limits are easy to reach without visible quality loss. PNG files are larger; choose JPG when you have a KB limit.`,
-        ],
-      },
-      {
-        heading: `${size}x${size} pixels in inches and aspect ratio`,
-        paragraphs: [
-          `${size} × ${size} pixels is a 1:1 (square) aspect ratio. Its size in inches depends on the DPI: at 300 DPI (print) it is ${inches(size, 300)} × ${inches(size, 300)} inches, and at 96 DPI (a typical screen) it is about ${inches(size, 96)} × ${inches(size, 96)} inches. Websites and apps only look at the pixel size, so ${size}x${size} px is what matters online.`,
+          "Most 300\u00d7300 images are faces, and most will be displayed as circles. Browsers and apps crop a square avatar to a circle by cutting off the corners, which takes more from the edges than people expect.",
+          "Leave a little room around the head rather than cropping tight to it. A face that fills the square completely loses the top of the head and the chin once it is rounded off.",
         ],
       },
     ],
     faqs: [
-      { q: `How do I make a photo ${size}x${size} pixels for free?`, a: `Add the photo above – the size is already set to ${size} × ${size}. Choose “Crop to fill” if the photo is not square, press “Apply” and download. It is free, with no signup or watermark.` },
-      { q: `How do I get a ${size}x${size} image under ${kb} KB?`, a: `Keep the size at ${size} × ${size}, choose “Max file size”, enter ${kb} and pick JPG as the format. Press “Apply” and the new size in KB is shown before you download.` },
-      { q: `What is ${size}x${size} pixels in inches?`, a: `At 300 DPI it is ${inches(size, 300)} × ${inches(size, 300)} inches; at 96 DPI it is about ${inches(size, 96)} × ${inches(size, 96)} inches.` },
-      { q: "Will my image be stretched?", a: "Not if you use “Crop to fill” or “Fit inside”. Both keep the original proportions." },
-      { q: "Which format should I download?", a: "JPG for photos, PNG for logos or images with transparency, WebP for websites." },
+      { q: "How do I make a photo 300x300 pixels for free?", a: "Add the photo above \u2014 the size is already set to 300 \u00d7 300. Choose \u201cCrop to fill\u201d if the photo is not square, press \u201cApply\u201d and download. Free, no signup, no watermark." },
+      { q: "Why does my 300x300 avatar look blurry on my phone?", a: "High-density screens draw a 300-pixel image across roughly 600 physical pixels, so it is being enlarged. The file is fine; the display is asking for more than it holds." },
+      { q: "Can I enlarge a small photo to 300x300?", a: "You can, but it will not gain detail. Always start from the largest original you have and reduce it rather than scaling a small image up." },
+      { q: "My avatar gets cut off in a circle. Why?", a: "Apps crop square avatars to circles by trimming the corners. Leave some space around the head when you crop so nothing important sits near the edges." },
       { q: "Is my image uploaded?", a: "No. Resizing happens in your browser and the image stays on your device." },
     ],
+  },
+  {
+    size: 500,
+    kb: 100,
+    metaDescription: "Resize a photo to exactly 500x500 pixels free, for marketplace listings and messaging profile pictures. Crop or fit without stretching. No signup.",
+    metaUse: "product photos and blog thumbnails",
+    extra: "500\u00d7500 gives a sharp square image while keeping file size small.",
+    uses: ["E-commerce product images", "Blog post thumbnails", "Marketplace listing photos", "Medium-size profile photos"],
+    sections: [
+      {
+        heading: "500\u00d7500 for marketplace listings",
+        paragraphs: [
+          "Square is the default shape for product listings because it tiles neatly in a grid, and 500 \u00d7 500 is large enough to show a product clearly without slowing a page full of them. Several marketplaces set this as their minimum.",
+          "Use \u201cFit inside\u201d rather than \u201cCrop to fill\u201d for products. Cropping a wide product photo into a square cuts the ends off the item; fitting it inside adds a white border and keeps the whole thing visible, which is what a buyer needs.",
+        ],
+      },
+      {
+        heading: "WhatsApp and messaging profile photos",
+        paragraphs: [
+          "500 \u00d7 500 is a good size for a messaging profile picture: sharp on a modern screen, small enough that it uploads instantly on a slow connection.",
+          "Messaging apps re-compress whatever you give them, so there is no point sending a 4 MB photo. A clean 500 \u00d7 500 at moderate quality survives their processing better than a large file that gets crushed on the way through.",
+        ],
+      },
+    ],
+    faqs: [
+      { q: "How do I make a photo 500x500 pixels for free?", a: "Add the photo above \u2014 the size is already set to 500 \u00d7 500. Choose \u201cFit inside\u201d to keep the whole picture or \u201cCrop to fill\u201d to fill the square, then download." },
+      { q: "Should I crop or fit a product photo to 500x500?", a: "Fit inside. Cropping a wide product into a square cuts the ends off the item; fitting keeps the whole product visible with a white border around it." },
+      { q: "Is 500x500 good for a WhatsApp profile picture?", a: "Yes. It is sharp on current screens and uploads quickly. Messaging apps re-compress images anyway, so a clean 500\u00d7500 beats sending a multi-megabyte photo." },
+      { q: "How do I get a 500x500 image under 100 KB?", a: "Keep the size at 500 \u00d7 500, choose \u201cMax file size\u201d, enter 100 and pick JPG. The result size is shown before you download." },
+      { q: "Will my image be stretched?", a: "Not if you use \u201cCrop to fill\u201d or \u201cFit inside\u201d. Both keep the original proportions." },
+    ],
+  },
+  {
+    size: 512,
+    kb: 100,
+    metaDescription: "Resize an image to exactly 512x512 pixels free, for app icons, Discord and Stable Diffusion. Why it is 512 and not 500, and which format to pick.",
+    metaUse: "app icons, Discord and game assets",
+    extra:
+      "512\u00d7512 is the standard icon and texture size, and a power of two, which is why app stores, game engines and image models all ask for it.",
+    uses: [
+      "Android app icons and PWA manifest icons",
+      "Discord server icons and custom emoji",
+      "Game textures and Steam community assets",
+      "Input images for Stable Diffusion and other image models",
+    ],
+    sections: [
+      {
+        heading: "Why it is 512 and not 500",
+        paragraphs: [
+          "512 is 2 to the power of 9, and that is the entire reason this size exists rather than a round 500. A power-of-two image halves cleanly all the way down \u2014 512, 256, 128, 64, 32, 16 \u2014 with every step landing on a whole pixel.",
+          "Graphics hardware relies on that. Mipmaps, the pre-scaled copies a GPU uses to draw a texture at a distance, are generated by repeated halving, and a texture that does not halve cleanly has to be padded or resampled first. Icon sets work the same way: an Android launcher or a PWA manifest wants one 512 source it can derive every smaller size from.",
+        ],
+      },
+      {
+        heading: "512\u00d7512 for image models",
+        paragraphs: [
+          "Stable Diffusion and several other image models were trained at 512 \u00d7 512, and feeding them that size directly avoids an internal resize that softens fine detail. Even models that handle other sizes tend to behave most predictably at the one they were trained on.",
+          "For these, use PNG rather than JPG. JPEG compression introduces artefacts that a model will happily treat as part of the image, and at this size the file is small enough that lossless costs you nothing.",
+        ],
+      },
+      {
+        heading: "Icons need transparency, photos do not",
+        paragraphs: [
+          "If you are making an app icon, a Discord emoji or anything that sits on a background you do not control, export PNG or WebP and keep the transparency. Saving as JPG fills every transparent pixel with white, which shows up as a white box the moment the icon lands on a dark theme.",
+          "Use \u201cFit inside\u201d with a transparent border for a logo that is not square, so nothing gets trimmed off the edges.",
+        ],
+      },
+    ],
+    faqs: [
+      { q: "Why do app stores and game engines ask for 512x512 instead of 500x500?", a: "512 is a power of two, so it halves cleanly to 256, 128, 64 and so on. GPUs build mipmaps by repeated halving, and icon sets derive every smaller size from the largest one, so a power-of-two source avoids padding and resampling." },
+      { q: "Which format should I use for a 512x512 app icon?", a: "PNG or WebP, so the transparency survives. JPG fills transparent pixels with white, which appears as a white box on a dark background." },
+      { q: "What format is best for Stable Diffusion inputs?", a: "PNG. JPEG artefacts get treated as real image content by the model, and at 512\u00d7512 a lossless file is small enough that there is no reason to compress." },
+      { q: "How do I make a 512x512 image for free?", a: "Add your image above \u2014 the size is already set to 512 \u00d7 512. Choose \u201cFit inside\u201d for a logo or \u201cCrop to fill\u201d for a photo, then download." },
+      { q: "Is my image uploaded?", a: "No. Everything runs in your browser." },
+    ],
+  },
+  {
+    size: 1080,
+    kb: 200,
+    metaDescription: "Resize a photo to exactly 1080x1080 pixels free for Instagram. Why posts look blurry, and why you should not compress hard before uploading.",
+    metaUse: "Instagram posts, Facebook and WhatsApp",
+    extra: "1080\u00d71080 is the recommended size for square Instagram posts.",
+    uses: [
+      "Instagram square posts (1080\u00d71080 is the recommended size)",
+      "Facebook and LinkedIn square images",
+      "WhatsApp status images",
+      "Square ads and carousel slides",
+    ],
+    sections: [
+      {
+        heading: "1080 is Instagram's number",
+        paragraphs: [
+          "Instagram displays square posts at 1080 pixels wide, and anything larger gets resized on their servers before anyone sees it. Giving it exactly 1080 \u00d7 1080 means your own resize is the only one that happens, which is the sharper outcome.",
+          "Anything smaller gets enlarged instead, and that is where posts look soft. A 640 \u00d7 640 image stretched to 1080 on a phone screen is visibly worse than the same photo prepared at full size.",
+        ],
+      },
+      {
+        heading: "Do not pre-compress hard before uploading",
+        paragraphs: [
+          "Social platforms re-encode every image they receive. If you hand them a heavily compressed file, they compress an already-damaged image again, and the artefacts compound. The result is the blotchy look on skin and flat colours that people blame on the platform.",
+          "Upload at a reasonable quality and let the platform do its own compression once. The 200 KB target on this page is comfortable for 1080 \u00d7 1080 \u2014 use it if you have an upload limit, but do not push far below it for social posts.",
+        ],
+      },
+      {
+        heading: "Fit inside to post a photo uncropped",
+        paragraphs: [
+          "Instagram will crop a landscape or portrait photo into a square for you, taking the decision out of your hands. Choosing \u201cFit inside\u201d here puts the whole photo inside the square with a border, so the composition stays as you framed it.",
+          "A white border works for most feeds; pick a transparent border and export PNG if you want to place it on a coloured background instead.",
+        ],
+      },
+    ],
+    faqs: [
+      { q: "What size should an Instagram square post be?", a: "1080 \u00d7 1080 pixels. Instagram displays square posts at 1080 wide and resizes anything larger on its own servers, so matching it exactly gives the sharpest result." },
+      { q: "Why do my Instagram photos look blurry?", a: "Usually the image was smaller than 1080 wide and got enlarged, or it was heavily compressed before upload and the platform compressed it again. Upload at 1080\u00d71080 and at a reasonable quality." },
+      { q: "How do I post a photo on Instagram without cropping it?", a: "Choose \u201cFit inside\u201d here. The whole photo is placed inside a 1080 \u00d7 1080 square with a border, so Instagram has nothing left to crop." },
+      { q: "How do I get a 1080x1080 image under 200 KB?", a: "Keep the size at 1080 \u00d7 1080, choose \u201cMax file size\u201d, enter 200 and pick JPG. The final size is shown before you download." },
+      { q: "Is my image uploaded to a server?", a: "No. The resize runs in your browser and the image stays on your device." },
+    ],
+  },
+];
+
+function squarePage({ size, uses, extra, metaUse, kb, sections, faqs, metaDescription }: SquarePage): Tool {
+  return {
+    slug: `resize-image-${size}x${size}`,
+    category: "image",
+    name: `Resize Image to ${size}\u00d7${size}`,
+    h1: `Resize Image to ${size}\u00d7${size} Pixels`,
+    title: `Resize Image to ${size}x${size} Pixels Online \u2013 Free`,
+    metaDescription,
+    updated: "2026-12-03",
+    short: `Make a ${size}\u00d7${size} square image in one step.`,
+    intro: `Resize a photo to exactly ${size} \u00d7 ${size} pixels. The width and height are already set; just add your image and download the result. ${extra} Need a file size limit too? This ${size}x${size} image converter can also keep the JPG under ${kb} KB.`,
+    widget: { type: "image-resize", width: size, height: size, focus: "resize" },
+    howTo: [
+      "Add your image.",
+      `The size is set to ${size} \u00d7 ${size}. If your image is not square, choose \u201cCrop to fill\u201d to avoid stretching, or \u201cFit inside\u201d to keep the full image.`,
+      "Pick an output format and quality.",
+      "Press \u201cApply\u201d and download the resized image.",
+    ],
+    sections: [
+      { heading: `Where ${size}\u00d7${size} images are used`, list: uses },
+      ...sections,
+      {
+        heading: `${size}x${size} pixels in inches and aspect ratio`,
+        paragraphs: [
+          `${size} \u00d7 ${size} pixels is a 1:1 (square) aspect ratio. Its size in inches depends on the DPI: at 300 DPI (print) it is ${inches(size, 300)} \u00d7 ${inches(size, 300)} inches, and at 96 DPI (a typical screen) it is about ${inches(size, 96)} \u00d7 ${inches(size, 96)} inches. Websites and apps only look at the pixel size, so ${size}x${size} px is what matters online.`,
+        ],
+      },
+    ],
+    faqs,
     related: ["image-resizer", "resize-image-300x300", "resize-image-500x500", "resize-image-512x512", "resize-image-1080x1080", "compress-image", "image-converter"].filter(
       (s) => s !== `resize-image-${size}x${size}`,
     ),
@@ -360,42 +512,5 @@ export const resizeTools: Tool[] = [
     related: ["compress-image-to-20kb", "compress-image-to-50kb", "compress-image-to-100kb", "compress-image", "image-resizer", "compress-pdf-to-100kb"],
     keywords: ["reduce", "reducer", "photo", "kb", "mb to kb", "20kb", "50kb", "100kb", "200kb", "size", "limit", "form", "signature"],
   },
-  squarePage(
-    300,
-    [
-      "Profile pictures on forums and websites",
-      "Product thumbnails in online stores",
-      "App and directory listing icons",
-      "Avatar images for email signatures",
-    ],
-    "300×300 is a common size for thumbnails and profile pictures.",
-    "profile pictures and thumbnails",
-    100,
-  ),
-  squarePage(
-    500,
-    ["E-commerce product images", "Blog post thumbnails", "Marketplace listing photos", "Medium-size profile photos"],
-    "500×500 gives a sharp square image while keeping file size small.",
-    "product photos and blog thumbnails",
-    100,
-  ),
-  squarePage(
-    512,
-    [
-      "Android app icons and PWA manifest icons",
-      "Discord server icons and custom emoji",
-      "Game textures and Steam community assets",
-      "Input images for Stable Diffusion and other image models",
-    ],
-    "512×512 is the standard icon and texture size, and a power of two, which is why app stores, game engines and image models all ask for it.",
-    "app icons, Discord and game assets",
-    100,
-  ),
-  squarePage(
-    1080,
-    ["Instagram square posts (1080×1080 is the recommended size)", "Facebook and LinkedIn square images", "WhatsApp status images", "Square ads and carousel slides"],
-    "1080×1080 is the recommended size for square Instagram posts.",
-    "Instagram posts, Facebook and WhatsApp",
-    200,
-  ),
+  ...squarePages.map(squarePage),
 ];

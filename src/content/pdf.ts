@@ -1,14 +1,194 @@
 import type { Tool } from "@/lib/types";
 
-const compressionNote = {
-  heading: "How PDF compression works here",
-  paragraphs: [
-    "First, the tool rebuilds the PDF structure, which removes unused data without changing how pages look. If that is not enough, it re-renders each page as an optimized image. That method can shrink scanned documents and image-heavy PDFs dramatically, but the text in the compressed file is no longer selectable or searchable.",
-    "For a document that must keep selectable text, use “Low” compression and check the result. For scans, receipts and photo-based PDFs, “Medium” or a target size works well.",
-  ],
-};
+interface PdfTargetPage {
+  kb: number;
+  metaDescription: string;
+  uses: string[];
+  intro: string;
+  sections: { heading: string; paragraphs?: string[]; list?: string[] }[];
+  faqs: { q: string; a: string }[];
+}
 
-function targetSizePage(kb: number, uses: string[]): Tool {
+/**
+ * One entry per target size. The sizes are not variations on a theme: at 100KB almost every
+ * document has to be rasterized, while at 1MB a lossless re-save is usually enough and the text
+ * stays selectable. Each page is written about the size it is actually for, so they do not read
+ * as the same page with a number swapped.
+ */
+const pdfTargets: PdfTargetPage[] = [
+  {
+    kb: 100,
+    metaDescription: "Compress a PDF to 100KB free. A tight limit \u2013 works for 1\u20133 page scans. Scan tips that actually get you there, and an honest answer when it cannot fit.",
+    uses: [
+      "Government exam application forms",
+      "Older university and board portals",
+      "Single-page ID or signature uploads",
+      "Portals that cap each document separately",
+    ],
+    intro:
+      "100KB is a tight limit for a PDF. Add your file and the tool works down through progressively stronger settings and keeps the clearest version that lands at 100KB or below, then shows you the real size it reached. Free, no signup, and the file never leaves your device.",
+    sections: [
+      {
+        heading: "What actually fits in 100KB",
+        paragraphs: [
+          "Be realistic about this one. A one to three page scanned certificate or ID can reach 100KB and stay readable. A ten-page scanned document cannot — not at any setting, not with any tool. If yours is long, split it and upload the pages the form actually asks for.",
+          "Text-only PDFs exported from Word are the easy case: they often drop under 100KB from structural optimization alone, with the text still selectable. It is scans and photographed documents that struggle.",
+        ],
+      },
+      {
+        heading: "Fix the scan before you compress it",
+        paragraphs: [
+          "At this limit, what you feed in matters more than the compression setting. Scanning a certificate in grayscale instead of colour cuts the file to roughly a third before any compression runs, and a black-ink-on-white document loses nothing by it.",
+          "Scan at 200 DPI, not 600. A certificate at 600 DPI is nine times the pixel data of 200 DPI and no more readable on a screen. And crop the white margins: empty space still costs bytes once the page is rasterized.",
+          "A phone photo of a document is the worst input — it carries camera noise across the whole frame, and noise is expensive to compress. If you only have a phone, use its built-in document scan mode, which flattens and thresholds the page first.",
+        ],
+      },
+      {
+        heading: "At 100KB your text becomes an image",
+        paragraphs: [
+          "To reach 100KB the tool almost always has to re-render each page as a compressed image. That shrinks scans dramatically, but afterwards the text can no longer be selected, searched or read by a screen reader. For a scanned certificate that was already a picture, you lose nothing. For a document that had real text, you have traded something away.",
+          "If the form will accept a slightly larger file, 200KB often keeps far more quality for very little extra size.",
+        ],
+      },
+    ],
+    faqs: [
+      { q: "Can every PDF be compressed to 100KB?", a: "No, and any tool that claims otherwise is not telling you the truth. Short documents of one to three pages usually can. Long scanned documents cannot reach 100KB while staying readable. This tool shows you the size it actually reached rather than pretending it succeeded." },
+      { q: "Why is my scanned PDF so much bigger than a Word PDF?", a: "A Word export stores letters as text instructions, which are tiny. A scan stores a photograph of the page, including the paper texture and any shadow. The same one-page document can be 40KB as text and 4MB as a scan." },
+      { q: "Should I scan in colour or black and white for a 100KB limit?", a: "Grayscale, unless the document has a colour seal or photo that must stay in colour. Grayscale cuts the size to roughly a third with no loss on a black-ink document." },
+      { q: "My PDF is 5 pages and will not fit. What now?", a: "Split it and upload only the pages the form asks for, or remove blank and duplicate pages first. Five full scanned pages in 100KB would be unreadable even if it technically fit." },
+      { q: "Is my PDF uploaded to a server?", a: "No. The compression runs in your browser and the file stays on your device." },
+    ],
+  },
+  {
+    kb: 200,
+    metaDescription: "Compress a PDF to 200KB free \u2013 the most common form limit, and a workable one. Keeps text selectable when it can. No signup, no upload, works on mobile.",
+    uses: [
+      "Online job portals and recruitment forms",
+      "Scholarship and admission document uploads",
+      "Visa and immigration application portals",
+      "Insurance claim and tax portal uploads",
+    ],
+    intro:
+      "200KB is the most common PDF upload limit on forms, and it is a workable one. Add your file: the tool tries the gentlest compression first and only goes stronger when it has to, so you keep the clearest version that still fits under 200KB. Free, no signup, nothing uploaded.",
+    sections: [
+      {
+        heading: "Why 200KB is the comfortable limit",
+        paragraphs: [
+          "Unlike a 100KB cap, 200KB leaves enough room that a one to five page scan comes out genuinely readable. Certificates, ID cards, mark sheets and signed forms all fit at a quality you would be happy to submit.",
+          "It is also the point where a text-based PDF frequently needs no image compression at all — a lossless structural re-save gets it under the limit and the text stays selectable and searchable on the other side.",
+        ],
+      },
+      {
+        heading: "Merge first, then compress",
+        paragraphs: [
+          "When a portal wants several documents in one file, the order matters. Combine them with Merge PDF first and compress the merged file once. Compressing each document separately and merging afterwards gives you a worse result at the same total size, because each file gets squeezed without knowing about the others.",
+          "If you only have photos of the documents rather than PDFs, turn them into a single PDF with JPG to PDF first, then compress that.",
+        ],
+      },
+      {
+        heading: "When the form rejects a file that looks fine",
+        paragraphs: [
+          "Some portals measure in different units, so a file at 200,000 bytes passes one check and fails another that wants 200 × 1024 bytes. If a file right at the line gets rejected, aim a little lower — 190KB clears both readings.",
+          "A handful of government portals also refuse PDFs above a page count, or ones where the text is not selectable. If yours is rejected for that reason, use Low compression instead of a target size, which keeps the text intact.",
+        ],
+      },
+    ],
+    faqs: [
+      { q: "How do I compress a PDF to 200KB for free?", a: "Add your PDF above — the target is already set to 200KB — and press “Compress PDF”. The final size is shown before you download. No signup or payment." },
+      { q: "Will my text still be selectable at 200KB?", a: "Often yes. If a lossless re-save alone gets the file under 200KB, the text is untouched. If the file needs image compression to fit, the text becomes part of the image. The tool tries lossless first every time." },
+      { q: "I have four documents to upload as one file. What is the best order?", a: "Merge them into one PDF first, then compress the merged file once. Compressing each one separately first produces a lower-quality result at the same final size." },
+      { q: "The portal says my 200KB file is too large. Why?", a: "Some portals count 200KB as 200 × 1024 bytes and some as 200,000. Target about 190KB and it will pass either check." },
+      { q: "Does it work on my phone?", a: "Yes, in Chrome and Safari on Android and iPhone. The page needs internet to load once; the compression itself runs on your device." },
+    ],
+  },
+  {
+    kb: 500,
+    metaDescription: "Compress a PDF to 500KB free. At this limit a lossless re-save usually does it, so your text stays selectable and searchable. No signup, nothing uploaded.",
+    uses: [
+      "Corporate email servers with strict attachment limits",
+      "Course and assignment submission portals",
+      "Client deliverables sent by email",
+      "Multi-page reports and signed contracts",
+    ],
+    intro:
+      "500KB is a generous limit for a PDF, and that changes what this tool does. For most documents a lossless re-save is enough to get under it, which means the text stays selectable and searchable. Add your file and the tool only reaches for image compression if it genuinely has to.",
+    sections: [
+      {
+        heading: "At 500KB you usually keep real text",
+        paragraphs: [
+          "This is the practical difference between 500KB and the tighter limits. Rebuilding the PDF structure drops unused objects and rewrites the cross-reference table without changing a single pixel of how the pages look. For a text report, a contract, or a 20-page document exported from Word or Google Docs, that alone routinely lands under 500KB.",
+          "When it does, nothing is traded away: the text can still be selected, searched, copied and read aloud by a screen reader. That is worth more than it sounds for a document someone else has to work with.",
+        ],
+      },
+      {
+        heading: "Work out why your PDF is large",
+        paragraphs: [
+          "If a document is unexpectedly big, it is almost always one of three things. Scanned pages — every page is a photograph. Embedded photos at full camera resolution, where a 4000-pixel-wide image sits inside a page that displays it at 600 pixels. Or embedded font subsets duplicated across a document assembled from several sources.",
+          "The first two are what compression addresses. The third is fixed by the structural re-save, which is the step this tool always runs first.",
+        ],
+      },
+      {
+        heading: "Multi-page documents at 500KB",
+        paragraphs: [
+          "A 20-page text document fits comfortably. A 20-page scanned document does not, and will need image compression to reach 500KB — which is still a far better outcome than the same scan squeezed into 100KB.",
+          "For a mixed document, where a few scanned pages sit among text pages, consider splitting out the scanned pages, compressing those, and merging the result back. You keep selectable text everywhere except the pages that were never text to begin with.",
+        ],
+      },
+    ],
+    faqs: [
+      { q: "Will a 500KB target keep my text selectable?", a: "Usually, yes. The tool tries a lossless structural optimization first, and for most text documents that is enough to get under 500KB without touching the images or text at all." },
+      { q: "My 30-page report is 6MB. Can it reach 500KB?", a: "If it is a text report, almost certainly, and losslessly. If those 30 pages are scans, it will need image compression and the text will become part of the image." },
+      { q: "What makes a PDF large in the first place?", a: "Scanned pages, photos embedded at full camera resolution rather than at display size, and duplicated embedded fonts in documents assembled from several sources." },
+      { q: "Is 500KB small enough for email?", a: "For nearly every mail server, yes. Attachment limits are typically 10MB to 25MB; 500KB is well clear of even the strictest corporate filters." },
+      { q: "Is anything uploaded?", a: "No. Your PDF is processed in your browser and never sent to a server." },
+    ],
+  },
+  {
+    kb: 1024,
+    metaDescription: "Compress a PDF to 1MB free, usually with no quality loss at all. Also explains why a 5-page PDF became 8MB in the first place. No signup, no upload.",
+    uses: [
+      "Email attachments and shared drive uploads",
+      "Portfolio and design document sharing",
+      "CMS and website media library uploads",
+      "Long reports, proposals and manuals",
+    ],
+    intro:
+      "1MB is a roomy limit, so the usual question here is not how to squeeze a document but why it got so big. Add your PDF: the tool starts with a lossless rebuild, which for most documents is already enough to get under 1MB with the text fully intact.",
+    sections: [
+      {
+        heading: "Lossless almost always does it",
+        paragraphs: [
+          "At a 1MB target, image compression is the exception rather than the rule. Rebuilding the file structure removes unreferenced objects and consolidates the cross-reference data without altering a single page, and that routinely takes a bloated export down by half or more.",
+          "If your document is mostly text with a few images, expect it to fit at full quality, with selectable text, searchable content and working links on the other side.",
+        ],
+      },
+      {
+        heading: "Why a short document became 8MB",
+        paragraphs: [
+          "The usual culprit is a photo placed at full resolution. A 12-megapixel phone photo dropped into a page is still 12 megapixels inside the PDF, even though the page displays it at a fraction of that. Five of those and you have an 8MB file from a five-page document.",
+          "Design tools are the other common source: exporting with “high quality print” settings embeds every image at 300 DPI and every font in full, which is correct for a printer and wasteful for something that will only ever be read on screen.",
+        ],
+      },
+      {
+        heading: "1MB, 1 MB and 1 MiB are not the same number",
+        paragraphs: [
+          "A system that reads 1MB as 1,000,000 bytes and one that reads it as 1,048,576 bytes disagree by about 5%, which is enough to fail a file sitting right at the line. This tool targets the smaller of the two, so a file it reports as fitting will pass either check.",
+          "If an upload still refuses a file just under the limit, aim for 950KB instead and the ambiguity goes away.",
+        ],
+      },
+    ],
+    faqs: [
+      { q: "Can I compress a PDF to 1MB without losing quality?", a: "In most cases, yes. A lossless structural rebuild is usually enough at this target, which means no visible change at all and the text stays selectable and searchable." },
+      { q: "Why is my PDF 8MB when it is only five pages?", a: "Almost always a full-resolution photo on a page. A 12-megapixel image stays 12 megapixels inside the PDF regardless of how small it appears on the page." },
+      { q: "Should I use a target size or a compression level?", a: "Use the 1MB target if you have a hard limit to meet. Use “Low” if you simply want a smaller file and want to be certain nothing is rasterized." },
+      { q: "Does 1MB mean 1,000 KB or 1,024 KB?", a: "It depends on the system reading it, which is why files on the line sometimes get rejected. This tool uses the smaller figure, so its results pass either interpretation." },
+      { q: "Does the file leave my device?", a: "No. Everything runs in your browser." },
+    ],
+  },
+];
+
+function targetSizePage(page: PdfTargetPage): Tool {
+  const { kb, uses, intro, sections, faqs, metaDescription } = page;
   const label = kb >= 1024 ? `${kb / 1024}MB` : `${kb}KB`;
   return {
     slug: `compress-pdf-to-${label.toLowerCase()}`,
@@ -16,10 +196,10 @@ function targetSizePage(kb: number, uses: string[]): Tool {
     name: `Compress PDF to ${label}`,
     h1: `Compress PDF to ${label}`,
     title: `Compress PDF to ${label} Online Free – Below ${label}`,
-    updated: "2026-10-27",
-    metaDescription: `Compress a PDF to ${label} or below online for free, with the clearest quality that fits. For job, exam and visa forms – no signup, no upload, works on mobile.`,
+    updated: "2026-12-03",
+    metaDescription,
     short: `Shrink a PDF to under ${label} for upload limits.`,
-    intro: `Many online forms only accept PDFs up to ${label}. Add your file and the tool tries progressively stronger compression, keeps the clearest version that is ${label} or below, and shows the final size. It is free, needs no signup and your PDF never leaves your device.`,
+    intro,
     widget: { type: "pdf", action: "compress", targetKB: kb },
     howTo: [
       "Add your PDF.",
@@ -27,36 +207,8 @@ function targetSizePage(kb: number, uses: string[]): Tool {
       "Press “Compress PDF”. The tool tries several levels and keeps the best one under the limit.",
       "Check the result size and download.",
     ],
-    sections: [
-      { heading: `Where a ${label} limit is common`, list: uses },
-      {
-        heading: `Compress PDF below ${label} with clear quality`,
-        paragraphs: [
-          `The tool always tries the gentlest compression first and only goes stronger when needed, so you get the clearest PDF that still fits below ${label}. For scanned certificates and ID cards, scanning in good light on a white background makes a big difference: clean scans compress much better and stay readable.`,
-        ],
-      },
-      compressionNote,
-      {
-        heading: `Merge and compress PDF to ${label}`,
-        paragraphs: [
-          `If a portal wants several documents in one file, first combine them with Merge PDF, then compress the merged file here. If you only have photos of the documents, turn them into a PDF with JPG to PDF first.`,
-        ],
-      },
-      {
-        heading: "Already compressed PDF still too large?",
-        paragraphs: [
-          `A PDF with many pages may not fit into ${label} even at the strongest setting. Split the PDF and upload only the pages you need, or remove blank and duplicate pages first with the Delete Pages tool in the PDF Toolkit.`,
-        ],
-      },
-    ],
-    faqs: [
-      { q: `How do I compress a PDF to ${label} for free?`, a: `Add your PDF above – the target is already set to ${label} – and press “Compress PDF”. When the final size is shown, download the file. No signup or payment is needed.` },
-      { q: `Can every PDF be compressed to ${label}?`, a: "Most short documents can. Long documents with many full-page images may need to be split first." },
-      { q: `Can I compress a PDF to ${label} without losing quality?`, a: `Text-only PDFs often fit with lossless optimization and stay sharp. Scanned and photo-heavy PDFs need some image compression to reach ${label}; the tool picks the highest quality that fits, which is usually easy to read on screen.` },
-      { q: "Will my text still be readable?", a: "Yes, but at strong compression levels the text becomes part of an image and cannot be selected or searched." },
-      { q: "Does it work on mobile and offline?", a: "It works in Chrome and Safari on Android and iPhone. The page must load once with internet, but the compression itself runs on your device." },
-      { q: "Is my PDF uploaded to a server?", a: "No. Compression runs in your browser and the file stays on your device." },
-    ],
+    sections: [{ heading: `Where a ${label} limit is common`, list: uses }, ...sections],
+    faqs,
     related: ["pdf-compressor", "compress-pdf-to-100kb", "compress-pdf-to-200kb", "compress-pdf-to-500kb", "merge-pdf", "split-pdf", "jpg-to-pdf"].filter(
       (s) => s !== `compress-pdf-to-${label.toLowerCase()}`,
     ),
@@ -144,7 +296,13 @@ export const pdfTools: Tool[] = [
           "Compress PDF below 2 MB: email attachments and large reports.",
         ],
       },
-      compressionNote,
+      {
+        heading: "How PDF compression works here",
+        paragraphs: [
+          "First, the tool rebuilds the PDF structure, which removes unused data without changing how pages look. If that is not enough, it re-renders each page as an optimized image. That method can shrink scanned documents and image-heavy PDFs dramatically, but the text in the compressed file is no longer selectable or searchable.",
+          "For a document that must keep selectable text, use \u201cLow\u201d compression and check the result. For scans, receipts and photo-based PDFs, \u201cMedium\u201d or a target size works well.",
+        ],
+      },
       {
         heading: "Compress PDF without losing quality",
         paragraphs: [
@@ -171,28 +329,7 @@ export const pdfTools: Tool[] = [
     related: ["compress-pdf-to-100kb", "compress-pdf-to-200kb", "merge-pdf", "split-pdf", "pdf-to-jpg", "compress-image"],
     keywords: ["compress", "pdf", "reduce", "size", "shrink", "optimize"],
   },
-  targetSizePage(100, [
-    "Government job and exam application portals",
-    "University admission forms",
-    "Bank and KYC document uploads",
-    "Visa and passport application portals",
-  ]),
-  targetSizePage(200, [
-    "Scholarship and admission document uploads",
-    "Online job portals",
-    "Insurance claim forms",
-    "Tax and utility portals",
-  ]),
-  targetSizePage(500, [
-    "Resume and CV uploads",
-    "Assignment submission systems",
-    "Email attachments on slow connections",
-  ]),
-  targetSizePage(1024, [
-    "Email attachments for multi-page scans",
-    "Tender and business document portals",
-    "Messaging apps with file limits",
-  ]),
+  ...pdfTargets.map(targetSizePage),
   {
     slug: "merge-pdf",
     category: "pdf",
