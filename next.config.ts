@@ -41,8 +41,15 @@ const nextConfig: NextConfig = {
       { source: "/:path*", headers: securityHeaders },
       // Preview deployments are never indexed (they live on *.vercel.app and duplicate the live site).
       ...(isPreview ? [{ source: "/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }] }] : []),
-      // Belt and braces: if a vercel.app URL is ever served instead of redirected, keep it out of Google.
-      { source: "/:path*", has: [vercelHost], headers: [{ key: "X-Robots-Tag", value: "noindex" }] },
+      // There is deliberately NO noindex header on the production *.vercel.app host. It reads like a
+      // safety net and was the opposite: Google had already chosen dailysolutions.vercel.app as the
+      // canonical for ~26 of the real pages, so a noindex there is a noindex on the canonical of those
+      // clusters, which suppresses the whole cluster - dailysolution.org included. Google said exactly
+      // that in a live test on 2026-12-04: "Page cannot be indexed: Excluded by 'noindex' tag",
+      // "'noindex' detected in 'X-Robots-Tag' http header". The 308 redirect below is the correct
+      // signal, and Google ranks redirects as the strongest canonicalization signal there is, so it
+      // needs no help from this header. Preview deployments are still noindexed by the rule above,
+      // which is the legitimate use of it.
       {
         source: "/pdf.worker.min.mjs",
         headers: [{ key: "Cache-Control", value: "public, max-age=604800, stale-while-revalidate=86400" }],
