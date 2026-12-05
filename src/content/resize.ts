@@ -293,7 +293,7 @@ export const resizeTools: Tool[] = [
       { q: "Why can’t I reach my target size with PNG?", a: "PNG is lossless and has no quality setting. Choose JPG or WebP, or reduce the dimensions." },
       { q: "Are my images uploaded?", a: "No. The image is processed in your browser and never leaves your device." },
     ],
-    related: ["compress-image", "reduce-image-size", "resize-image-1080x1080", "image-converter", "compress-jpg", "pdf-compressor"],
+    related: ["resize-image-300x300", "resize-image-500x500", "resize-image-512x512", "resize-image-1080x1080", "compress-image", "reduce-image-size", "image-converter", "compress-jpg"],
     keywords: ["resize", "resizer", "compress", "shrink", "dimensions", "pixels", "kb", "size", "whatsapp", "instagram", "photo"],
   },
   {
