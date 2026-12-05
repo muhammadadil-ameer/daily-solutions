@@ -313,3 +313,29 @@ Gap backlog (from 2026-10-27 analysis; remove items once a page exists):
   Request indexing: quota exceeded, 0 URLs submitted. PageSpeed: 429, skipped.
 
 - 2026-10-24 — Setup: IndexNow key added, sitemap lastmod added, sitemap submitted in Search Console.
+
+
+- 2026-12-05 — Daily indexing + organic traffic + technical pass.
+-   1. Indexing validation: the "Duplicate, Google chose different canonical" validation (started
+    2.      11/26, failed 11/28) predated the noindex-header fix (shipped 12/3-12/4), so it was checking
+    3.       stale state. Started a fresh validation via GSC's "Start new validation" (26 pages, pending).
+    4.     2. Indexing requests: ran today's Request Indexing quota on 11 URLs not yet submitted -
+    5.      /merge-pdf/ (carried over from yesterday's quota wall), /aac-to-mp3/, /media-converter/,
+    6.       /m4a-to-wav/, /jpg-to-webp/, /mkv-to-mp4/, /mov-to-gif/, /mov-to-mp3/, /compress-jpg/,
+    7.        /resize-image-512x512/, /webp-to-jpg/. All confirmed "URL was added to a priority crawl queue."
+    8.         /heic-to-webp/ was checked and found ALREADY INDEXED - "Page is indexed" - the first direct
+    9.          confirmation that the noindex-header fix is working and pages are moving into the index.
+    10.           /gif-to-mp4/ was checked via live test and does not exist (404) - no indexing request sent.
+    11.         3. Organic traffic: published a second dev.to article, "Converting Video and Audio Formats in
+    12.          the Browser With FFmpeg.wasm (No Upload, No Server)" -
+    13.           https://dev.to/daily-solution/converting-video-and-audio-formats-in-the-browser-with-ffmpegwasm-no-upload-no-server-6p0
+    14.            Verified in the DOM: the link to dailysolution.org/media-converter/ carries
+    15.             rel="noopener noreferrer" with no nofollow - second verified dofollow backlink.
+    16.           4. Technical/on-page: investigated GSC's "Referring page: None detected" for
+    17.            /resize-image-512x512/ (looked orphaned). Confirmed via live DOM check that the sibling square
+    18.             pages (300x300, 500x500, 1080x1080) do link to it - GSC's data was stale, not a real bug. But
+    19.              found a real, smaller gap while checking: the Image Resizer hub page's own `related` list only
+    20.               pointed to resize-image-1080x1080, leaving the other three sizes dependent solely on each
+    21.                other's cross-links rather than on the highest-authority, most-crawled page on the site. Fixed
+    22.                 in src/content/resize.ts (PR #21, merged), verified live that /image-resizer/ now links to all
+    23.                  four sizes.
