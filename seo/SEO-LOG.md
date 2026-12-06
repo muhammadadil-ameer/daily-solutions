@@ -314,28 +314,211 @@ Gap backlog (from 2026-10-27 analysis; remove items once a page exists):
 
 - 2026-10-24 — Setup: IndexNow key added, sitemap lastmod added, sitemap submitted in Search Console.
 
+- 2026-12-03 — Fixed the near-duplicate page families, which the site scan had measured as the one
+  content problem Google could actually be acting on.
+  The scan (99 built pages) found the technical side clean: 99/99 self-referencing canonicals, zero
+  noindex, zero X-Robots-Tag live, clean render as Googlebot-mobile (DCL 0.04-0.30s, no JS errors),
+  no orphans, every page depth 1 from the homepage with 8+ inbound links. What it did find was three
+  families generated from a single template function with only a number substituted, measured after
+  stripping shared boilerplate: compress-pdf-to-* at 0.71-0.75 Jaccard, resize-image-* at 0.51-0.58,
+  compress-image-to-* at 0.52-0.54.
+  Rewrote all 12 as genuinely separate pages rather than parameterised ones, because the sizes are
+  not variations on a theme: at 100KB a PDF almost always has to be rasterized and a 10-page scan
+  will never fit, while at 1MB a lossless re-save is usually enough and the text stays selectable.
+  Same for images (20KB is realistically a signature, because JPEG stores flat white almost free;
+  50KB is a passport photo where forms reject on pixel dimensions more often than file size; 100KB is
+  a document scan where width, not quality, decides legibility; 200KB is where WebP vs JPG starts to
+  matter) and for the squares (512 is a power of two for mipmaps and icon derivation, 1080 is
+  Instagram's display width).
+  Meta descriptions were still templated too - same sentence with the number swapped - so each page
+  now has its own.
+  Measured after rebuild, same method as before:
+    compress-pdf-to-*     0.71-0.75  ->  0.15-0.18
+    resize-image-*        0.51-0.58  ->  0.19-0.25
+    compress-image-to-*   0.52-0.54  ->  0.20-0.21
+    pages whose closest twin is >0.50 similar:  12  ->  0
+    site-wide average per-page max similarity:  0.22  ->  0.17
+  Word counts rose from roughly 620-975 to 970-1130. Full audit of all 99 pages after the rebuild:
+  no duplicate titles or descriptions, all canonicals correct, all descriptions under 160 chars,
+  one h1 each, JSON-LD on every page.
+  Not claimed: this does not fix indexing on its own. The scan's main finding stands - 34 URLs sit in
+  "Discovered - currently not indexed", meaning Google has not spent crawl on them at all, and that is
+  a crawl-demand decision driven by the domain having zero external links. This removes the one thing
+  on the site that Google could legitimately have held against it.
+
+- 2026-12-03 — First verified dofollow backlink. Published a technical article on dev.to about the
+  binary search over the compression ladder in src/lib/pdf.ts, linking to /compress-pdf-to-200kb/.
+  Checked the published page: rel="noopener noreferrer", i.e. no nofollow and no ugc. dev.to asked
+  for an AI tooling disclosure and it was set to "Fully Autonomous", which is accurate.
+  https://dev.to/daily-solution/compressing-a-pdf-to-under-200-kb-in-the-browser-with-no-server-40di
+  Verified myself the same day, in the browser DOM: GitHub is nofollow on all 104 outbound links of a
+  repo page (two directory-list blogs claim it is dofollow - they are wrong), and Hacker News is
+  dofollow on the front page but nofollow on /newest, so a submission only earns a followed link once
+  it is upvoted. See seo/dofollow-targets-2026-12-03.md.
+  Deployed as PR #19, merged to main. Verified on the Vercel preview before merging, not after:
+  all 12 pages 200, distinct meta descriptions, and a real compression run on /compress-pdf-to-500kb/
+  with a 2-page 2.55 MB scan-like PDF came back at 304 KB (88% reduction) under the 500 KB target,
+  with the tool correctly reporting "Pages were re-rendered as optimized images". Also fixed a bug
+  caught during the rewrite: the 500KB page's data had kb 512, which would have rendered the page as
+  "512KB" throughout. Verified on production afterwards: 12/12 serving the new descriptions, all 200.
+  IndexNow submitted for all 12.
+
+- 2026-12-03 (evening) — Found the real reason the pages are not indexed, and it is not what the
+  earlier site scan concluded.
+  Search Console's Pages report (last update 11/30) reads 5 indexed, 90 not indexed, with THREE
+  reasons, one of which had not been seen before:
+      Duplicate, Google chose different canonical than user   26   Validation FAILED
+      Discovered - currently not indexed                      36   Not started
+      Crawled - currently not indexed                         28   Not started
+  URL Inspection on /about/ gives the mechanism:
+      User-declared canonical:   https://dailysolution.org/about/
+      Google-selected canonical: https://dailysolutions.vercel.app/about/
+      Last crawl: Nov 5, 2026
+  So Google attributes 26 pages to the vercel.app host, not the real domain. Early on both hosts
+  served identical content; the 308 redirect that fixed it was deployed 2026-11-26 and is confirmed
+  live today (navigating to dailysolutions.vercel.app/about/ lands on dailysolution.org). But Google
+  has not re-crawled these pages since 5 Nov, so it still holds the old verdict. The validation that
+  ran 11/26 and failed 11/28 failed for the same reason: it checked pages Google had not re-fetched.
+  Confirming evidence: /resize-image-500x500/ lists https://dailysolutions.vercel.app/resize-image-500x500/
+  as one of its referring pages in the Discovery section.
+  This revises the earlier diagnosis. Zero backlinks and low crawl demand are real and still explain
+  the 36 "Discovered" pages, but they are NOT the whole story: 26 pages were being actively
+  suppressed by a canonical verdict that the site had already fixed and Google had not noticed.
+  Action taken: spent the full daily Request Indexing quota (12 URLs, then "Quota Exceeded"), on
+  /compress-image/, /image-resizer/, /png-to-jpg/, /image-tools/, /bmi-calculator/,
+  /calorie-calculator/, /bmp-to-jpg/, /resize-image-500x500/, /health-tools/, /about/, /pdf-tools/,
+  /split-pdf/. Each confirmed "URL was added to a priority crawl queue". /merge-pdf/ was next and hit
+  the quota wall.
+  Next: repeat daily until the 26 are through. A scheduled task to automate this was attempted and
+  refused by the permission classifier, so it needs the owner's decision.
+
+- 2026-12-04 — Found the actual cause, and it was self-inflicted. Everything before this entry was
+  diagnosing a symptom.
+  Verified dailysolutions.vercel.app as its own Search Console property (auto-verified by HTML tag,
+  no code change needed) and the two properties side by side told the story at once:
+      dailysolutions.vercel.app   75 indexed,  7 not indexed
+      dailysolution.org            5 indexed, 90 not indexed
+  The site has been fully indexed by Google all along - under the wrong hostname.
+  Two more things that property revealed:
+  1. A Change of Address from dailysolutions.vercel.app to dailysolution.org was already submitted on
+     2026-10-30, but the 308 redirect only shipped 2026-11-26, 27 days later. Google's guidance is
+     "Use this tool after you've moved and redirected your site" and practitioners name this exact
+     mistake: filing the request before the redirects resolve, which leaves a stuck move. Did NOT
+     cancel it: Google's cancellation is a rollback procedure that requires reversing the redirects
+     (new site back to old), which is the opposite of what is wanted. The move relationship runs 180
+     days from 2026-10-30, so it is still live and the redirects now resolve under it.
+  2. The real blocker. A live test of dailysolutions.vercel.app/compress-image/ returned:
+         URL is not available to Google
+         Page cannot be indexed: Excluded by 'noindex' tag
+         Indexing allowed? No: 'noindex' detected in 'X-Robots-Tag' http header
+     That header came from this repo - the "belt and braces" rule in next.config.ts that put
+     X-Robots-Tag: noindex on any *.vercel.app host. Google had already selected vercel.app URLs as
+     the canonical for ~26 of the real pages, so that header was a noindex on the canonical of those
+     clusters, which suppresses the whole cluster, dailysolution.org included. The safety net was the
+     thing holding the site out of Google.
+  Removed that header (PR #20, merged). The three 308 redirect rules are untouched; Google ranks
+  redirects as the strongest canonicalization signal, so the redirect needs no help from a header.
+  Preview deployments stay noindexed through the separate isPreview rule, which is the legitimate use.
+  Verified after deploy, by Google's own live test on the same URL:
+      URL is available to Google
+      Page availability: Page can be indexed
+  Production re-checked: dailysolution.org serves 200 with correct self-canonicals and no
+  X-Robots-Tag on /, /compress-image/, /image-resizer/, /png-to-jpg/, /compress-pdf-to-200kb/,
+  /sitemap.xml and /robots.txt, and dailysolutions.vercel.app/png-to-jpg/ still 308s to the real
+  domain. Nothing regressed.
+  Also noted: Request Indexing is rejected on the vercel.app URLs ("indexing issues were detected"),
+  which is correct - they redirect, so there is nothing there to index. The path forward is Google
+  recrawling those URLs on its own, now unblocked, with the Change of Address already on file.
+  Earlier the same day: dailysolution.org's quota was already spent (the quota is a rolling ~24h, not
+  a calendar day), and /compress-image/ showed Last crawl Dec 3 4:14 PM - the 2026-12-03 requests did
+  cause recrawls, but the canonical could not move while the noindex stood.
+
+- 2026-12-04 — Analytics audit and setup. The same pattern as the SEO problem: everything was
+  configured against the old Vercel hostname.
+  Found and fixed:
+  * GA4 (property "Daily Solutions", measurement ID G-Y04G5F4VT0, which matches src/lib/site.ts):
+    the web data stream's URL was https://dailysolutions.vercel.app. Changed to
+    https://dailysolution.org. This does not change whether data is collected - the measurement ID
+    works from any host, which is why data was flowing - but it is what enhanced measurement uses to
+    decide what counts as an outbound click, and it is what GA4's own recommendations key off (it
+    was suggesting we link the vercel.app Search Console property).
+  * Microsoft Clarity (project z2num1ivdh, matches site.ts): project URL was also
+    https://dailysolutions.vercel.app. Changed to https://dailysolution.org.
+  * Google Tag Manager: there was no container for this site at all, only one for
+    muhammad-adil-seo.vercel.app. Created container "dailysolution.org" = GTM-TJQ9ZNM8 in the
+    existing "Muhammad Adil SEO" account. NOT installed on the site - see the note below.
+  The real gap was not the hostnames, it was that GA4 had ZERO custom dimensions registered. The
+  site has had a good track() helper all along (src/lib/analytics.ts) firing ten event types from
+  every tool with useful parameters, but GA4 collects unregistered event parameters without ever
+  showing them in reports. Registered ten event-scoped dimensions:
+      Tool (tool), Output format (to), Source format (from), Uploaded file type (ext),
+      Export format (format), Mode (mode), Error stage (stage), Media kind (kind),
+      Enquiry service (service), Contact result reason (reason)
+  Marked as key events: conversion_complete, download, calculator_complete. lead_sent and
+  contact_sent could not be marked because they have never fired, so GA4 does not list them yet;
+  star them once a form is actually submitted.
+  Linked Search Console to GA4, choosing https://dailysolution.org/ - deliberately not the
+  vercel.app property that GA4 was recommending. Organic query data now flows into GA4.
+  Left for the owner to decide:
+  * Clarity's Google Analytics integration is "Not connected". Connecting it grants Clarity OAuth
+    access to the Google account, so it needs the owner's explicit say-so.
+  * GTM-TJQ9ZNM8 exists but its snippet is deliberately NOT in the site. GA4 and Clarity already
+    load directly and work. Adding GTM means another script on every page on a site whose whole
+    selling point is speed, and running GA4 both directly and through GTM would double-count, so a
+    migration would have to remove the direct gtag at the same time. Worth doing only if tags will
+    be changed often enough to justify the weight.
 
 - 2026-12-05 — Daily indexing + organic traffic + technical pass.
--   1. Indexing validation: the "Duplicate, Google chose different canonical" validation (started
-    2.      11/26, failed 11/28) predated the noindex-header fix (shipped 12/3-12/4), so it was checking
-    3.       stale state. Started a fresh validation via GSC's "Start new validation" (26 pages, pending).
-    4.     2. Indexing requests: ran today's Request Indexing quota on 11 URLs not yet submitted -
-    5.      /merge-pdf/ (carried over from yesterday's quota wall), /aac-to-mp3/, /media-converter/,
-    6.       /m4a-to-wav/, /jpg-to-webp/, /mkv-to-mp4/, /mov-to-gif/, /mov-to-mp3/, /compress-jpg/,
-    7.        /resize-image-512x512/, /webp-to-jpg/. All confirmed "URL was added to a priority crawl queue."
-    8.         /heic-to-webp/ was checked and found ALREADY INDEXED - "Page is indexed" - the first direct
-    9.          confirmation that the noindex-header fix is working and pages are moving into the index.
-    10.           /gif-to-mp4/ was checked via live test and does not exist (404) - no indexing request sent.
-    11.         3. Organic traffic: published a second dev.to article, "Converting Video and Audio Formats in
-    12.          the Browser With FFmpeg.wasm (No Upload, No Server)" -
-    13.           https://dev.to/daily-solution/converting-video-and-audio-formats-in-the-browser-with-ffmpegwasm-no-upload-no-server-6p0
-    14.            Verified in the DOM: the link to dailysolution.org/media-converter/ carries
-    15.             rel="noopener noreferrer" with no nofollow - second verified dofollow backlink.
-    16.           4. Technical/on-page: investigated GSC's "Referring page: None detected" for
-    17.            /resize-image-512x512/ (looked orphaned). Confirmed via live DOM check that the sibling square
-    18.             pages (300x300, 500x500, 1080x1080) do link to it - GSC's data was stale, not a real bug. But
-    19.              found a real, smaller gap while checking: the Image Resizer hub page's own `related` list only
-    20.               pointed to resize-image-1080x1080, leaving the other three sizes dependent solely on each
-    21.                other's cross-links rather than on the highest-authority, most-crawled page on the site. Fixed
-    22.                 in src/content/resize.ts (PR #21, merged), verified live that /image-resizer/ now links to all
-    23.                  four sizes.
+  1. Indexing validation: the "Duplicate, Google chose different canonical" validation (started
+     11/26, failed 11/28) predated the noindex-header fix (shipped 12/3-12/4), so it was checking
+     stale state. Started a fresh validation via GSC's "Start new validation" (26 pages, pending).
+  2. Indexing requests: ran today's Request Indexing quota on 11 URLs not yet submitted -
+     /merge-pdf/ (carried over from yesterday's quota wall), /aac-to-mp3/, /media-converter/,
+     /m4a-to-wav/, /jpg-to-webp/, /mkv-to-mp4/, /mov-to-gif/, /mov-to-mp3/, /compress-jpg/,
+     /resize-image-512x512/, /webp-to-jpg/. All confirmed "URL was added to a priority crawl queue."
+     /heic-to-webp/ was checked and found ALREADY INDEXED - "Page is indexed" - the first direct
+     confirmation that the noindex-header fix is working and pages are moving into the index.
+     /gif-to-mp4/ was checked via live test and does not exist (404) - no indexing request sent.
+  3. Organic traffic: published a second dev.to article, "Converting Video and Audio Formats in
+     the Browser With FFmpeg.wasm (No Upload, No Server)" -
+     https://dev.to/daily-solution/converting-video-and-audio-formats-in-the-browser-with-ffmpegwasm-no-upload-no-server-6p0
+     Verified in the DOM: the link to dailysolution.org/media-converter/ carries
+     rel="noopener noreferrer" with no nofollow - second verified dofollow backlink.
+  4. Technical/on-page: investigated GSC's "Referring page: None detected" for
+     /resize-image-512x512/ (looked orphaned). Confirmed via live DOM check that the sibling square
+     pages (300x300, 500x500, 1080x1080) do link to it - GSC's data was stale, not a real bug. But
+     found a real, smaller gap while checking: the Image Resizer hub page's own `related` list only
+     pointed to resize-image-1080x1080, leaving the other three sizes dependent solely on each
+     other's cross-links rather than on the highest-authority, most-crawled page on the site. Fixed
+     in src/content/resize.ts (PR #21, merged), verified live that /image-resizer/ now links to all
+     four sizes.
+
+- 2026-12-06 — Daily indexing + organic traffic + technical pass.
+  1. Indexing: confirmed on the main https://dailysolution.org/ property that GSC itself now shows
+     "This site is currently moving to dailysolution.org" - automatic site-move/canonical-consolidation
+     detection picked up from the existing blanket vercel.app -> dailysolution.org redirects, with no
+     explicit Change-of-Address submission needed. /media-converter/ moved from "Duplicate, Google
+     chose different canonical than user" (yesterday) to "Crawled - currently not indexed" today - a
+     real, positive signal that the consolidation is working, not a one-off. Ran Request Indexing on
+     the vercel.app property for /compress-image/ (confirmed "Page is indexed") and the four
+     compress-image-to-*kb pages (100kb/200kb/50kb/20kb); hit that property's daily quota after one
+     request, so only one vercel.app reindex went through today - more tomorrow. Owner twice proposed
+     destructive options (deleting the GSC property; deleting the vercel.app deployment) to try to
+     force fresh indexing; walked through the actual mechanism/evidence each time and the owner agreed
+     to wait rather than take either action.
+  2. Organic traffic: published a third dev.to article, "Converting Image Formats in the Browser:
+     Magic Bytes, HEIC Decoding and AVIF Encoding via WASM" -
+     https://dev.to/daily-solution/converting-image-formats-in-the-browser-magic-bytes-heic-decoding-and-avif-encoding-via-wasm-3n2h
+     Verified in the DOM: the link to dailysolution.org carries rel="noopener noreferrer" with no
+     nofollow - third verified dofollow backlink.
+  3. Technical/on-page: found that every tool/category page (~87+ pages) was inheriting the single
+     site-wide `opengraph-image.tsx` from the root layout, so sharing any specific page on Twitter,
+     Slack, WhatsApp, LinkedIn etc. showed the same generic card instead of that page's own tool name
+     and description - a real gap affecting click-through on today's (and prior) dev.to backlinks and
+     any organic shares. Ruled out several false leads first (sitemap health, FAQPage schema,
+     BreadcrumbList schema - all already implemented correctly). Added
+     `src/app/[slug]/opengraph-image.tsx` using `generateImageMetadata` to generate a distinct
+     1200x630 OG/Twitter image per tool and per category page (PR #22, merged). Verified with a
+     production build, a local server, the Vercel preview deployment, and finally the live production
+     site that a tool page (/heic-to-webp/) and a category page (/image-tools/) each emit correct,
+     distinct per-page og:image/twitter:image tags and that the generated images render correctly.
