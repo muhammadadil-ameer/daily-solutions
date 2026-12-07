@@ -66,20 +66,26 @@ export const gapMediaTools: Tool[] = [
         ],
       },
       {
-        heading: "Large MKV files",
+        heading: "Why MKV files from rips and downloads are often huge",
         paragraphs: [
-          "Because conversion runs on your own device, very long movies take time. Files up to 500 MB are supported; for bigger files, desktop software such as HandBrake or FFmpeg is a better fit.",
+          "MKV is the usual container for ripped movies and TV episodes precisely because it can hold multiple audio tracks, subtitle tracks and high-bitrate video together in one file — useful for an archive, awkward for a TV or phone that just wants to play one thing. Because this runs entirely on your own device rather than a server, a very long movie will take real time to process; files up to 500 MB are supported here, and for anything larger, desktop software such as HandBrake handles it faster.",
         ],
       },
-      { heading: "How the converter works", paragraphs: [engine] },
+      {
+        heading: "MKV plays fine on my laptop — why not my TV or iPhone?",
+        paragraphs: [
+          "Your computer's media player likely has a software decoder that handles almost any container, including MKV. Smart TVs, streaming sticks and iPhone's built-in player are far pickier, and MKV support is inconsistent or absent entirely — converting to MP4 with H.264 sidesteps the guesswork since that combination is close to universally supported.",
+        ],
+      },
     ],
     faqs: [
       { q: "Are subtitles kept?", a: "Only the main video and audio tracks are converted. Embedded subtitle tracks are not carried over." },
       { q: "Is MKV to MP4 free here?", a: "Yes, completely free with no watermark and no signup." },
       { q: "How long does it take?", a: "Roughly as long as the video plays, often longer on phones. Choose “Small file” for faster results." },
+      { q: "Will converting to MP4 reduce the video quality?", a: "Choose “High” and the result is visually indistinguishable from the source for most content. Some quality loss is inherent to re-encoding, but it's not visible at that setting on typical movie or phone footage." },
     ],
     related: ["webm-to-mp4", "avi-to-mp4", "mov-to-mp4", "video-to-mp3", "media-converter"],
-    keywords: ["mkv", "mp4", "video", "convert", "movie"],
+    keywords: ["mkv to mp4 converter", "mkv won't play on tv", "convert mkv to mp4 online free", "mkv to mp4 no watermark"],
   },
   {
     slug: "avi-to-mp4",
