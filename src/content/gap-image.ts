@@ -102,9 +102,9 @@ export const gapImageTools: Tool[] = [
         ],
       },
       {
-        heading: "Where old BMP files tend to come from",
+        heading: "Clearing out a whole folder of old BMPs at once",
         paragraphs: [
-          "The most common sources are the Windows Snipping Tool and Paint saving in their old default format, scientific and medical imaging software, and some older scanner and fax utilities. None of these need BMP specifically today – switching the save format at the source avoids the problem for future files, and converting here clears up what already exists.",
+          "If you've found a folder full of .bmp files from an old backup or an exported archive, add them all in one go rather than one at a time — the ZIP download at the end keeps every converted JPG together, so a folder that was several hundred megabytes of BMP often comes back under 10% of that size as JPG.",
         ],
       },
     ],

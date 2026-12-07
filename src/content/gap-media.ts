@@ -66,26 +66,19 @@ export const gapMediaTools: Tool[] = [
         ],
       },
       {
-        heading: "Why MKV files from rips and downloads are often huge",
+        heading: "Why MKV shows up so often in ripped movies and TV",
         paragraphs: [
-          "MKV is the usual container for ripped movies and TV episodes precisely because it can hold multiple audio tracks, subtitle tracks and high-bitrate video together in one file — useful for an archive, awkward for a TV or phone that just wants to play one thing. Because this runs entirely on your own device rather than a server, a very long movie will take real time to process; files up to 500 MB are supported here, and for anything larger, desktop software such as HandBrake handles it faster.",
-        ],
-      },
-      {
-        heading: "MKV plays fine on my laptop — why not my TV or iPhone?",
-        paragraphs: [
-          "Your computer's media player likely has a software decoder that handles almost any container, including MKV. Smart TVs, streaming sticks and iPhone's built-in player are far pickier, and MKV support is inconsistent or absent entirely — converting to MP4 with H.264 sidesteps the guesswork since that combination is close to universally supported.",
+          "Rip and encode tools default to MKV because it can hold several audio languages, subtitle tracks and a high-bitrate video stream side by side in one archive-quality file — exactly the flexibility an archive wants and a TV or phone doesn't need. Converting here keeps only the main video and audio track, which is all most playback devices will use anyway.",
         ],
       },
     ],
     faqs: [
-      { q: "Are subtitles kept?", a: "Only the main video and audio tracks are converted. Embedded subtitle tracks are not carried over." },
       { q: "Is MKV to MP4 free here?", a: "Yes, completely free with no watermark and no signup." },
       { q: "How long does it take?", a: "Roughly as long as the video plays, often longer on phones. Choose “Small file” for faster results." },
-      { q: "Will converting to MP4 reduce the video quality?", a: "Choose “High” and the result is visually indistinguishable from the source for most content. Some quality loss is inherent to re-encoding, but it's not visible at that setting on typical movie or phone footage." },
+      { q: "Does the MP4 keep the same audio language as the MKV?", a: "The default or first audio track is kept. If your MKV has multiple language tracks, only the one selected by the source gets carried into the MP4 – alternate language tracks are not preserved." },
     ],
     related: ["webm-to-mp4", "avi-to-mp4", "mov-to-mp4", "video-to-mp3", "media-converter"],
-    keywords: ["mkv to mp4 converter", "mkv won't play on tv", "convert mkv to mp4 online free", "mkv to mp4 no watermark"],
+    keywords: ["mkv to mp4 converter free", "mkv to mp4 converter online", "convert ripped movie mkv to mp4"],
   },
   {
     slug: "avi-to-mp4",
