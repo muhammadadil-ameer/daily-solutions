@@ -522,3 +522,35 @@ Gap backlog (from 2026-10-27 analysis; remove items once a page exists):
      production build, a local server, the Vercel preview deployment, and finally the live production
      site that a tool page (/heic-to-webp/) and a category page (/image-tools/) each emit correct,
      distinct per-page og:image/twitter:image tags and that the generated images render correctly.
+- 2026-12-07 — Daily cycle under the new priority order (indexing is now the dominant #1 focus,
+  per owner instruction; on-page/technical/monitoring continues as normal daily routine).
+  1. Indexing (priority #1): drilled into the "Duplicate, Google chose different canonical than
+     user" bucket on the main https://dailysolution.org/ property - now down to 16 affected pages
+     (from 26 previously), while "Crawled - currently not indexed" grew from 28 to 40 pages. This is
+     the expected, positive shift: pages are moving out of canonical confusion and into the normal
+     crawl/indexing queue, consistent with yesterday's site-move detection taking effect. Ran Request
+     Indexing on four pages (mkv-to-mp4, about, bmp-to-jpg, calorie-calculator) - all four succeeded -
+     before hitting "Quota Exceeded" on the fifth (/image-tools/). Note: the real-world daily cap on
+     this property is 4 requests, lower than the "10/day" figure previously written in this log -
+     correcting that assumption for future planning. Remaining untried "Duplicate" candidates for
+     tomorrow: image-tools, extract-pdf-pages, protein-calculator, ideal-weight-calculator,
+     compress-png, mp3-to-wav, gif-to-jpg, organize-pdf, plus the compress-image family (only ever
+     requested on the now-deleted vercel.app property, so still eligible here).
+  2. Organic traffic: published a fourth dev.to article, "BMR, TDEE and Ideal Weight Calculators: The
+     Formulas Disagree and That's the Point" -
+     https://dev.to/daily-solution/bmr-tdee-and-ideal-weight-calculators-the-formulas-disagree-and-thats-the-point-4i5d
+     A new topic area (health calculators) not covered by the previous three articles (PDF, video/audio,
+     image conversion), chosen deliberately to also carry links to the exact pages targeted for
+     indexing today (calorie-calculator, BMR/TDEE, ideal-weight-calculator). Verified in the DOM: the
+     link to https://dailysolution.org/health-tools/ carries rel="noopener noreferrer" with no
+     nofollow - fourth verified dofollow backlink.
+  3. Technical/on-page + monitoring: GSC Crawl Stats confirmed healthy (Host status "no problems" over
+     trailing 90 days, 98% OK responses, avg response time 132ms, 92%/8% Refresh/Discovery split) - no
+     crawl errors or anomalies from yesterday's vercel.app domain disconnect. Core Web Vitals report
+     shows "Not enough usage data in the last 90 days" for both mobile and desktop - expected for a
+     low-traffic site, not a regression. GA4 (Daily Solutions property, 560600081) confirmed tracking
+     correctly (page views recorded for About, Contact and other pages). Microsoft Clarity (Daily
+     Solutions project) confirmed healthy: 12 sessions in the last 3 days, 0 JavaScript errors, 0% rage
+     clicks, only 1 dead-click session - no tracking breakage from the domain change. Noted but not
+     urgent: Clarity flags LCP as "poor" (performance score 73/100, from only 2 pageviews) - worth a
+     closer look on a future technical pass once more traffic data accumulates.
