@@ -554,3 +554,31 @@ Gap backlog (from 2026-10-27 analysis; remove items once a page exists):
      clicks, only 1 dead-click session - no tracking breakage from the domain change. Noted but not
      urgent: Clarity flags LCP as "poor" (performance score 73/100, from only 2 pageviews) - worth a
      closer look on a future technical pass once more traffic data accumulates.
+
+- 2026-12-07 (later) — New standing daily task started: content optimization (keyword-targeted,
+  unique, humanized), 10 pages/day going forward per owner instruction, alongside the usual
+  indexing/traffic/technical routine.
+  1. Found a real, literal duplicate-content problem: a shared `mifflin` formula paragraph and a
+     shared `estimateNote` disclaimer paragraph in src/content/health.ts were reused verbatim across
+     4-5 health-calculator pages (the hub, calorie-calculator, bmr-calculator, tdee-calculator,
+     macro-calculator) - the exact kind of thing Google's "Duplicate, Google chose different
+     canonical than user" flag targets. Removed both shared constants and gave each of those 5 pages
+     its own uniquely-worded explanation (same underlying facts/formulas, different wording and
+     framing per page).
+  2. Also expanded 5 more pages that were thin or flagged duplicate in GSC: protein-calculator,
+     ideal-weight-calculator, compress-png, bmp-to-jpg, mkv-to-mp4 - added new sections and FAQs
+     targeting real search phrasing (e.g. "how much protein per day", "bmp to jpg converter",
+     "mkv to mp4 converter free" - the last one pulled from real query data already on file in
+     extras-queries.ts).
+  3. Caught and fixed a second-layer duplication risk before shipping: src/content/extras.ts and
+     extras-queries.ts merge additional sections/FAQs onto some pages by slug at build time (a system
+     from a prior session for thin-content pages). Two of today's new sections (on bmp-to-jpg and
+     mkv-to-mp4) initially overlapped almost word-for-word with existing merged content - caught by
+     reading the merged, rendered page output rather than just the source file, and fixed with a
+     second commit before merging.
+  4. All 10 pages (health-calculator, calorie-calculator, bmr-calculator, tdee-calculator,
+     macro-calculator, protein-calculator, ideal-weight-calculator, compress-png, bmp-to-jpg,
+     mkv-to-mp4) shipped via PR #23, verified on the Vercel preview (both before and after the fix),
+     merged, and confirmed live on production with no console errors.
+  5. GSC Request Indexing quota for today was already used up by the morning's indexing task, so
+     re-requesting indexing for these 10 changed pages is queued for tomorrow.
