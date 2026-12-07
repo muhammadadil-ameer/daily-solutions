@@ -89,18 +89,33 @@ export const gapImageTools: Tool[] = [
     howTo: ["Add your .bmp files.", "JPG is preselected.", "Press “Convert” and download, or get all files as a ZIP."],
     sections: [
       {
+        heading: "Why BMP files are so large in the first place",
+        paragraphs: [
+          "BMP stores every pixel with essentially no compression, which was fine on 1990s Windows PCs but produces files far bigger than any modern format for the same image. A photo that would be 500 KB as JPG can easily be 5–10 MB as BMP, purely from the format, not the content.",
+          "That size is also why BMP rarely survives contact with the modern web: most upload forms, CMS platforms and messaging apps either reject .bmp outright or silently convert it, which is the usual reason people end up looking for a converter in the first place.",
+        ],
+      },
+      {
         heading: "BMP to JPG or PNG?",
         paragraphs: [
-          "For photos, JPG gives the smallest files. For screenshots and graphics with text, choose PNG in the “Convert to” list – it is lossless and keeps text perfectly sharp while still being much smaller than BMP.",
+          "For photos, JPG gives the smallest files by a wide margin. For screenshots and graphics with text or sharp UI edges, choose PNG in the “Convert to” list instead – it is lossless and keeps text perfectly sharp while still being much smaller than the original BMP.",
+        ],
+      },
+      {
+        heading: "Clearing out a whole folder of old BMPs at once",
+        paragraphs: [
+          "If you've found a folder full of .bmp files from an old backup or an exported archive, add them all in one go rather than one at a time — the ZIP download at the end keeps every converted JPG together, so a folder that was several hundred megabytes of BMP often comes back under 10% of that size as JPG.",
         ],
       },
     ],
     faqs: [
       { q: "How much smaller will my file be?", a: "Usually 80–95% smaller as JPG, depending on the image." },
       { q: "Can I convert many BMP files at once?", a: "Yes. Add them all and download a ZIP." },
+      { q: "Why won't this website accept my BMP file?", a: "Most upload forms and content platforms only accept JPG, PNG or WebP. Converting to JPG here is usually the quickest fix." },
+      { q: "Will text in a BMP screenshot stay sharp after converting?", a: "Choose PNG rather than JPG for screenshots with text – PNG is lossless, so sharp edges and small text stay crisp, while JPG can introduce slight blur around hard edges." },
     ],
     related: ["image-converter", "png-to-jpg", "tiff-to-jpg", "compress-jpg"],
-    keywords: ["bmp", "bitmap", "jpg", "jpeg", "convert"],
+    keywords: ["bmp to jpg converter", "convert bitmap to jpg", "bmp file too large", "bmp to jpeg online"],
   },
   {
     slug: "jpg-to-avif",

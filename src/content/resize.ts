@@ -427,19 +427,33 @@ export const resizeTools: Tool[] = [
     ],
     sections: [
       {
-        heading: "Options for smaller PNG files",
+        heading: "Why a PNG won't just compress like a JPG",
         paragraphs: [
-          "Because PNG is lossless, it has no quality slider. The two effective ways to shrink a PNG are reducing its pixel dimensions and converting it to a more efficient format. WebP is the best choice when transparency matters; JPG is fine for photos without transparency.",
-          "If you must keep the PNG format, choose PNG as output and reduce the dimensions. The tool re-encodes the image, which can remove unused metadata.",
+          "PNG is a lossless format, so there's no quality slider to drag down the way there is with JPG — every pixel is stored exactly, which is exactly why screenshots and logos saved as PNG balloon in size. The two things that actually move the needle are reducing the pixel dimensions and switching to a more efficient format.",
+          "If the image must stay PNG — some CMS and upload forms insist on it — re-encoding through this tool at the same dimensions can still trim a few percent by stripping unused metadata and color-palette bloat left behind by screenshot tools and old editors.",
+        ],
+      },
+      {
+        heading: "Why WebP is preselected here",
+        paragraphs: [
+          "WebP keeps full transparency support — so a logo or icon with a transparent background still displays correctly — while typically landing at 25–50% of the equivalent PNG's size for the same image. That gap is largest on photographic PNGs (screenshots with photos embedded, scanned graphics); it's smaller on simple flat-color logos, which PNG already handles reasonably well.",
+        ],
+      },
+      {
+        heading: "When to pick JPG instead",
+        paragraphs: [
+          "If the PNG has no transparent areas — a screenshot of a document, say — JPG often compresses smaller still than WebP, and it's accepted by literally every upload form and image viewer. Reserve WebP for anything where the transparent background actually needs to survive.",
         ],
       },
     ],
     faqs: [
       { q: "Will WebP keep my transparent background?", a: "Yes. WebP fully supports transparency." },
       { q: "Can I keep the PNG format?", a: "Yes. Select PNG as the output format and reduce dimensions to make it smaller." },
+      { q: "How do I compress a PNG without losing quality?", a: "Reduce the pixel dimensions rather than the format — PNG itself has no lossy quality setting, so resizing down is the only way to shrink it while staying pixel-perfect at the new size." },
+      { q: "Why is my screenshot PNG so much bigger than a photo of the same size?", a: "Screenshots often contain sharp text and UI edges, which compress worse under PNG's algorithm than the smooth gradients in a typical photo. Converting to WebP usually closes most of that gap." },
     ],
     related: ["compress-image", "png-to-webp", "compress-jpg", "image-resizer"],
-    keywords: ["png", "compress", "transparent", "reduce"],
+    keywords: ["compress png", "reduce png file size", "png to webp compress", "shrink png without losing quality"],
   },
   {
     slug: "compress-webp",

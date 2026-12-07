@@ -66,20 +66,19 @@ export const gapMediaTools: Tool[] = [
         ],
       },
       {
-        heading: "Large MKV files",
+        heading: "Why MKV shows up so often in ripped movies and TV",
         paragraphs: [
-          "Because conversion runs on your own device, very long movies take time. Files up to 500 MB are supported; for bigger files, desktop software such as HandBrake or FFmpeg is a better fit.",
+          "Rip and encode tools default to MKV because it can hold several audio languages, subtitle tracks and a high-bitrate video stream side by side in one archive-quality file — exactly the flexibility an archive wants and a TV or phone doesn't need. Converting here keeps only the main video and audio track, which is all most playback devices will use anyway.",
         ],
       },
-      { heading: "How the converter works", paragraphs: [engine] },
     ],
     faqs: [
-      { q: "Are subtitles kept?", a: "Only the main video and audio tracks are converted. Embedded subtitle tracks are not carried over." },
       { q: "Is MKV to MP4 free here?", a: "Yes, completely free with no watermark and no signup." },
       { q: "How long does it take?", a: "Roughly as long as the video plays, often longer on phones. Choose “Small file” for faster results." },
+      { q: "Does the MP4 keep the same audio language as the MKV?", a: "The default or first audio track is kept. If your MKV has multiple language tracks, only the one selected by the source gets carried into the MP4 – alternate language tracks are not preserved." },
     ],
     related: ["webm-to-mp4", "avi-to-mp4", "mov-to-mp4", "video-to-mp3", "media-converter"],
-    keywords: ["mkv", "mp4", "video", "convert", "movie"],
+    keywords: ["mkv to mp4 converter free", "mkv to mp4 converter online", "convert ripped movie mkv to mp4"],
   },
   {
     slug: "avi-to-mp4",

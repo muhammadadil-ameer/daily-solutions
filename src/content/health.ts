@@ -1,19 +1,4 @@
-import type { ContentSection, Tool } from "@/lib/types";
-
-const mifflin: ContentSection = {
-  heading: "Formula used",
-  paragraphs: [
-    "BMR is estimated with the Mifflin-St Jeor equation, which research has found to be among the most accurate for healthy adults: men: 10 × weight (kg) + 6.25 × height (cm) − 5 × age + 5; women: 10 × weight (kg) + 6.25 × height (cm) − 5 × age − 161.",
-    "Daily energy needs (TDEE) are BMR multiplied by an activity factor: 1.2 (sedentary), 1.375 (light), 1.55 (moderate), 1.725 (very active), 1.9 (extra active).",
-  ],
-};
-
-const estimateNote: ContentSection = {
-  heading: "Limits of these estimates",
-  paragraphs: [
-    "Formulas describe averages. Your real needs can differ by 10% or more depending on body composition, genetics, medical conditions and medications. Use the result as a starting point, track your progress for a few weeks and adjust. Pregnant or breastfeeding women, children, and people with medical conditions should ask a doctor or registered dietitian.",
-  ],
-};
+import type { Tool } from "@/lib/types";
 
 const healthRelated = ["calorie-calculator", "bmi-calculator", "bmr-calculator", "tdee-calculator", "macro-calculator", "protein-calculator", "calorie-deficit-calculator", "ideal-weight-calculator"];
 const rel = (self: string) => healthRelated.filter((s) => s !== self).slice(0, 5);
@@ -53,8 +38,12 @@ export const healthTools: Tool[] = [
           "Ideal Weight Calculator: weight ranges from four common formulas and BMI.",
         ],
       },
-      mifflin,
-      estimateNote,
+      {
+        heading: "Why the numbers won't match a friend's exactly",
+        paragraphs: [
+          "Every calculator on this page runs on population-level formulas, not a personal metabolic test. Two people of the same age, height and weight can genuinely burn a few hundred calories a day apart because of muscle mass, genetics or medication — so treat your first result as a starting point rather than a fixed number, then adjust after two or three weeks of real tracking.",
+        ],
+      },
     ],
     faqs: [
       { q: "Are these calculators accurate?", a: "They use well-established formulas, but they give estimates. Individual results vary." },
@@ -85,23 +74,27 @@ export const healthTools: Tool[] = [
       "Press “Calculate” to see maintenance calories and weight loss or gain targets.",
     ],
     sections: [
-      mifflin,
       {
-        heading: "Understanding the targets",
-        list: [
-          "Maintain: calories to keep your current weight.",
-          "Mild weight loss: about 250 kcal below maintenance (≈0.25 kg / 0.5 lb per week).",
-          "Weight loss: about 500 kcal below maintenance (≈0.5 kg / 1 lb per week).",
-          "Weight gain: 250–500 kcal above maintenance, ideally combined with strength training.",
-        ],
-      },
-      {
-        heading: "Minimum intake",
+        heading: "How your daily calorie target is worked out",
         paragraphs: [
-          "Eating too little can make it hard to get enough nutrients. Health organizations commonly suggest not going below about 1,200 kcal per day for women and 1,500 kcal per day for men without medical supervision. The calculator warns you if a target falls below these levels.",
+          "The calculator first works out your maintenance number — roughly how many calories keep your weight where it is today — from your age, sex, height, weight and how active you say you are. That maintenance figure, not some fixed average, is what the weight-loss and weight-gain targets below are then built from.",
         ],
       },
-      estimateNote,
+      {
+        heading: "How many calories should I eat to lose or gain weight?",
+        list: [
+          "Maintain: eat roughly your maintenance number to hold your current weight steady.",
+          "Mild weight loss: about 250 kcal below maintenance — around 0.25 kg (0.5 lb) a week.",
+          "Weight loss: about 500 kcal below maintenance — around 0.5 kg (1 lb) a week, the pace most people find sustainable.",
+          "Weight gain: 250–500 kcal above maintenance, paired with strength training so the gain leans toward muscle rather than fat.",
+        ],
+      },
+      {
+        heading: "Don't cut below a safe floor",
+        paragraphs: [
+          "Going too low makes it hard to get enough protein, vitamins and minerals from food, and tends to backfire with fatigue and muscle loss rather than faster results. As a rough floor, most guidance puts this around 1,200 kcal/day for women and 1,500 kcal/day for men unless a doctor is supervising something lower — the calculator flags it if your target dips under that.",
+        ],
+      },
     ],
     examples: [
       "A 30-year-old woman, 165 cm, 68 kg, moderately active: BMR ≈ 1,400 kcal, maintenance ≈ 2,170 kcal.",
@@ -112,9 +105,10 @@ export const healthTools: Tool[] = [
       { q: "How many calories should I eat to lose weight?", a: "A common approach is about 500 kcal below your maintenance calories, which leads to roughly 0.5 kg (1 lb) of weight loss per week." },
       { q: "Which activity level should I choose?", a: "Be conservative. Most people with desk jobs who exercise 2–3 times a week fit “Lightly active”." },
       { q: "Why does my weight not change as predicted?", a: "Water, food volume and hormones cause day-to-day swings. Judge progress over 2–4 weeks and adjust by 100–200 kcal if needed." },
+      { q: "Is this the same as a keto or intermittent fasting calculator?", a: "No — this tool sets a total daily calorie number only. How you split that number across meals, or whether you fast for part of the day, is up to you; the Macro Calculator can help once you have a calorie target." },
     ],
     related: rel("calorie-calculator"),
-    keywords: ["calorie", "calories", "kcal", "maintenance", "weight loss", "diet"],
+    keywords: ["calorie calculator", "how many calories should i eat", "calories to lose weight", "maintenance calories", "tdee vs calorie calculator"],
   },
   {
     slug: "bmi-calculator",
@@ -186,20 +180,27 @@ export const healthTools: Tool[] = [
     disclaimer: true,
     howTo: ["Enter age, sex, height and weight.", "Press “Calculate” to see your BMR in kcal per day."],
     sections: [
-      mifflin,
       {
-        heading: "BMR vs TDEE",
+        heading: "The Mifflin-St Jeor equation",
         paragraphs: [
-          "BMR is only the energy used at rest. You also burn calories by moving, exercising and digesting food. Total Daily Energy Expenditure (TDEE) includes all of that, and it is the number to use when planning how much to eat.",
+          "This calculator uses Mifflin-St Jeor, a 1990 equation that's generally considered the most accurate resting-metabolism estimate for healthy adults, ahead of the older Harris-Benedict formula it replaced. For men it's 10 × weight (kg) + 6.25 × height (cm) − 5 × age + 5; for women the same calculation minus 161 instead of plus 5.",
+          "That sign difference at the end is the one place people transcribing the formula by hand tend to slip — mixing it up quietly overstates a woman's BMR by roughly 166 kcal, with no error message to catch it.",
+        ],
+      },
+      {
+        heading: "BMR is only the starting point",
+        paragraphs: [
+          "What this number does not include is anything you do: walking to the kitchen, a workout, even digesting the next meal. All of that sits on top of BMR and together they make up Total Daily Energy Expenditure — the TDEE Calculator carries this BMR forward and adds your activity level to it.",
         ],
       },
     ],
     faqs: [
       { q: "Should I eat my BMR in calories?", a: "Generally no. Eating only your BMR is below your total needs. Use the TDEE or Calorie Calculator for intake targets." },
       { q: "Why does BMR go down with age?", a: "Muscle mass tends to decrease with age, which lowers resting energy use." },
+      { q: "Why is my BMR different from a friend's at the same weight?", a: "Age, height and sex all factor into Mifflin-St Jeor, and body composition that the formula can't see — more muscle burns more at rest than more fat does — explains most of the rest of the gap." },
     ],
     related: rel("bmr-calculator"),
-    keywords: ["bmr", "basal metabolic rate", "metabolism", "resting"],
+    keywords: ["bmr calculator", "basal metabolic rate", "mifflin st jeor equation", "resting metabolism"],
   },
   {
     slug: "tdee-calculator",
@@ -215,25 +216,33 @@ export const healthTools: Tool[] = [
     disclaimer: true,
     howTo: ["Enter your details and activity level.", "Press “Calculate” to see your TDEE and a comparison of all activity levels."],
     sections: [
-      mifflin,
       {
-        heading: "Activity levels explained",
+        heading: "TDEE = BMR × an activity multiplier",
+        paragraphs: [
+          "The calculator starts from your BMR Calculator result and multiplies it by a factor for how active a typical week actually is — not how active you'd like to be. Picking the wrong level here is the single most common reason TDEE numbers disappoint people: most desk workers overestimate themselves by a full tier.",
+        ],
         list: [
-          "Sedentary: desk job, little or no exercise.",
-          "Lightly active: light exercise 1–3 days a week.",
-          "Moderately active: moderate exercise 3–5 days a week.",
-          "Very active: hard exercise 6–7 days a week.",
-          "Extra active: physical job plus hard training.",
+          "Sedentary (×1.2): desk job, little or no deliberate exercise.",
+          "Lightly active (×1.375): light exercise 1–3 days a week.",
+          "Moderately active (×1.55): moderate exercise 3–5 days a week.",
+          "Very active (×1.725): hard exercise 6–7 days a week.",
+          "Extra active (×1.9): a physically demanding job on top of hard training.",
         ],
       },
-      estimateNote,
+      {
+        heading: "Why this figure drifts over a few months",
+        paragraphs: [
+          "TDEE isn't fixed — it moves as your weight, muscle mass and even the season change, so the figure you get today is a snapshot, not a permanent target. If you've been eating at a steady calorie level for a few weeks without the expected weight change, that's a cue to recalculate rather than assume the formula was wrong from the start.",
+        ],
+      },
     ],
     faqs: [
       { q: "How do I use TDEE to lose weight?", a: "Eat below your TDEE. A 500 kcal daily deficit leads to about 0.5 kg (1 lb) loss per week." },
       { q: "Is TDEE the same as maintenance calories?", a: "Yes. Eating at your TDEE should keep your weight stable." },
+      { q: "I picked \"moderately active\" but I'm not losing weight — what now?", a: "Drop to the activity level below it and recalculate. Most people sit a full tier lower than they think once they count an honest weekly average rather than their best days." },
     ],
     related: rel("tdee-calculator"),
-    keywords: ["tdee", "total daily energy expenditure", "maintenance calories", "activity"],
+    keywords: ["tdee calculator", "total daily energy expenditure", "tdee for weight loss", "activity multiplier"],
   },
   {
     slug: "macro-calculator",
@@ -259,11 +268,17 @@ export const healthTools: Tool[] = [
           "Protein and carbohydrates have 4 kcal per gram; fat has 9 kcal per gram.",
         ],
       },
-      estimateNote,
+      {
+        heading: "Treat the split as a starting ratio, not a contract",
+        paragraphs: [
+          "The 1.6–2.0 g/kg protein figure and 25% fat floor are reasonable defaults for most people training regularly, but a bodybuilder cutting for a show and someone just trying to eat a bit better don't need the same ratio. Nudge protein up if you're hungry between meals, or fat up if 25% leaves meals feeling unsatisfying — the calories matter more than hitting each gram exactly.",
+        ],
+      },
     ],
     faqs: [
       { q: "Do I need to hit my macros exactly?", a: "No. Staying within about 10% of each target on most days is enough for good results." },
       { q: "Is this suitable for keto?", a: "No. Keto diets use very low carbohydrate targets, which this calculator does not apply." },
+      { q: "Why is my protein target higher than the general RDA?", a: "The RDA of 0.8 g/kg is a minimum to avoid deficiency, not an optimal intake for someone exercising. 1.6–2.2 g/kg is the range most sports-nutrition research supports for building or preserving muscle." },
     ],
     related: rel("macro-calculator"),
     keywords: ["macro", "macros", "protein", "carbs", "fat", "grams", "iifym"],
@@ -294,16 +309,24 @@ export const healthTools: Tool[] = [
       {
         heading: "Spreading protein across meals",
         paragraphs: [
-          "Dividing your protein across 3–5 meals of about 20–40 g each is a practical way to reach your target. Good sources include eggs, dairy, fish, chicken, lentils, beans, tofu and Greek yogurt.",
+          "Dividing your protein across 3–5 meals of about 20–40 g each is a practical way to reach your target, rather than trying to eat it all at dinner. Good sources include eggs, dairy, fish, chicken, lentils, beans, tofu and Greek yogurt.",
+        ],
+      },
+      {
+        heading: "Protein while losing weight",
+        paragraphs: [
+          "This is where protein matters most and is easiest to under-eat. On a calorie deficit your body will pull from muscle as well as fat unless protein intake is high enough to protect it — which is why the calculator pushes the range up toward 2.0–2.2 g/kg specifically for a cutting goal, higher than the 1.6 g/kg that's enough just to maintain.",
         ],
       },
     ],
     faqs: [
       { q: "Can too much protein be harmful?", a: "Intakes up to about 2.2 g/kg are considered safe for healthy adults. People with kidney disease should consult a doctor." },
       { q: "Should I use my current or goal weight?", a: "If you have a lot of weight to lose, using your goal weight gives a more realistic target." },
+      { q: "How much protein do I need to build muscle?", a: "Most research on resistance-trained adults points to 1.6–2.2 g per kg of body weight per day; eating well above that range hasn't been shown to build muscle any faster." },
+      { q: "Is this protein target per day or per meal?", a: "Per day. Split it across your meals rather than trying to hit it in one sitting — see \"Spreading protein across meals\" above." },
     ],
     related: rel("protein-calculator"),
-    keywords: ["protein", "grams", "muscle", "diet"],
+    keywords: ["protein calculator", "how much protein per day", "protein intake for muscle gain", "grams of protein per kg"],
   },
   {
     slug: "calorie-deficit-calculator",
@@ -370,17 +393,25 @@ export const healthTools: Tool[] = [
         ],
       },
       {
-        heading: "Use a range, not a single number",
+        heading: "Why these formulas disagree with each other",
         paragraphs: [
-          "These formulas were developed mainly for medication dosing and do not consider body frame or muscle. The healthy BMI range (18.5–24.9) gives a broader, more practical target.",
+          "All four were written decades ago to help dose medication by body weight, not to define fitness — none of them know whether a given kilogram is muscle or fat, or how broad someone's frame is. That's precisely why a single number from any one of them is worth less than seeing where all four land, alongside the healthy BMI range (18.5–24.9) as a broader, more practical target.",
+        ],
+      },
+      {
+        heading: "What to do if the range feels too low",
+        paragraphs: [
+          "Athletes and anyone who trains with weights regularly often sit comfortably above every formula here, simply because muscle weighs more than the fat it replaced — that's a sign to trust how you look and perform over the number, not a sign something is wrong with you. The healthy BMI range is the more forgiving check in that case.",
         ],
       },
     ],
     faqs: [
       { q: "Which formula is best?", a: "None is clearly best. Looking at the range across formulas and the BMI range is more useful than any single result." },
       { q: "Does this work for very short people?", a: "The formulas are designed for heights above 5 feet (152 cm). Below that, use the BMI range." },
+      { q: "I'm more muscular than average and my \"ideal weight\" looks too low — what should I do?", a: "Lean on the healthy BMI range (18.5–24.9) instead of any single formula's number; none of these formulas can tell muscle from fat, so a muscular build will naturally read above all four." },
+      { q: "Is ideal weight the same for men and women at the same height?", a: "No. Every formula here gives a lower base weight for women than men at the same height, reflecting typical differences in frame and body composition." },
     ],
     related: rel("ideal-weight-calculator"),
-    keywords: ["ideal weight", "healthy weight", "height", "devine", "robinson"],
+    keywords: ["ideal weight calculator", "healthy weight for height", "devine formula", "ideal body weight kg"],
   },
 ];
