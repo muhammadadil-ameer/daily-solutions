@@ -649,3 +649,19 @@ Gap backlog (from 2026-10-27 analysis; remove items once a page exists):
      validation is "Started" - closest to flipping to indexed), publish one more backlink article
      every day or two with direct deep links to target pages (not just the homepage), and get the
      IndexNow automation merged and firing on every future content push once the owner confirms.
+
+- 2026-12-08 (evening) — Owner explicitly asked to delete and recreate the GSC property
+  (https://dailysolution.org/) after being told this would not help and would lose historical data;
+  owner confirmed twice, so it was carried out and the result is recorded here for future reference.
+  1. Removed the property via Settings > Remove property, then re-added it as a URL-prefix property.
+     Ownership auto-verified instantly via the same HTML verification file already deployed on the
+     site (no redeploy needed) - confirms the verification method in use is "HTML file", not a meta
+     tag or DNS record.
+  2. Resubmitted sitemap.xml (now shows "Submitted: Dec 8, 2026", still 94 discovered pages).
+  3. Confirmed prediction: on reload, the Indexing overview still showed the identical "91 not
+     indexed / 4 indexed" split, and Performance history (6 total web search clicks trend) was also
+     still intact - Google had not actually wiped anything tied to the domain's own crawl/index
+     state, which lives independently of the GSC property binding. Net effect of the delete+recreate:
+     zero change to indexing status, no data lost in this case (reinstated same day via the same
+     verified file), but also no benefit - confirms the earlier diagnosis that the real lever is
+     domain authority/backlinks, not GSC property housekeeping.
