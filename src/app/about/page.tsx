@@ -4,7 +4,7 @@ import { StaticPage } from "@/components/StaticPage";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "About",
+  title: "Our Story & Why These Tools Are Free",
   description: `Why ${site.name} exists: simple, free online tools that solve small everyday digital problems quickly and privately.`,
   alternates: { canonical: "/about/" },
 };
