@@ -85,3 +85,6 @@ ask for feedback. Follow subreddit rules, reply to comments, don’t repost.
 | 2026-10-27 | DEV.to | **Published** with owner approval: https://dev.to/daily-solution/i-built-browser-only-image-pdf-and-video-tools-nothing-gets-uploaded-8a – links dofollow, AI disclosure set |
 | 2026-10-27 | AlternativeTo / SaaSHub / Uneed | Not submitted – rules (tool collections / vercel.app) |
 | 2026-10-27 | GitHub | Repo made public; homepage = site URL; 7 topics; README links to site + 11 popular tools |
+
+| 2026-12-08 | DEV.to | **Published**: https://dev.to/daily-solution/extracting-and-reordering-pdf-pages-in-the-browser-with-pdf-lib-no-upload-no-server-3aid – dofollow links to /extract-pdf-pages/ and /organize-pdf/ |
+| 2026-12-08 | DEV.to | **Published**: https://dev.to/daily-solution/converting-gif-to-jpg-and-png-to-compressed-png-entirely-in-the-browser-no-upload-no-server-904 – dofollow links to /gif-to-jpg/ and /compress-png/ (part of 7-day indexing sprint, owner request 2026-12-08) |
