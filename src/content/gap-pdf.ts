@@ -125,14 +125,21 @@ export const gapPdfTools: Tool[] = [
           "Need the pages as pictures instead? Extract them here, then convert the new PDF with PDF to JPG or PDF to PNG.",
         ],
       },
+      {
+        heading: "Why pull pages out instead of just sharing the whole file",
+        paragraphs: [
+          "A 40-page contract or report often has one section someone actually needs – a signature page, an appendix, a single chapter. Sending the whole document means the other person has to find the right pages themselves, and a smaller file is also faster to email or upload where there's a size limit.",
+        ],
+      },
     ],
     faqs: [
       { q: "How do I extract pages from a PDF for free?", a: "Add the PDF, enter the page numbers, press “Extract Pages” and download the new PDF." },
       { q: "Can I extract pages as separate files?", a: "Yes. Use Split PDF and choose “Every page” or custom ranges – each range becomes its own file." },
       { q: "Is the quality kept?", a: "Yes. Pages are copied exactly, so text stays selectable and images are unchanged." },
+      { q: "Can I pick pages out of order, like 5 then 2?", a: "List them in the order you want them to appear – for example 5, 2, 8 – and the new PDF is saved in that order, not the original one." },
     ],
     related: ["split-pdf", "delete-pdf-pages", "pdf-to-jpg", "pdf-to-png", "merge-pdf"],
-    keywords: ["extract", "pages", "pdf", "save pages", "new pdf"],
+    keywords: ["extract pages from pdf", "how to extract pages from pdf", "extract pages from pdf free", "save pdf pages as new pdf"],
   },
   {
     slug: "organize-pdf",
@@ -170,9 +177,10 @@ export const gapPdfTools: Tool[] = [
       { q: "How do I rearrange pages in a PDF?", a: "Add the PDF, use the up and down arrows under each thumbnail to change the order, then press “Save New Order”." },
       { q: "Can I also delete pages here?", a: "Yes. Use the bin icon under a page to remove it before saving." },
       { q: "Is page quality affected?", a: "No. Pages are copied exactly in the new order." },
+      { q: "Can I organize a scanned PDF where pages came out of order?", a: "Yes – this is the most common case. The thumbnails let you see each scanned page at a glance, so an upside-down or out-of-sequence page is easy to spot and move into place." },
     ],
     related: ["rotate-pdf", "delete-pdf-pages", "merge-pdf", "split-pdf", "pdf-tools"],
-    keywords: ["organize", "reorder", "rearrange", "sort", "pages", "pdf"],
+    keywords: ["organize pdf pages", "rearrange pdf pages", "reorder pdf pages free", "how to organize pdf pages"],
   },
   {
     slug: "pdf-to-png",
