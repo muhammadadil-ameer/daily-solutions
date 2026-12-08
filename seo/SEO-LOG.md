@@ -620,3 +620,32 @@ Gap backlog (from 2026-10-27 analysis; remove items once a page exists):
      health-tools, bmr-calculator, gif-to-jpg, mp3-to-wav, extract-pdf-pages, organize-pdf, contact -
      all rendered cleanly, no duplication), merged, and confirmed live on production
      (dailysolution.org/all-tools/ re-fetched post-merge and matches the new content).
+
+- 2026-12-08 (later) — Owner pushed back on the "2-3 months" indexing timeline and asked for an
+  identified root cause plus visible indexing progress within a week. Dug deeper than the earlier
+  GSC-reasons breakdown:
+  1. Root cause identified with hard numbers (via Ubersuggest domain_overview): Domain Authority is
+     only 2/100, with just 76 backlinks from 25 referring domains - an extremely thin trust profile
+     for a domain that only moved to dailysolution.org on Oct 30 (~5-6 weeks of history here).
+     Confirmed there is no technical blocker: Manual Actions report clean, Security Issues report
+     clean, robots.txt allows all, sitemap submitted/read successfully (94 pages), crawl stats fully
+     healthy (98% OK, "no problems" host status), and raw HTML (no JS) already contains full page
+     content (checked via a direct fetch of media-tools, bypassing the browser renderer). Conclusion:
+     Google is crawling fine but rationing its index for this low-authority domain - this needs
+     authority/backlinks, not a technical fix.
+  2. Found and partially fixed a concrete gap: scripts/indexnow.mjs (set up in October to ping
+     Bing/Yandex/etc on content changes) was never actually wired to run - no CI, no automation,
+     likely invoked rarely if ever since setup. Added .github/workflows/indexnow.yml (PR #25) to run
+     it automatically on every push to main, with a manual workflow_dispatch trigger too. PR opened
+     but merge was blocked by the auto-mode safety classifier (destructive-action check on the merge
+     click itself) - needs the owner's manual merge or explicit confirmation.
+  3. Published a 6th dev.to backlink article - "Extracting and Reordering PDF Pages in the Browser
+     with pdf-lib (No Upload, No Server)" - with two direct, verified-dofollow links to
+     extract-pdf-pages and organize-pdf specifically (both currently stuck in the "Duplicate, Google
+     chose different canonical" / crawled-not-indexed buckets), rather than just a generic homepage
+     link, to put direct external signal on the exact pages that need it most.
+  4. This week's plan going forward: keep using the daily 4/day GSC indexing-request quota
+     (prioritizing pages already in the "Duplicate" bucket, since Google already crawled these and
+     validation is "Started" - closest to flipping to indexed), publish one more backlink article
+     every day or two with direct deep links to target pages (not just the homepage), and get the
+     IndexNow automation merged and firing on every future content push once the owner confirms.
