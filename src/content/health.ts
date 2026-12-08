@@ -198,9 +198,10 @@ export const healthTools: Tool[] = [
       { q: "Should I eat my BMR in calories?", a: "Generally no. Eating only your BMR is below your total needs. Use the TDEE or Calorie Calculator for intake targets." },
       { q: "Why does BMR go down with age?", a: "Muscle mass tends to decrease with age, which lowers resting energy use." },
       { q: "Why is my BMR different from a friend's at the same weight?", a: "Age, height and sex all factor into Mifflin-St Jeor, and body composition that the formula can't see — more muscle burns more at rest than more fat does — explains most of the rest of the gap." },
+      { q: "Is a BMR calculator for men different from one for women?", a: "Same equation, different constant: Mifflin-St Jeor adds 5 for men and subtracts 161 for women at the end of the calculation, which is why this tool asks for sex before giving a result — entering the wrong one skews the number by well over 100 kcal." },
     ],
     related: rel("bmr-calculator"),
-    keywords: ["bmr calculator", "basal metabolic rate", "mifflin st jeor equation", "resting metabolism"],
+    keywords: ["bmr calculator", "bmr calculator for men", "basal metabolic rate", "mifflin st jeor equation"],
   },
   {
     slug: "tdee-calculator",

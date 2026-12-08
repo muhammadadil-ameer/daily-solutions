@@ -5,7 +5,7 @@ import { StaticPage } from "@/components/StaticPage";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Contact",
+  title: "Contact & Support",
   description: `Contact ${site.name} for help with a tool, bug reports, new tool suggestions or business inquiries. We usually reply within a few working days.`,
   alternates: { canonical: "/contact/" },
 };
@@ -28,6 +28,12 @@ export default function Contact() {
       <div className="not-prose mt-6">
         <ContactForm />
       </div>
+      <h2>Before you write in</h2>
+      <p>
+        Most questions we get are already answered on the tool's own page – each one has a short FAQ section below
+        the converter or calculator covering file limits, supported formats and common errors. If you've checked
+        there and still need help, the form above or a direct email is the fastest way to reach us.
+      </p>
     </StaticPage>
   );
 }

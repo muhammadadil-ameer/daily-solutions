@@ -132,13 +132,20 @@ export const gapMediaTools: Tool[] = [
         ],
       },
       { heading: "How the converter works", paragraphs: [engine] },
+      {
+        heading: "Who actually needs an MP3 converted to WAV",
+        paragraphs: [
+          "The usual reason isn't quality – it's a program or device that simply refuses MP3. Older answering machines and IVR systems, some car head units, hardware samplers, and digital audio workstations that expect uncompressed input all ask for WAV specifically, so the MP3 has to be converted before it can be loaded.",
+        ],
+      },
     ],
     faqs: [
       { q: "Why is the WAV file so big?", a: "WAV is uncompressed – about 10 MB per minute of stereo audio. That is normal." },
       { q: "Which WAV format is created?", a: "16-bit PCM at the original sample rate, the most widely supported WAV format." },
+      { q: "Can I convert MP3 to WAV for free without installing anything?", a: "Yes. This runs in your browser – add the MP3, the WAV is created on your own device, and nothing is uploaded or installed." },
     ],
     related: ["wav-to-mp3", "m4a-to-wav", "flac-to-mp3", "media-converter"],
-    keywords: ["mp3", "wav", "audio", "convert", "uncompressed"],
+    keywords: ["mp3 to wav converter", "convert mp3 to wav", "mp3 to wav free", "mp3 to wav online"],
   },
   {
     slug: "flac-to-mp3",

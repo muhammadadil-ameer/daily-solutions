@@ -5,6 +5,11 @@ const securityHeaders = [
   { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
   { key: "X-Frame-Options", value: "SAMEORIGIN" },
   { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
+  // Tells the browser to go straight to https on every future visit for a year, instead of requesting
+  // http first and waiting for Vercel's redirect. PageSpeed flagged that redirect as wasted time on
+  // mobile (630ms); this removes it for any repeat visitor without changing the http->https behavior
+  // for a first-time one. Safe to remove later - it is a header, not a one-way browser setting.
+  { key: "Strict-Transport-Security", value: "max-age=31536000; includeSubDomains" },
 ];
 
 // Every *.vercel.app address of this project (dailysolutions.vercel.app and the per-project/per-team aliases

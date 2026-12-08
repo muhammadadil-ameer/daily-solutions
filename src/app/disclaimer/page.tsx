@@ -4,7 +4,7 @@ import { LAST_UPDATED, StaticPage } from "@/components/StaticPage";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Disclaimer",
+  title: "Disclaimer & Tool Limitations",
   description: `Disclaimer for ${site.name}: our health calculators give estimates for general information only and are not medical advice. Read the limits of the tools.`,
   alternates: { canonical: "/disclaimer/" },
 };
