@@ -582,3 +582,41 @@ Gap backlog (from 2026-10-27 analysis; remove items once a page exists):
      merged, and confirmed live on production with no console errors.
   5. GSC Request Indexing quota for today was already used up by the morning's indexing task, so
      re-requesting indexing for these 10 changed pages is queued for tomorrow.
+
+- 2026-12-08 — First day under the new autonomous-monitoring instruction: in addition to the usual
+  4-area daily cycle, any small/medium technical or on-page issue found is now fixed proactively
+  without asking, reserving only large/risky/irreversible changes for owner sign-off.
+  1. Indexing (priority #1): GSC access briefly looked broken (both the Claude-in-Chrome and the
+     built-in-browser profile got "Oops, you don't have access to this property"). Root cause was a
+     wrong resource_id format - `sc-domain:dailysolution.org` is a separate, unverified Domain
+     property; the verified property is the URL-prefix form `https://dailysolution.org/`. Switched
+     resource_id format and access worked immediately with no real permissions issue. Note for
+     future sessions: always use the URL-prefix resource_id for this property, never `sc-domain:`.
+     Requested indexing for 4 of yesterday's 10 optimized pages (today's quota): health-calculator,
+     calorie-calculator, bmr-calculator, tdee-calculator - all four confirmed via the green
+     "Indexing requested" toast. Remaining 6 (macro-calculator, protein-calculator,
+     ideal-weight-calculator, compress-png, bmp-to-jpg, mkv-to-mp4) queued for the next 1-2 days.
+  2. Organic traffic: GA4 spot-checked - healthy, 71 active users over the last 7 days. Noted a
+     China/Singapore traffic spike worth a closer look on a future pass for possible bot traffic;
+     not treated as urgent today.
+  3. Technical/on-page + monitoring (first pass under the new auto-fix instruction): ran an
+     Ubersuggest site audit and PageSpeed audit. Fixed, as safe/reversible small issues: added an
+     HSTS header (Strict-Transport-Security, 1 year + includeSubDomains) in next.config.ts, removing
+     the repeat-visit http->https redirect PageSpeed flagged on mobile (630ms); gave About, Contact
+     and Disclaimer pages more descriptive <title> tags (Ubersuggest flagged these as short);
+     expanded the Contact page body (was thin). Deliberately left the site's existing legacy-slug
+     and vercel.app-canonicalization redirects untouched - those are intentional, documented
+     elsewhere in next.config.ts, not a technical defect.
+  4. Content optimization (10 pages, real-keyword driven via Ubersuggest data): extract-pdf-pages,
+     organize-pdf, gif-to-jpg, mp3-to-wav (new sections/FAQs targeting real search terms like
+     "extract pages from pdf", "organize pdf pages", "gif to jpg converter", "mp3 to wav converter");
+     bmr-calculator (new FAQ for the real ranking query "bmr calculator for men"); image-tools,
+     media-tools, health-tools hub pages and all-tools (new "which tool do I need"/category-intro
+     guidance sections, fixing Ubersuggest's thin-content flag on all four). Checked extras.ts and
+     extras-queries.ts for every touched slug before writing - no overlap. Deliberately left
+     compress-image (already comprehensive) and mov-to-gif/mov-to-mp3 (already rich via
+     extras-queries.ts) untouched.
+  5. All 10 files shipped via PR #24 (7 commits), Vercel preview spot-checked page-by-page (all-tools,
+     health-tools, bmr-calculator, gif-to-jpg, mp3-to-wav, extract-pdf-pages, organize-pdf, contact -
+     all rendered cleanly, no duplication), merged, and confirmed live on production
+     (dailysolution.org/all-tools/ re-fetched post-merge and matches the new content).
