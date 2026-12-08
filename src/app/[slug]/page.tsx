@@ -70,6 +70,27 @@ export default async function Page({ params }: PageProps<"/[slug]">) {
   notFound();
 }
 
+const categoryGuide: Record<string, { heading: string; paragraphs: string[] }> = {
+  "image-tools": {
+    heading: "Which image tool do I need?",
+    paragraphs: [
+      "Changing the file type (HEIC, WebP, AVIF, PNG, JPG and so on so a site or app will accept it) is the Image Converter's job. Changing the pixel dimensions – fitting a photo into 500×500 or a specific aspect ratio – is the Image Resizer. Hitting an exact file size limit in KB, such as 20 KB or 100 KB for a form, is the Image Compressor. Many uploads need two of these at once, which both tools support in a single pass.",
+    ],
+  },
+  "media-tools": {
+    heading: "Which media tool do I need?",
+    paragraphs: [
+      "Swapping the container or codec – MOV to MP4, M4A to MP3, WAV to MP3 – is a converter job, and each pair above has its own page for exactly that. Turning a short clip into a GIF is a separate step, since GIF isn't an audio/video format at all. None of these shrink a file that's already in the right format without changing it – for that, re-export at a lower bitrate using the same converter.",
+    ],
+  },
+  "health-tools": {
+    heading: "Where to start",
+    paragraphs: [
+      "If you only use one calculator, make it TDEE – it's the maintenance number everything else is measured against. BMR on its own is rarely useful day to day; it's the input TDEE multiplies by your activity level. Once you have a TDEE, the Calorie Calculator turns it into a target for losing, maintaining or gaining weight, and Macros and Protein split that target into what to actually eat.",
+    ],
+  },
+};
+
 const categoryFaqs: Record<string, { q: string; a: string }[]> = {
   "image-tools": [
     { q: "Are my images uploaded?", a: "No. All image tools run in your browser. Your images stay on your device." },
@@ -110,6 +131,16 @@ function CategoryPage({ category }: { category: Category }) {
           <h2 className="mb-5 text-2xl font-bold tracking-tight text-ink">All {category.name.toLowerCase()}</h2>
           <ToolGrid tools={rest} />
         </section>
+        {categoryGuide[category.slug] && (
+          <section>
+            <h2 className="mb-3 text-2xl font-bold tracking-tight text-ink">{categoryGuide[category.slug].heading}</h2>
+            {categoryGuide[category.slug].paragraphs.map((p) => (
+              <p key={p} className="max-w-3xl text-base leading-relaxed text-muted">
+                {p}
+              </p>
+            ))}
+          </section>
+        )}
         {category.id === "health" && <HealthDisclaimer />}
         {categoryFaqs[category.slug] && (
           <section>
