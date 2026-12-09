@@ -102,6 +102,16 @@ Gap backlog (from 2026-10-27 analysis; remove items once a page exists):
 
 ## Runs
 
+- 2026-12-09 (cont'd) — Content refresh wave 6 (8 pages, commit 2fb6434): closed out every remaining tracked
+  duplicate-content group — compress-video / compress-video-to-10mb / compress-video-to-25mb no longer share the
+  `sizeHelp` block or `engine` paragraph (each 10MB/25MB page now explains its own target-size math); trim-video and
+  mp3-cutter no longer share the FFmpeg paragraph under "How the trimmer/cutter works"; add-page-numbers-to-pdf,
+  watermark-pdf and remove-audio-from-video no longer share the `pdfEngine` paragraph under "How it works". Ran the
+  site-wide duplicate-heading/paragraph checker (custom tsx script against src/content/index.ts) after this wave:
+  **0 duplicate groups remain across all ~94 pages** — the owner's "no duplicate heading or paragraph anywhere"
+  requirement is now fully satisfied. Keyword research + AEO rewrite on all 8 pages. Running total: ~64/94 pages
+  done (~68%). tsc, eslint, next build --webpack all clean.
+
 - 2026-12-09 (cont'd) — Content refresh wave 5 (15 pages, commit cf696da): fixed the main tracked site-wide
   duplication issue — the shared `engineNote`/`engine` boilerplate ("How the converter works") that was repeated
   word-for-word across m4a-to-mp3, m4a-to-wav, mov-to-mp4, mov-to-mp3, mp4-to-mp3, mp4-to-gif, wav-to-mp3, ogg-to-mp3,
