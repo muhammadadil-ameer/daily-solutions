@@ -106,13 +106,13 @@ export const imageTools: Tool[] = [
     category: "image",
     name: "HEIC to JPG",
     h1: "HEIC to JPG Converter",
-    title: "HEIC to JPG Converter – Free, Bulk, No Quality Loss",
-    updated: "2026-10-25",
+    title: "Free HEIC to JPG Converter Online – Bulk, No Quality Loss",
+    updated: "2026-12-09",
     metaDescription:
-      "Free HEIC to JPG converter. Convert iPhone HEIC/HEIF photos to JPG in bulk without losing quality on Windows, Android or Mac. No app, no signup.",
+      "Free online HEIC to JPG converter. Change iPhone HEIC/HEIF photos to JPG in bulk without losing quality, no app or signup, works on Windows, Android or Mac.",
     short: "Turn iPhone HEIC photos into JPG files that open everywhere.",
     intro:
-      "iPhones save photos as HEIC by default, and many websites, Windows apps and printers cannot open them. Convert HEIC or HEIF photos to standard JPG here. Photos are converted in your browser, not on a server.",
+      "Short answer: add your .heic or .heif photos above, leave JPG selected, press Convert, and each photo downloads as a standard .jpg within seconds — the whole process runs in your browser tab, so nothing is uploaded to a server. iPhones save photos as HEIC by default, and many websites, Windows apps and printers cannot open them; this free online HEIC to JPG converter fixes that in bulk.",
     widget: { type: "image-convert", from: "heic", to: "jpg" },
     popular: true,
     howTo: [
@@ -171,19 +171,20 @@ export const imageTools: Tool[] = [
       { q: "Does it work on iPhone?", a: "Yes. Open this page in Safari or Chrome on your iPhone, choose photos from your library, and download the JPG files." },
     ],
     related: ["heic-to-pdf", "heic-to-png", "heic-to-webp", "image-converter", "compress-jpg", "image-resizer", "webp-to-jpg"],
-    keywords: ["heic", "heif", "iphone", "jpg", "jpeg", "apple", "photo", "bulk", "batch", "windows", "android"],
+    keywords: ["heic to jpg", "free convert heic to jpg", "online heic to jpg converter", "how to change heic to jpg", "freeware convert heic to jpg"],
   },
   {
     slug: "heic-to-png",
     category: "image",
     name: "HEIC to PNG",
     h1: "HEIC to PNG Converter",
-    title: "HEIC to PNG Converter – Free and Lossless",
+    title: "HEIC to PNG Converter Free – Lossless, No Upload",
+    updated: "2026-12-09",
     metaDescription:
-      "Convert HEIC and HEIF images to lossless PNG files for free. Ideal for editing and screenshots. Runs in your browser with no signup.",
+      "Convert HEIC and HEIF images to lossless PNG online for free. Ideal for editing, design work and screenshots. Runs in your browser, no signup needed.",
     short: "Convert HEIC images to lossless PNG for editing.",
     intro:
-      "Convert iPhone HEIC or HEIF images to PNG when you want a lossless file for editing, design work or screenshots. PNG files are larger than JPG but keep every pixel exactly.",
+      "Short answer: add your .heic or .heif files above, keep PNG selected, press Convert, and a pixel-for-pixel PNG downloads for each photo — nothing is uploaded. Choose PNG over JPG whenever you plan to edit, re-save or layer the image, since PNG never loses quality on repeated saves the way JPG does.",
     widget: { type: "image-convert", from: "heic", to: "png" },
     howTo: [
       "Add your HEIC or HEIF files.",
@@ -193,10 +194,16 @@ export const imageTools: Tool[] = [
     ],
     sections: [
       {
-        heading: "When to choose PNG instead of JPG",
+        heading: "When HEIC to PNG beats HEIC to JPG",
         paragraphs: [
-          "PNG is lossless: saving the image again does not reduce its quality. That makes PNG a good choice when you plan to edit the picture in Photoshop, Canva or another editor, or when the image contains text, such as a screenshot of a document.",
-          "For ordinary photos you plan to share, JPG is usually the better choice because PNG files can be three to five times larger.",
+          "PNG is lossless: saving the image again does not reduce its quality. That makes PNG the right choice when you plan to edit the picture in Photoshop, Canva or another editor, or when the HEIC is actually a screenshot or a photo of text (a receipt, a whiteboard, a document page) where JPG's soft compression can blur letters.",
+          "For ordinary photos you only intend to share or print, convert to JPG instead — PNG files from phone photos usually come out three to five times larger with no visible benefit.",
+        ],
+      },
+      {
+        heading: "A browser-only alternative to a desktop HEIC converter",
+        paragraphs: [
+          "Apps like a CloudConvert-style uploader or a dedicated HEIC desktop converter both send your photos to a remote server before giving them back as PNG. This page does the same HEIC-to-PNG decoding entirely on your own device inside the browser tab, so the photos never leave your phone or computer and there's no file-size or daily-count cap tied to an account.",
         ],
       },
     ],
@@ -208,22 +215,23 @@ export const imageTools: Tool[] = [
       { q: "Why is my PNG file much larger than the HEIC?", a: "HEIC uses very efficient lossy compression, while PNG stores the image without loss. Larger files are normal. Use HEIC to JPG if size matters." },
       { q: "Does PNG keep transparency?", a: "Yes, PNG supports transparency. Most iPhone photos have no transparent areas, so the result looks the same." },
       { q: "Is there a limit on the number of files?", a: "You can add many files at once. Processing time depends on the speed of your device." },
+      { q: "Can I convert HEIC to PNG without an account?", a: "Yes. There's no signup and no login — add the files and download the PNGs; nothing is tied to an account or email address." },
     ],
     related: ["heic-to-jpg", "heic-to-webp", "image-converter", "compress-png", "png-to-webp"],
-    keywords: ["heic", "heif", "png", "iphone", "lossless"],
+    keywords: ["heic to png", "convert heic to png", "heic to png converter", "heic to png convert", "converter heic to png"],
   },
   {
     slug: "heic-to-webp",
     category: "image",
     name: "HEIC to WebP",
     h1: "HEIC to WebP Converter",
-    title: "HEIC to WebP Converter – Free, Bulk, Compress",
-    updated: "2026-10-27",
+    title: "HEIC to WebP Converter Free – Bulk, Compress for Web",
+    updated: "2026-12-09",
     metaDescription:
       "Convert HEIC to WebP online free. Bulk convert and compress iPhone photos into small WebP images for websites on Windows, Mac or Android. No upload, no limit.",
     short: "Convert HEIC photos to WebP for fast websites.",
     intro:
-      "Turn iPhone HEIC photos straight into WebP, the compact image format recommended for websites. Convert many photos at once, set the quality to compress them, and download a ZIP – free, with no upload and no daily limit.",
+      "Short answer: add your HEIC photos, keep WebP selected at around 80% quality, press Convert, then download them individually or as one ZIP — the whole album is handled in your browser, with no upload and no daily cap. Converting straight to WebP skips the extra step (and extra file size) of going through JPG first.",
     widget: { type: "image-convert", from: "heic", to: "webp" },
     howTo: [
       "Add your HEIC photos.",
@@ -265,20 +273,20 @@ export const imageTools: Tool[] = [
       { q: "Will WebP open on my computer?", a: "Windows 10/11 and macOS can open WebP files in their default photo apps and in any modern browser." },
     ],
     related: ["heic-to-jpg", "jpg-to-webp", "png-to-webp", "compress-webp", "image-resizer", "image-converter"],
-    keywords: ["heic", "webp", "iphone", "web", "bulk", "compress"],
+    keywords: ["heic to webp", "convert heic to webp", "heic to webp converter", "heic to webp free", "bulk heic to webp"],
   },
   {
     slug: "webp-to-jpg",
     category: "image",
     name: "WebP to JPG",
     h1: "WebP to JPG Converter",
-    title: "WebP to JPG Converter – Free Online, Bulk, High Quality",
-    updated: "2026-10-25",
+    title: "WebP to JPG Converter Free – Bulk, No Extension Needed",
+    updated: "2026-12-09",
     metaDescription:
       "Convert WebP to JPG online free. Batch convert WebP images to high-quality JPG that opens in any app or upload form. No extension, no app, no signup.",
     short: "Make WebP images compatible with any app or form.",
     intro:
-      "Saved an image from a website and got a .webp file that will not open or upload? Convert WebP to JPG here. JPG works with almost every app, editor and upload form.",
+      "Short answer: add your .webp file (or a whole batch) above, leave JPG and 90% quality selected, press Convert, and a .jpg downloads that opens in any app, editor or upload form. Saved an image from a website and got a .webp file that won't open or upload? This is the fix, and it needs no browser extension.",
     widget: { type: "image-convert", from: "webp", to: "jpg" },
     popular: true,
     howTo: [
@@ -314,26 +322,27 @@ export const imageTools: Tool[] = [
       { q: "Why is the JPG larger than the WebP?", a: "WebP compresses more efficiently than JPG, so the same image usually needs more bytes as a JPG." },
     ],
     related: ["webp-to-png", "jpg-to-webp", "png-to-webp", "image-converter", "compress-jpg", "image-resizer"],
-    keywords: ["webp", "jpg", "jpeg", "convert"],
+    keywords: ["webp to jpg", "convert webp to jpg", "change webp to jpg", "webp to jpg converter", "webp to jpg file"],
   },
   {
     slug: "webp-to-png",
     category: "image",
     name: "WebP to PNG",
     h1: "WebP to PNG Converter",
-    title: "WebP to PNG Converter – Keep Transparency",
+    title: "WebP to PNG Converter Free – Keeps Transparency",
+    updated: "2026-12-09",
     metaDescription:
       "Convert WebP images to PNG and keep transparent backgrounds. Free browser-based converter, no signup and no server uploads.",
     short: "Convert WebP to PNG and keep transparent backgrounds.",
     intro:
-      "Convert WebP images to PNG when you need a lossless file or want to keep a transparent background, for example for logos, stickers and icons.",
+      "Short answer: add your .webp file above, leave PNG selected, press Convert — the download keeps any transparent background exactly as it was, with nothing sent to a server. Use this when the WebP is a logo, sticker or icon you need to drop onto a different background.",
     widget: { type: "image-convert", from: "webp", to: "png" },
     howTo: ["Add your .webp files.", "PNG is preselected.", "Press “Convert” and download your PNG files."],
     sections: [
       {
-        heading: "PNG keeps transparency",
+        heading: "PNG keeps transparency that a CloudConvert-style upload also keeps",
         paragraphs: [
-          "Logos and stickers saved from websites are often transparent WebP files. PNG supports the same transparency, so the converted image can be placed on any background in Canva, PowerPoint or a document editor.",
+          "Logos and stickers saved from websites are often transparent WebP files. PNG supports the same transparency, so the converted image can be placed on any background in Canva, PowerPoint or a document editor. The difference from an upload-based converter is only where the work happens: here the WebP never leaves your device, so there's nothing to wait on and no account needed.",
         ],
       },
     ],
@@ -342,19 +351,20 @@ export const imageTools: Tool[] = [
       { q: "Is the transparent background preserved?", a: "Yes. Transparent areas in the WebP stay transparent in the PNG." },
     ],
     related: ["webp-to-jpg", "png-to-webp", "image-converter", "compress-png"],
-    keywords: ["webp", "png", "transparent"],
+    keywords: ["webp to png", "convert webp to png", "webp to png converter", "webp to png convert", "convert from webp to png"],
   },
   {
     slug: "png-to-webp",
     category: "image",
     name: "PNG to WebP",
     h1: "PNG to WebP Converter",
-    title: "PNG to WebP Converter – Smaller Images, Same Look",
+    title: "PNG to WebP Converter Free – Smaller Files, Same Look",
+    updated: "2026-12-09",
     metaDescription:
       "Convert PNG images to WebP to cut file size for your website while keeping transparency. Free, in-browser, batch conversion with ZIP.",
     short: "Shrink PNG images for the web with WebP.",
     intro:
-      "Convert PNG images to WebP to make your web pages load faster. WebP supports transparency like PNG, but files are often much smaller.",
+      "Short answer: add your PNG images, keep WebP selected at 90-100% quality for graphics or 75-85% for photos, press Convert, and compare the before/after size shown for each file. WebP keeps PNG's transparency but typically produces a much smaller file, which is why it's the standard recommendation for speeding up a website's images.",
     widget: { type: "image-convert", from: "png", to: "webp" },
     popular: true,
     howTo: [
@@ -378,7 +388,7 @@ export const imageTools: Tool[] = [
       { q: "Which quality setting should I use?", a: "For logos and screenshots use 90–100%. For photos, 75–85% is normally enough." },
     ],
     related: ["jpg-to-webp", "webp-to-png", "compress-png", "image-converter", "image-resizer"],
-    keywords: ["png", "webp", "website", "speed"],
+    keywords: ["png to webp", "convert png to webp", "png to webp converter", "png to webp online", "png to webp for website"],
   },
   {
     slug: "jpg-to-webp",
@@ -438,13 +448,13 @@ export const imageTools: Tool[] = [
     category: "image",
     name: "JPG to PNG",
     h1: "JPG to PNG Converter",
-    title: "JPG to PNG Converter – Free Online, Bulk, High Quality",
-    updated: "2026-10-27",
+    title: "JPG to PNG Image Converter – Free, Bulk, Lossless",
+    updated: "2026-12-09",
     metaDescription:
       "Convert JPG to PNG online free in high quality. Batch convert JPG or JPEG images to lossless PNG and download all as a ZIP. No signup, no watermark.",
     short: "Convert JPG images to lossless PNG.",
     intro:
-      "Convert JPG or JPEG files to PNG online for free – one image or a whole batch at once. Use it when a website or app asks for PNG, or when you want to edit an image without adding more compression each time you save.",
+      "Short answer: add your JPG or JPEG files above, leave PNG selected, press Convert, and every image downloads as a lossless .png — convert one image or a whole batch in the same step, free and with no signup. Use PNG when a website or app specifically asks for it, or when you'll be editing and re-saving the image repeatedly.",
     widget: { type: "image-convert", from: "jpg", to: "png" },
     howTo: ["Add your JPG images.", "PNG is preselected.", "Press “Convert” and download the PNG files."],
     sections: [
@@ -474,20 +484,20 @@ export const imageTools: Tool[] = [
       { q: "Can I convert many JPG files at once?", a: "Yes. Add multiple files and download them together as a ZIP." },
     ],
     related: ["png-to-jpg", "webp-to-png", "jpg-to-webp", "image-converter", "compress-png"],
-    keywords: ["jpg", "jpeg", "png", "batch", "bulk", "high quality"],
+    keywords: ["jpg to png", "jpg to png format", "jpg to png image converter", "jpg to png convert", "jpg to png conversion"],
   },
   {
     slug: "png-to-jpg",
     category: "image",
     name: "PNG to JPG",
     h1: "PNG to JPG Converter",
-    title: "PNG to JPG Converter – Free, No Quality Loss, Bulk",
-    updated: "2026-10-25",
+    title: "Turn PNG to JPG Online Free – No Quality Loss, Bulk",
+    updated: "2026-12-09",
     metaDescription:
       "Convert PNG to JPG online free without losing quality. Bulk convert PNG images to JPG, reduce file size and meet upload limits. No signup, no watermark.",
     short: "Convert PNG to JPG for smaller files.",
     intro:
-      "Convert PNG images to JPG when a form only accepts JPG or when you need a smaller file for email or upload. Transparent areas are filled with white.",
+      "Short answer: add your PNG files above, keep JPG selected at 85-92% quality, press Convert, and each file downloads as a .jpg that's usually 70-90% smaller — transparent areas are filled with white since JPG can't store transparency. Use this when a form only accepts JPG or when a PNG is too large to email or upload.",
     widget: { type: "image-convert", from: "png", to: "jpg" },
     howTo: ["Add your PNG files.", "JPG is preselected. Lower the quality for smaller files.", "Press “Convert” and download."],
     sections: [
@@ -505,64 +515,74 @@ export const imageTools: Tool[] = [
       { q: "Which quality setting is best?", a: "85–92% is a good default. Go lower if you must meet a strict upload size limit." },
     ],
     related: ["jpg-to-png", "png-to-webp", "compress-jpg", "image-converter", "image-resizer"],
-    keywords: ["png", "jpg", "jpeg"],
+    keywords: ["png to jpg", "turn png to jpg", "change from png to jpg", "png to jpg convert online", "transform png to jpg"],
   },
   {
     slug: "avif-to-jpg",
     category: "image",
     name: "AVIF to JPG",
     h1: "AVIF to JPG Converter",
-    title: "AVIF to JPG Converter – Open AVIF Images Anywhere",
+    title: "AVIF to JPG Converter Free – Open AVIF Anywhere",
+    updated: "2026-12-09",
     metaDescription:
-      "Convert AVIF images to JPG so they open in every app, editor and upload form. Free online converter that runs in your browser.",
+      "Convert AVIF images to JPG online free so they open in every app, editor and upload form. Runs in your browser, no signup, bulk conversion supported.",
     short: "Convert AVIF images to widely supported JPG.",
     intro:
-      "AVIF is a new, highly compressed image format. Many editors and upload forms do not accept it yet. Convert AVIF to JPG for maximum compatibility.",
+      "Short answer: add your .avif files above, leave JPG selected, press Convert, and each image downloads as a .jpg that opens in any editor, app or upload form — decoding happens in your browser, nothing is uploaded. AVIF is the smallest common image format, but editors and forms that haven't caught up yet will reject it outright.",
     widget: { type: "image-convert", from: "avif", to: "jpg" },
     howTo: ["Add your .avif files.", "JPG is preselected.", "Press “Convert” and download the result."],
     sections: [
       {
-        heading: "What is AVIF?",
+        heading: "What is AVIF, and why doesn't everything open it?",
         paragraphs: [
-          "AVIF (AV1 Image File Format) is based on the AV1 video codec. It produces smaller files than JPG and WebP, which is why some websites use it. Support outside browsers is still limited, so converting to JPG is useful when you need to edit, print or upload the image elsewhere.",
-          "Your browser must be able to decode AVIF. Current versions of Chrome, Edge, Firefox and Safari (iOS 16+ / macOS 13+) can.",
+          "AVIF (AV1 Image File Format) is based on the AV1 video codec. It produces smaller files than JPG and WebP at the same visual quality, which is why some websites serve it. Support outside modern browsers is still limited, so converting to JPG is useful when you need to edit, print or upload the image somewhere that hasn't added AVIF support.",
+          "Your browser must be able to decode AVIF to begin with. Current versions of Chrome, Edge, Firefox and Safari (iOS 16+ / macOS 13+) can; an outdated browser will fail to load the file at all.",
+        ],
+      },
+      {
+        heading: "A converter-tool alternative without the upload step",
+        paragraphs: [
+          "Dedicated AVIF converter sites and desktop converter apps work the same way as uploading to any format-conversion service: the file leaves your device, gets processed remotely, and comes back. This page skips that round trip — the AVIF is decoded and re-encoded as JPG locally, so a batch of photos converts as fast as your device can process them, with no queue.",
         ],
       },
     ],
     faqs: [
       { q: "Why does my AVIF fail to convert?", a: "Older browsers cannot decode AVIF. Update your browser or try another one such as Chrome or Firefox." },
-      { q: "Will the JPG be larger?", a: "Yes, usually. AVIF compresses more efficiently than JPG." },
+      { q: "Will the JPG be larger?", a: "Yes, usually. AVIF compresses more efficiently than JPG at the same quality, so the JPG needs more bytes to look as good." },
+      { q: "Can I convert several AVIF files at once?", a: "Yes. Add multiple files and download them together as a ZIP." },
     ],
     related: ["avif-to-png", "webp-to-jpg", "image-converter", "compress-jpg"],
-    keywords: ["avif", "jpg", "jpeg"],
+    keywords: ["avif to jpg", "convert avif to jpg", "avif to jpg converter", "avif to jpg online", "avif to jpg free"],
   },
   {
     slug: "avif-to-png",
     category: "image",
     name: "AVIF to PNG",
     h1: "AVIF to PNG Converter",
-    title: "AVIF to PNG Converter – Lossless and Free",
+    title: "AVIF to PNG Converter Free – Lossless, Keeps Transparency",
+    updated: "2026-12-09",
     metaDescription:
-      "Convert AVIF images to PNG with transparency preserved. Free browser-based converter with batch processing and ZIP download.",
+      "Convert AVIF images to PNG online free with transparency preserved. Browser-based converter with batch processing and ZIP download, no signup.",
     short: "Convert AVIF to PNG and keep transparency.",
     intro:
-      "Convert AVIF images to PNG for editing or when you need transparency preserved. PNG works in every image editor and design tool.",
+      "Short answer: add your .avif files above, leave PNG selected, press Convert, and a lossless .png downloads with any transparent areas intact — the conversion runs locally in the browser, so files never leave your device. Use this when a design tool can't import AVIF directly, or when you need the image editable without further quality loss.",
     widget: { type: "image-convert", from: "avif", to: "png" },
     howTo: ["Add your .avif files.", "PNG is preselected.", "Press “Convert” and download."],
     sections: [
       {
-        heading: "AVIF to PNG for editing",
+        heading: "Why design tools reject AVIF but accept PNG",
         paragraphs: [
-          "Design tools and older editors often cannot import AVIF. Converting to PNG gives you a lossless file that keeps any transparent areas, so you can continue working on it without quality loss.",
+          "Photoshop, Canva, PowerPoint and many older editors still don't have an AVIF import path, even though modern browsers can display AVIF just fine. Converting to PNG sidesteps that gap entirely: PNG is accepted everywhere, and because it's lossless, nothing is lost in the conversion beyond what AVIF's own compression already did to the source.",
         ],
       },
     ],
     faqs: [
       { q: "Is transparency kept?", a: "Yes. Transparent pixels in the AVIF remain transparent in the PNG." },
       { q: "Can I convert many AVIF files at once?", a: "Yes. Add several files and download them together as a ZIP." },
+      { q: "Does this upload my images anywhere?", a: "No. The AVIF-to-PNG decoding happens in your browser tab; files are never sent to a server." },
     ],
     related: ["avif-to-jpg", "webp-to-png", "image-converter", "compress-png"],
-    keywords: ["avif", "png"],
+    keywords: ["avif to png", "convert avif to png", "avif to png converter", "avif to png online", "avif to png free"],
   },
   {
     slug: "jfif-to-jpg",
