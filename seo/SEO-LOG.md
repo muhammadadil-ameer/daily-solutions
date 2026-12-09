@@ -102,6 +102,21 @@ Gap backlog (from 2026-10-27 analysis; remove items once a page exists):
 
 ## Runs
 
+- 2026-12-09 (cont'd) — Content refresh wave 8 (16 pages, commit 1246d9e): **all 85 tool pages are now done.**
+  Covered the last stragglers: jpg-to-webp, jfif-to-jpg, png-to-avif, compress-jpg, compress-webp,
+  reduce-image-size, resize-image-300x300/500x500/512x512/1080x1080, compress-pdf-to-100kb/200kb/500kb/1mb,
+  webp-to-pdf, mkv-to-mp4. Keyword research via Ubersuggest on each; AEO "Short answer" intros, refreshed
+  titles/keywords/updated dates. Most of this batch already had solid unique content from earlier work, so
+  only needed a refresh rather than a rewrite; compress-webp was the one page still thin and got two new
+  sections. Site-wide duplicate-heading/paragraph checker still reports **0 duplicate groups across all 85
+  tool pages**. tsc, eslint, next build --webpack all clean.
+
+- 2026-12-09 (cont'd) — Content refresh wave 7 (4 pages, commit 94f3f2f): bmr-calculator, tdee-calculator,
+  macro-calculator, calorie-deficit-calculator in src/content/health.ts. Keyword research via Ubersuggest;
+  AEO "Short answer" intros, refreshed titles/keywords/updated dates — content/sections were already solid so
+  left mostly intact. Running total: 68/85 tool pages done at that point (before wave 8 closed out the rest).
+  tsc, eslint, next build --webpack all clean; duplicate checker still 0.
+
 - 2026-12-09 (cont'd) — Content refresh wave 6 (8 pages, commit 2fb6434): closed out every remaining tracked
   duplicate-content group — compress-video / compress-video-to-10mb / compress-video-to-25mb no longer share the
   `sizeHelp` block or `engine` paragraph (each 10MB/25MB page now explains its own target-size math); trim-video and
