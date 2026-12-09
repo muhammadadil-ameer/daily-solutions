@@ -3,7 +3,7 @@
 The daily SEO task reads this file first and appends one entry per run (newest at the top of "Runs").
 It is the memory between runs: keep it short and factual.
 
-## ACTIVE PRIORITY OVERRIDE (owner, 2026-12-08, expires 2026-12-15 unless renewed)
+## ACTIVE PRIORITY OVERRIDE (owner, 2026-12-08, expires 2026-12-15 unless renewed; reconfirmed by owner 2026-12-09)
 
 Owner instruction: stop ALL other work on this site. 100% focus on indexing. Do whatever helps get pages
 indexed - backlinks, content optimization, technical fixes, indexing requests - but nothing else (no new
@@ -14,6 +14,21 @@ Daily checklist while this is active: (1) GSC Request Indexing for up to ~6-10 U
 not-indexed; (2) publish or extend backlink content (dev.to articles, directories, etc.) pointing dofollow
 at specific not-indexed pages; (3) IndexNow ping (now automatic on every push via .github/workflows/indexnow.yml,
 merged 2026-12-08); (4) re-check the Page Indexing report and log any change here.
+
+## GSC access note (2026-12-09)
+
+The `sc-domain:dailysolution.org` domain property is NOT accessible from muhammadadilameer5@gmail.com (owner
+account). Use the URL-prefix property **https://dailysolution.org/** instead — that one has full access from
+this account. Property switcher: top-left dropdown in Search Console → pick "https://dailysolution.org/".
+
+Current snapshot (2026-12-09, after content-refresh waves 1-9 completed): **4 indexed, 91 not indexed.**
+Breakdown of the 91: Crawled – currently not indexed (40), Discovered – currently not indexed (35),
+Duplicate, Google chose different canonical than user (16, validation already "Started" since 12/5).
+Full list of the 16 duplicate-canonical URLs (closest to flipping, prioritize these first):
+/mkv-to-mp4/, /about/, /bmp-to-jpg/, /calorie-calculator/, /image-tools/, /compress-image/,
+/extract-pdf-pages/, /protein-calculator/, /ideal-weight-calculator/, /compress-png/, /mp3-to-wav/,
+/gif-to-jpg/, /compress-image-to-100kb/, /compress-image-to-50kb/, /compress-image-to-20kb/, /organize-pdf/.
+6 of these were submitted today (see Indexing requests table); 10 remain for the next run.
 
 ## Rules for the daily task
 
@@ -32,6 +47,13 @@ merged 2026-12-08); (4) re-check the Page Indexing report and log any change her
 | / | 2026-10-27 – quota exceeded | **Indexed** (URL Inspection 2026-10-27) |
 | /image-converter/ | 2026-10-26 – clicked twice; live test ran, "Submitting request" shown, then no result dialog (no quota error seen) – unconfirmed | URL is unknown to Google (2026-10-26) |
 | /image-resizer/ | 2026-10-26 – clicked; outcome unknown (Chrome tab group closed mid-request) | Discovered – currently not indexed (via sitemap) |
+| /mkv-to-mp4/ | 2026-12-09 – confirmed "Indexing requested" | Was: Duplicate, Google chose different canonical |
+| /about/ | 2026-12-09 – confirmed "Indexing requested" | Was: Duplicate, Google chose different canonical |
+| /bmp-to-jpg/ | 2026-12-09 – confirmed "Indexing requested" (1st attempt failed, retry succeeded) | Was: Crawled - currently not indexed |
+| /calorie-calculator/ | 2026-12-09 – confirmed "Indexing requested" | Was: Crawled - currently not indexed |
+| /image-tools/ | 2026-12-09 – confirmed "Indexing requested" (1st attempt failed, retry succeeded) | Was: Duplicate, Google chose different canonical |
+| /compress-image/ | 2026-12-09 – confirmed "Indexing requested" | Was: Duplicate, Google chose different canonical |
+| /extract-pdf-pages/ | 2026-12-09 – 2 attempts both failed "We had a problem submitting your indexing request" (likely daily quota hit after 6 successful requests) | Not submitted – retry next run |
 
 ## Waiting for approval
 
