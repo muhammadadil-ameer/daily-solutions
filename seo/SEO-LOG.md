@@ -102,6 +102,19 @@ Gap backlog (from 2026-10-27 analysis; remove items once a page exists):
 
 ## Runs
 
+- 2026-12-09 (cont'd) — Content refresh wave 5 (15 pages, commit cf696da): fixed the main tracked site-wide
+  duplication issue — the shared `engineNote`/`engine` boilerplate ("How the converter works") that was repeated
+  word-for-word across m4a-to-mp3, m4a-to-wav, mov-to-mp4, mov-to-mp3, mp4-to-mp3, mp4-to-gif, wav-to-mp3, ogg-to-mp3,
+  webm-to-mp4, avi-to-mp4, flac-to-mp3, video-to-mp3, aac-to-mp3, mov-to-gif and wav-to-flac. Each now has a unique
+  heading/paragraph about FFmpeg running locally for that specific format pair, and the shared constants were
+  removed. Also fixed "Which bitrate should I choose?" duplicated between m4a-to-mp3 and wav-to-mp3. Keyword
+  research + AEO rewrite (title/metaDescription/intro/keywords) on all 15 pages. Running total: ~56/94 pages done
+  (~60%). Duplicate-heading/paragraph groups site-wide dropped from 12 to 7 — remaining ones are all in
+  compress-video/-to-10mb/-to-25mb ("What actually makes a video smaller", "How the compressor works", the shared
+  compression paragraph), trim-video/mp3-cutter (shared trim paragraph), and
+  add-page-numbers-to-pdf/watermark-pdf/remove-audio-from-video ("How it works" + shared pdf-lib paragraph) —
+  planned for the next wave alongside those pages' own keyword research.
+
 - 2026-12-09 (cont'd) — Content refresh waves 3-4 (21 more pages, commits f06c33d and 08dfa87): wave 3 covered the
   image-format converters heic-to-jpg, heic-to-png, heic-to-webp, webp-to-jpg, webp-to-png, png-to-webp, jpg-to-png,
   png-to-jpg, avif-to-jpg, avif-to-png (avif-to-jpg/png turned out higher-volume than assumed, ~30k/mo each, so both
