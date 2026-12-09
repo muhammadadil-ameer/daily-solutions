@@ -50,35 +50,42 @@ export const gapImageTools: Tool[] = [
     category: "image",
     name: "TIFF to JPG",
     h1: "TIFF to JPG Converter",
-    title: "TIFF to JPG Converter – Free Online, High Quality",
-    updated: "2026-10-27",
+    title: "Transfer TIFF to JPG Free – Bulk, High Quality",
+    updated: "2026-12-09",
     metaDescription:
       "Convert TIFF to JPG online free in high quality. Turn large TIF scans and camera files into small JPG images for email and upload. Bulk, no signup.",
     short: "Turn large TIFF scans into small JPGs.",
     intro:
-      "TIFF (.tif, .tiff) files from scanners and cameras are big and many websites won’t accept them. Convert TIFF to high-quality JPG to cut the file size dramatically and open it anywhere.",
+      "Short answer: add your .tif or .tiff files above, keep JPG selected at 90% quality, press Convert, and each scan or camera file downloads at roughly 5-10% of its original size with no visible change on screen. TIFF (.tif, .tiff) files from scanners and cameras are big, and many websites and upload forms won't take them at all.",
     widget: { type: "image-convert", from: "tiff", to: "jpg" },
     howTo: ["Add your .tif or .tiff files.", "JPG is preselected; keep quality at 90% for print-like results.", "Press “Convert” and download."],
     sections: [
       {
-        heading: "Why TIFF files are so large",
+        heading: "Why TIFF scans end up so large",
         paragraphs: [
-          "TIFF usually stores images without lossy compression, which is ideal for archiving and printing but produces files of 10–100 MB. A JPG at 90% quality typically looks the same on screen at 5–10% of the size.",
+          "TIFF usually stores images without lossy compression, which is ideal for archiving and printing but produces files of 10–100 MB. A JPG at 90% quality typically looks the same on screen at 5–10% of the size, which is why TIFF almost never survives contact with email attachments or web upload limits.",
         ],
       },
       {
-        heading: "Multi-page TIFF",
+        heading: "Multi-page TIFF files from a scanner",
         paragraphs: [
-          "Scanners sometimes save several pages in one TIFF. This converter saves the first page as JPG. For multi-page documents, consider scanning to PDF instead.",
+          "Scanners sometimes save several pages in one TIFF. This converter saves the first page as JPG. For multi-page documents you want to keep together as pages, scan or save to PDF instead and use the PDF tools to manage them.",
+        ],
+      },
+      {
+        heading: "An alternative to installing a desktop TIFF viewer",
+        paragraphs: [
+          "Windows doesn't always open .tiff files in its default Photos app, which is why people often go looking for a TIFF viewer or codec pack just to see the image. Converting to JPG here sidesteps that entirely — once it's a .jpg, it opens in literally anything.",
         ],
       },
     ],
     faqs: [
       { q: "Can I convert TIFF to JPG without losing quality?", a: "Use 90–100% quality – the difference is not visible in normal viewing – or choose PNG for fully lossless output." },
       { q: "Does it support .tif and .tiff?", a: "Yes, both extensions are supported." },
+      { q: "Can I convert many TIFF files at once?", a: "Yes. Add multiple files and download them together as a ZIP." },
     ],
     related: ["image-converter", "compress-jpg", "gif-to-jpg", "bmp-to-jpg", "jpg-to-pdf"],
-    keywords: ["tiff", "tif", "jpg", "jpeg", "scan", "convert"],
+    keywords: ["tiff to jpg", "transfer tiff to jpg", "change tiff to jpg", "tiff to jpg converter", "how to change from tiff to jpg"],
   },
   {
     slug: "bmp-to-jpg",
@@ -86,7 +93,7 @@ export const gapImageTools: Tool[] = [
     name: "BMP to JPG",
     h1: "BMP to JPG Converter",
     title: "BMP to JPG Converter – Free Online, Reduce Size",
-    updated: "2026-10-27",
+    updated: "2026-12-09",
     metaDescription:
       "Convert BMP to JPG online free. Shrink large uncompressed BMP bitmaps into small JPG images that every app and website accepts. Bulk, no signup, no upload.",
     short: "Shrink BMP bitmaps into small JPGs.",
@@ -122,7 +129,7 @@ export const gapImageTools: Tool[] = [
       { q: "Will text in a BMP screenshot stay sharp after converting?", a: "Choose PNG rather than JPG for screenshots with text – PNG is lossless, so sharp edges and small text stay crisp, while JPG can introduce slight blur around hard edges." },
     ],
     related: ["image-converter", "png-to-jpg", "tiff-to-jpg", "compress-jpg"],
-    keywords: ["bmp to jpg converter", "convert bitmap to jpg", "bmp file too large", "bmp to jpeg online"],
+    keywords: ["bmp to jpg", "bmp to jpg converter", "convert bitmap to jpg", "bmp file too large", "bmp to jpeg online"],
   },
   {
     slug: "jpg-to-avif",
@@ -130,7 +137,7 @@ export const gapImageTools: Tool[] = [
     name: "JPG to AVIF",
     h1: "JPG to AVIF Converter",
     title: "JPG to AVIF Converter – Free Online, Bulk",
-    updated: "2026-10-27",
+    updated: "2026-12-09",
     metaDescription:
       "Convert JPG to AVIF online free. Bulk convert and compress photos into AVIF, the next-gen format that is often half the size of JPG. No signup, no upload.",
     short: "Make JPG photos much smaller as AVIF.",

@@ -270,13 +270,13 @@ export const pdfTools: Tool[] = [
     category: "pdf",
     name: "PDF Compressor",
     h1: "PDF Compressor",
-    title: "PDF Compressor – Compress PDF to 100KB, 200KB, 1MB Free",
-    updated: "2026-10-25",
+    title: "Free PDF Compressor Online – 100KB, 200KB, 1MB Targets",
+    updated: "2026-12-09",
     metaDescription:
       "Free online PDF compressor. Reduce PDF file size to 100KB, 200KB, 500KB, 1MB or below 2MB, or pick low/medium/high compression. No signup, files stay private.",
     short: "Reduce PDF file size for email and uploads.",
     intro:
-      "Reduce the size of a PDF for email, WhatsApp or online applications. Choose a compression level or a target size, then compare the original and compressed size.",
+      "Short answer: add your PDF, pick a target size (under 100 KB, 200 KB, 500 KB, 1 MB or 2 MB) or a Low/Medium/High compression level, press Compress PDF, and compare the before/after size before downloading. Use this when email, WhatsApp or an online application form rejects your PDF for being too large.",
     widget: { type: "pdf", action: "compress" },
     popular: true,
     howTo: [
@@ -318,6 +318,12 @@ export const pdfTools: Tool[] = [
           "High: smallest files; fine for reading on screen, less suitable for printing.",
         ],
       },
+      {
+        heading: "An alternative to Adobe Acrobat's online compressor",
+        paragraphs: [
+          "Acrobat's PDF compressor is free to try but asks for an account and limits how often you can use it without a paid plan. This page compresses the same way — down to a target size in KB, not just a vague \"level\" — with no account, no daily cap and no watermark added to the result.",
+        ],
+      },
     ],
     faqs: [
       { q: "How do I compress a PDF to 200 KB?", a: "Add your PDF, choose “Target size”, select “Under 200 KB” and press “Compress PDF”. Download the result once the final size is shown." },
@@ -328,7 +334,7 @@ export const pdfTools: Tool[] = [
       { q: "Is my file safe?", a: "The file is processed entirely in your browser and is not uploaded." },
     ],
     related: ["compress-pdf-to-100kb", "compress-pdf-to-200kb", "merge-pdf", "split-pdf", "pdf-to-jpg", "compress-image"],
-    keywords: ["compress", "pdf", "reduce", "size", "shrink", "optimize"],
+    keywords: ["pdf compressor", "pdf compressor free", "online pdf compressor free", "compress pdf to 200kb", "pdf compressor adobe alternative"],
   },
   ...pdfTargets.map(targetSizePage),
   {
@@ -436,7 +442,7 @@ export const pdfTools: Tool[] = [
     name: "JPG to PDF",
     h1: "JPG to PDF Converter",
     title: "JPG to PDF Converter – Merge Images into One PDF Free",
-    updated: "2026-10-25",
+    updated: "2026-12-09",
     metaDescription:
       "Convert JPG to PDF online free. Combine multiple JPG, PNG or HEIC images into one high-quality PDF in A4 or Letter size. No signup, no watermark.",
     short: "Turn photos and scans into a single PDF.",
@@ -465,7 +471,7 @@ export const pdfTools: Tool[] = [
         ],
       },
       {
-        heading: "Keep the PDF small",
+        heading: "A PDF made from photos can still be too big to upload",
         paragraphs: [
           "Phone photos are large. If the PDF must be under a size limit, compress it afterwards with the PDF Compressor or reduce the photos first with the Image Compressor.",
         ],
@@ -485,12 +491,12 @@ export const pdfTools: Tool[] = [
     category: "pdf",
     name: "PDF to JPG",
     h1: "PDF to JPG Converter",
-    title: "PDF to JPG Converter – High Quality, All Pages, Free",
-    updated: "2026-10-26",
+    title: "Free PDF to JPG Converter – All Pages, No Software",
+    updated: "2026-12-09",
     metaDescription:
       "Free PDF to JPG converter in high quality, with no software to download. Turn every PDF page into a JPG (100–220 DPI) on PC, iPhone or Android; save as ZIP.",
     short: "Save every PDF page as a JPG image.",
-    intro: "Convert PDF pages to JPG images for sharing on social media, inserting into slides or uploading to forms that do not accept PDFs. This PDF to JPG converter works in your browser, so there is nothing to download or install, and your PDF never leaves your device.",
+    intro: "Short answer: add your PDF, pick Standard, High or Very high quality, press Convert to JPG, and every page downloads as an image — one by one or all together as a ZIP. Nothing to install: this PDF to JPG converter runs in your browser, so the file never leaves your device.",
     widget: { type: "pdf", action: "pdf-to-jpg" },
     popular: true,
     howTo: [
@@ -518,6 +524,12 @@ export const pdfTools: Tool[] = [
           "Job, exam and government forms often ask for a JPG under a size limit. A typical A4 page converted at Standard (100 DPI) is usually around 100–300 KB, depending on how much colour and detail it has. If the JPG is still too large, open it in Compress Image to 100 KB or Compress Image to 200 KB to bring it under the exact limit.",
         ],
       },
+      {
+        heading: "A free stand-in for Adobe Acrobat's PDF to JPG converter",
+        paragraphs: [
+          "Adobe Acrobat and iLovePDF both convert PDF to JPG, but either ask for an account or throttle you after a few free conversions. This page has no such limit — convert as many PDFs as you need, at whatever resolution you choose, without signing up.",
+        ],
+      },
     ],
     faqs: [
       { q: "How do I convert a PDF to high-quality JPG?", a: "Choose “Very high (220 DPI)” before converting. Higher DPI gives sharper images for printing or zooming, at the cost of larger files." },
@@ -529,6 +541,6 @@ export const pdfTools: Tool[] = [
       { q: "Is it safe to convert an Aadhaar card or ID PDF to JPG here?", a: "The PDF is opened and converted on your own device and is not uploaded to a server. If the PDF is password protected, remove the password first using the app that created it." },
     ],
     related: ["pdf-to-png", "jpg-to-pdf", "pdf-compressor", "compress-image-to-100kb", "split-pdf", "pdf-tools", "compress-jpg"],
-    keywords: ["pdf", "jpg", "image", "convert", "png", "pages"],
+    keywords: ["pdf to jpg", "pdf to jpg how to", "pdf to jpg editor", "free online pdf to jpg converter", "ilove pdf pdf to jpg"],
   },
 ];

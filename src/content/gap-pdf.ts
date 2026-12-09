@@ -7,13 +7,13 @@ export const gapPdfTools: Tool[] = [
     category: "pdf",
     name: "Rotate PDF",
     h1: "Rotate PDF Pages",
-    title: "Rotate PDF Online Free – Rotate All or Selected Pages",
-    updated: "2026-10-27",
+    title: "Rotate PDF Pages Free – 90° or 180°, Saved Permanently",
+    updated: "2026-12-09",
     metaDescription:
       "Rotate PDF pages online free: turn all pages or only selected pages by 90° or 180° and save the PDF permanently. No signup, no upload, works on any device.",
     short: "Turn PDF pages 90° or 180° and save.",
     intro:
-      "Scanned a document sideways or upside down? Rotate all pages of a PDF, or only the pages you choose, by 90° left, 90° right or 180°, then download the fixed PDF. The rotation is saved in the file, so it opens the right way everywhere.",
+      "Short answer: add your PDF, pick 90° left, 90° right or 180°, choose all pages or just the ones you type (like 2, 5-7), press Rotate PDF, and the new orientation is saved into the file itself — not just how your viewer displays it. Scanned a document sideways or upside down? This is the fix, and nothing is uploaded to a server.",
     widget: { type: "pdf", action: "rotate" },
     howTo: [
       "Add your PDF.",
@@ -48,20 +48,20 @@ export const gapPdfTools: Tool[] = [
       { q: "Can I rotate a PDF on Android or iPhone?", a: "Yes. The tool works in your phone’s browser with no app." },
     ],
     related: ["organize-pdf", "merge-pdf", "pdf-compressor", "split-pdf", "pdf-tools"],
-    keywords: ["rotate", "pdf", "pages", "90 degrees", "turn", "orientation", "sideways"],
+    keywords: ["rotate pdf", "rotate pdf pages", "rotate pdf and save", "rotate pdf online free", "how to rotate pdf permanently"],
   },
   {
     slug: "delete-pdf-pages",
     category: "pdf",
     name: "Delete PDF Pages",
     h1: "Delete Pages from PDF",
-    title: "Delete Pages from PDF Online Free – Remove PDF Pages",
-    updated: "2026-10-27",
+    title: "How to Delete PDF Pages Free – By Page Number",
+    updated: "2026-12-09",
     metaDescription:
       "Delete pages from a PDF online free. Remove blank, duplicate or unwanted pages by page number and download the cleaned PDF. No signup, no upload, no watermark.",
     short: "Remove unwanted pages from a PDF.",
     intro:
-      "Remove blank, duplicate or private pages from a PDF in seconds. Type the page numbers you want to delete, and download a new PDF with the remaining pages in the same order and quality.",
+      "Short answer: add your PDF, type the page numbers to remove (for example 2, 5-7), press Delete Pages, and a new PDF downloads with everything else kept in its original order and quality. Use this for blank pages a scanner added, duplicate pages, or anything you don't want in the file before sharing it.",
     widget: { type: "pdf", action: "delete" },
     howTo: [
       "Add your PDF – the page count is shown.",
@@ -92,7 +92,7 @@ export const gapPdfTools: Tool[] = [
       { q: "Can I keep only a few pages instead?", a: "Yes – use Extract PDF Pages to save just the pages you choose into a new file." },
     ],
     related: ["extract-pdf-pages", "organize-pdf", "split-pdf", "pdf-compressor", "merge-pdf"],
-    keywords: ["delete", "remove", "pages", "pdf", "blank page"],
+    keywords: ["delete pdf pages", "how to delete pdf pages", "how delete pdf pages", "delete pages from pdf free", "remove pdf pages"],
   },
   {
     slug: "extract-pdf-pages",
@@ -193,13 +193,13 @@ export const gapPdfTools: Tool[] = [
     category: "pdf",
     name: "PDF to PNG",
     h1: "PDF to PNG Converter",
-    title: "PDF to PNG Converter – High Quality, Free Online",
-    updated: "2026-10-27",
+    title: "PDF to PNG Converter Free – Sharp Pages, No Signup",
+    updated: "2026-12-09",
     metaDescription:
       "Convert PDF to PNG online free in high quality. Save every PDF page as a sharp PNG image at up to 220 DPI and download all pages as a ZIP. No signup.",
     short: "Save every PDF page as a sharp PNG.",
     intro:
-      "Convert each page of a PDF into a lossless PNG image – ideal for diagrams, screenshots and documents with small text, where PNG stays sharper than JPG. Choose the resolution and download single pages or all of them as a ZIP.",
+      "Short answer: add your PDF, pick a quality (Standard, High or Very high/220 DPI), press Convert to PNG, and every page downloads as a lossless image — individually or all together as a ZIP. Choose PNG over JPG whenever the page has small text, diagrams or charts, since PNG stays sharp where JPG can blur fine lines.",
     widget: { type: "pdf", action: "pdf-to-png" },
     howTo: [
       "Add your PDF.",
@@ -215,9 +215,15 @@ export const gapPdfTools: Tool[] = [
         ],
       },
       {
-        heading: "High-quality PDF to PNG",
+        heading: "High-quality PDF to PNG for zooming and printing",
         paragraphs: [
           "“Very high (220 DPI)” renders each A4 page at roughly 1820 × 2570 pixels, which is enough for zooming and printing. Pages are rendered on a white background.",
+        ],
+      },
+      {
+        heading: "A browser-based alternative to Adobe Acrobat's export",
+        paragraphs: [
+          "Acrobat can export PDF pages as images too, but only from inside the full desktop app or a paid online plan. This page does the same page-to-image rendering free, with no install and no page limit — every page in the file converts in one pass.",
         ],
       },
     ],
@@ -227,20 +233,20 @@ export const gapPdfTools: Tool[] = [
       { q: "Can I convert all pages at once?", a: "Yes. Every page is converted and you can download them together as a ZIP." },
     ],
     related: ["pdf-to-jpg", "png-to-pdf", "extract-pdf-pages", "compress-png", "pdf-tools"],
-    keywords: ["pdf", "png", "convert", "image", "high quality", "pages"],
+    keywords: ["pdf to png", "pdf to png converter", "adobe acrobat pdf to png", "how to change pdf to png", "convert pdf to png free"],
   },
   {
     slug: "png-to-pdf",
     category: "pdf",
     name: "PNG to PDF",
     h1: "PNG to PDF Converter",
-    title: "PNG to PDF Converter – Merge PNG Images into One PDF",
-    updated: "2026-10-27",
+    title: "Change PNG to PDF Free – Merge Images into One File",
+    updated: "2026-12-09",
     metaDescription:
       "Convert PNG to PDF online free. Merge one or many PNG images into a single PDF in A4, Letter or original size, in high quality. No signup, no watermark.",
     short: "Turn PNG images into one PDF.",
     intro:
-      "Turn PNG screenshots, scans or graphics into a PDF. Add one or many images, arrange the order, choose A4, Letter or fit-to-image pages, and download a single high-quality PDF.",
+      "Short answer: add your PNG images (or a whole folder of screenshots), arrange them in order with the arrows, pick A4, Letter or fit-to-image, press Create PDF, and one PDF downloads with every image embedded losslessly. This is the fix when a form wants a single PDF but all you have is several separate screenshots or scans.",
     widget: { type: "pdf", action: "images-to-pdf" },
     howTo: [
       "Add your PNG images (JPG, WebP and HEIC also work).",
@@ -256,9 +262,15 @@ export const gapPdfTools: Tool[] = [
         ],
       },
       {
-        heading: "PNG to PDF in A4 size",
+        heading: "PNG to PDF in A4 size for printing or official uploads",
         paragraphs: [
           "Choose A4 (or Letter) to place each image on a standard page, which is best for printing and official uploads. “Fit to image” makes each page exactly the size of the picture. PNG images are embedded without loss.",
+        ],
+      },
+      {
+        heading: "A free alternative to Adobe Acrobat's image-to-PDF tool",
+        paragraphs: [
+          "Acrobat can turn images into a PDF too, but it's a paid feature behind a subscription. This page does the same conversion — including the page-size and ordering options — for free, with no account and no limit on how many images you combine.",
         ],
       },
     ],
@@ -268,20 +280,20 @@ export const gapPdfTools: Tool[] = [
       { q: "Can I combine PNG and JPG in one PDF?", a: "Yes. Add both kinds of images; they become pages in the order you set." },
     ],
     related: ["jpg-to-pdf", "pdf-to-png", "heic-to-pdf", "merge-pdf", "pdf-compressor"],
-    keywords: ["png", "pdf", "convert", "merge", "images", "a4"],
+    keywords: ["png to pdf", "change a png to pdf", "transfer png to pdf", "png to pdf converter", "how to make png to pdf"],
   },
   {
     slug: "heic-to-pdf",
     category: "pdf",
     name: "HEIC to PDF",
     h1: "HEIC to PDF Converter",
-    title: "HEIC to PDF Converter – iPhone Photos to PDF Free",
-    updated: "2026-10-27",
+    title: "HEIC to PDF Converter Free – iPhone Photos, No App",
+    updated: "2026-12-09",
     metaDescription:
       "Convert HEIC to PDF online free. Turn iPhone HEIC photos of documents and receipts into one PDF in A4 size. Works on Windows, Android and iPhone, no app.",
     short: "Turn iPhone HEIC photos into one PDF.",
     intro:
-      "Photographed documents or receipts with your iPhone? Convert the HEIC photos straight into a single PDF – no need to convert to JPG first. Arrange the pages, choose A4 or Letter, and download.",
+      "Short answer: add your .heic photos above, arrange them in order, choose A4 or Letter, press Create PDF, and one file downloads with each photo as a page — no need to convert to JPG first. This is the fix for iPhone photos of documents or receipts that a portal needs as a single PDF.",
     widget: { type: "pdf", action: "images-to-pdf" },
     howTo: [
       "Add your .heic or .heif photos.",
@@ -297,9 +309,15 @@ export const gapPdfTools: Tool[] = [
         ],
       },
       {
-        heading: "Keep the PDF small",
+        heading: "iPhone photos make a heavy PDF — shrink it after combining",
         paragraphs: [
-          "iPhone photos are large. If your PDF must be under a limit such as 200 KB or 1 MB, compress it afterwards with the PDF Compressor.",
+          "iPhone photos are large, so a PDF made from several HEIC photos can easily reach tens of megabytes. If your PDF must be under a limit such as 200 KB or 1 MB, compress it afterwards with the PDF Compressor rather than trying to shrink the photos beforehand.",
+        ],
+      },
+      {
+        heading: "A browser-based stand-in for CloudConvert or Smallpdf",
+        paragraphs: [
+          "Upload-based converters like CloudConvert or Smallpdf do the same HEIC-to-PDF job but send your photos to a server first, often with a daily conversion cap on the free tier. This page decodes and assembles the PDF locally in your browser tab, so there's no queue, no cap and no copy of your photos sitting on someone else's server.",
         ],
       },
     ],
@@ -309,7 +327,7 @@ export const gapPdfTools: Tool[] = [
       { q: "Are my photos uploaded?", a: "No. Conversion happens in your browser on your own device." },
     ],
     related: ["heic-to-jpg", "jpg-to-pdf", "png-to-pdf", "pdf-compressor", "compress-pdf-to-200kb"],
-    keywords: ["heic", "heif", "pdf", "iphone", "photos", "convert"],
+    keywords: ["heic to pdf", "converter heic to pdf", "heic to pdf convert", "heic to pdf converter free", "convert heic photos to pdf"],
   },
   {
     slug: "webp-to-pdf",
