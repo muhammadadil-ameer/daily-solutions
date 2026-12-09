@@ -20,7 +20,7 @@ import { categories, categoryHref, popularTools, primaryTools, recentTools, sear
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: { absolute: `Free Online Tools for Everyday Problems – ${site.name}` },
+  title: { absolute: `Free Online Tools – No Signup, No Upload | ${site.name}` },
   description: site.description,
   alternates: { canonical: "/" },
   openGraph: { title: `Free Online Tools – ${site.name}`, description: site.description, url: "/" },
@@ -73,8 +73,9 @@ export default function Home() {
             Simple Tools for Everyday Problems
           </h1>
           <p className="mx-auto mt-4 max-w-2xl text-lg text-muted">
-            Convert, resize and compress images, fix PDFs, convert audio and video, and calculate calories and BMI with
-            fast, easy-to-use online tools.
+            Short answer: pick a tool below, add your file or details, and get the result in seconds — every image,
+            PDF, audio and video tool runs on your own device, so nothing is uploaded to a server and there is no
+            signup to start.
           </p>
           <div className="mx-auto mt-8 max-w-xl text-left">
             <ToolSearch index={searchIndex()} />

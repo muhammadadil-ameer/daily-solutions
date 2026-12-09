@@ -14,10 +14,12 @@ export default function About() {
     <StaticPage title={`About ${site.name}`} path="/about/" intro={site.tagline}>
       <h2>Why this website exists</h2>
       <p>
-        Everyone runs into small digital problems: an iPhone photo a website won’t accept, a PDF that is too large to
-        upload, a voice memo that won’t play, or a question like “how many calories should I eat?”. These problems are
-        small, but finding a trustworthy tool to solve them often means ads, pop-ups, sign-up forms and uploading
-        personal files to unknown servers.
+        Short answer: {site.name} is a free, no-signup collection of single-purpose tools — image, PDF, audio, video
+        and health calculators — built because everyone runs into small digital problems that shouldn&apos;t require an
+        account or an upload to solve. An iPhone photo a website won’t accept, a PDF that is too large to upload, a
+        voice memo that won’t play, or a question like “how many calories should I eat?” — these problems are small,
+        but finding a trustworthy tool to solve them often means ads, pop-ups, sign-up forms and uploading personal
+        files to unknown servers.
       </p>
       <p>
         {site.name} brings together focused tools that each solve one clear problem. You open the tool, use it, and
