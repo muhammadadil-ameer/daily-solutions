@@ -220,13 +220,13 @@ export const resizeTools: Tool[] = [
     category: "image",
     name: "Image Resizer & Compressor",
     h1: "Image Resizer & Compressor",
-    title: "Image Resizer – Resize Image Online Free in KB & Pixels",
-    updated: "2026-10-25",
+    title: "Image Resizer Free – Pixels, Percentage or Exact KB",
+    updated: "2026-12-09",
     metaDescription:
-      "Free online image resizer and compressor. Resize images in pixels or percentage and reduce size in KB (20KB, 50KB, 100KB, 200KB) without losing quality.",
+      "Image resizer free, by pixels, percentage or an exact KB target (20KB-500KB). Bulk-resize several photos at once. No signup, no watermark, runs in your browser.",
     short: "Resize images and reduce file size in seconds.",
     intro:
-      "Resize an image online in pixels or percentage, compress it to an exact size in KB, or do both at once – free, with no signup and no watermark. Compare the original and new size before you download. Your image stays on your device because everything runs in your browser.",
+      "Short answer: pick a preset (like 1080×1080) or type an exact width/height, or switch to \"Max file size\" to hit a KB target instead — press Apply and the resized image downloads with its new size shown before you commit. Add several photos at once for a bulk resize; nothing is uploaded.",
     widget: { type: "image-resize" },
     primary: true,
     howTo: [
@@ -267,6 +267,12 @@ export const resizeTools: Tool[] = [
         ],
       },
       {
+        heading: "Bulk image resizer: many photos, one setting",
+        paragraphs: [
+          "Add a whole batch of photos rather than one at a time — the same width, percentage or KB target applies to every file in the batch, and \"Download All\" packages the results into a single ZIP. Useful for preparing a folder of product photos or a camera roll's worth of images in one pass instead of repeating the same steps per file.",
+        ],
+      },
+      {
         heading: "Works on Android, iPhone and PC",
         paragraphs: [
           "No app download is needed. Open this page in Chrome, Safari, Edge or Firefox on any phone or computer, pick a photo from your gallery or files, and download the resized image.",
@@ -294,20 +300,20 @@ export const resizeTools: Tool[] = [
       { q: "Are my images uploaded?", a: "No. The image is processed in your browser and never leaves your device." },
     ],
     related: ["resize-image-300x300", "resize-image-500x500", "resize-image-512x512", "resize-image-1080x1080", "compress-image", "reduce-image-size", "image-converter", "compress-jpg"],
-    keywords: ["resize", "resizer", "compress", "shrink", "dimensions", "pixels", "kb", "size", "whatsapp", "instagram", "photo"],
+    keywords: ["image resizer", "image resizer free online", "bulk image resizer", "image resizer with pixel", "image resizer for instagram"],
   },
   {
     slug: "compress-image",
     category: "image",
     name: "Image Compressor",
     h1: "Image Compressor – Compress Image to KB",
-    title: "Image Compressor – Compress Image to 20KB, 50KB, 100KB",
-    updated: "2026-10-25",
+    title: "Compress Image Free – Any Size in KB, No Quality Loss",
+    updated: "2026-12-09",
     metaDescription:
-      "Compress images online free to 20KB, 50KB, 100KB, 200KB or any size. Reduce JPG, PNG and WebP file size without losing visible quality. No signup.",
+      "Compress an image online free to any exact size in KB (20, 50, 100, 200+). JPG, PNG and WebP supported, quality compared before you download. No signup.",
     short: "Reduce image file size with minimal quality loss.",
     intro:
-      "Compress JPG, PNG and WebP images online for free. Choose a quality level, or enter an exact limit such as 20 KB, 50 KB, 100 KB or 200 KB and the image compressor finds the best quality that fits. Compare the before and after size, then download.",
+      "Short answer: switch to \"Max file size\", type the KB limit your form needs, and this compressor automatically finds the highest quality JPG that still fits under it — compare the before/after size right on the page before downloading. Nothing is uploaded; your browser does the work.",
     widget: { type: "image-resize", focus: "compress" },
     popular: true,
     howTo: [
@@ -350,7 +356,7 @@ export const resizeTools: Tool[] = [
       { q: "Is there a limit on file size?", a: "Images up to 50 MB can be processed." },
     ],
     related: ["compress-image-to-20kb", "compress-image-to-50kb", "compress-image-to-100kb", "compress-image-to-200kb", "image-resizer", "reduce-image-size"],
-    keywords: ["compress", "compressor", "image", "photo", "reduce", "size", "kb", "20kb", "50kb", "100kb", "200kb", "optimize"],
+    keywords: ["compress image", "compress image free", "online compress image", "compress image size", "how to compress image"],
   },
   {
     slug: "compress-jpg",

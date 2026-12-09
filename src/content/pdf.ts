@@ -222,12 +222,13 @@ export const pdfTools: Tool[] = [
     category: "pdf",
     name: "PDF Toolkit",
     h1: "PDF Toolkit",
-    title: "PDF Toolkit – Compress, Merge, Split and Convert PDF Free",
+    title: "Free Online PDF Tools – Compress, Merge, Split, Convert",
+    updated: "2026-12-09",
     metaDescription:
-      "Free PDF tools in one place: compress, merge, split, rotate, extract, delete and reorder pages, and convert between PDF and JPG/PNG. Runs in your browser.",
+      "Free online PDF tools, all in one place: compress, merge, split, rotate, extract, delete, reorder pages, and convert PDF to/from JPG or PNG. In-browser only.",
     short: "Compress, merge, split and convert PDF files.",
     intro:
-      "Choose a PDF task below. Every tool works in your browser, so your documents are not uploaded to a server.",
+      "Short answer: pick a task below — Compress, Merge, Split, PDF to JPG and more — then add your file and go. Every tool here runs with pdf-lib and PDF.js directly in your browser, so documents are never uploaded to a server.",
     widget: { type: "pdf", toolkit: true, action: "compress" },
     primary: true,
     howTo: [
@@ -262,7 +263,7 @@ export const pdfTools: Tool[] = [
       { q: "Will PDF to Word be added?", a: "PDF to Word, Word to PDF and PDF to Excel are planned for a future update." },
     ],
     related: ["pdf-to-png", "organize-pdf", "rotate-pdf", "pdf-compressor", "merge-pdf", "split-pdf", "pdf-to-jpg"],
-    keywords: ["pdf", "toolkit", "rotate", "extract", "delete", "reorder", "pages", "png"],
+    keywords: ["online pdf tools", "free online pdf tools", "converter pdf tools", "pdf tools online", "pdf toolkit"],
   },
   {
     slug: "pdf-compressor",
@@ -335,13 +336,13 @@ export const pdfTools: Tool[] = [
     category: "pdf",
     name: "Merge PDF",
     h1: "Merge PDF Files",
-    title: "Merge PDF – Combine PDF Files into One Online Free",
-    updated: "2026-10-25",
+    title: "Merge PDF Free – No Adobe Acrobat Required",
+    updated: "2026-12-09",
     metaDescription:
-      "Merge PDF files online free. Combine multiple PDFs into one file in any order without losing quality. No signup, no watermark, files stay private.",
+      "Merge PDF files free, without Adobe Acrobat. Combine any number of PDFs into one, in the order you set, with no quality loss. No signup, no watermark.",
     short: "Combine several PDFs into one file.",
     intro:
-      "Combine two or more PDF files into a single document. Arrange the files in the order you want, then merge and download.",
+      "Short answer: add two or more PDFs, use the arrows to set the order, press Merge PDF, and download one combined file — no Acrobat subscription, no signup, and nothing is uploaded to a server.",
     widget: { type: "pdf", action: "merge" },
     popular: true,
     howTo: [
@@ -371,19 +372,20 @@ export const pdfTools: Tool[] = [
       { q: "Will links and bookmarks be kept?", a: "Page content is copied exactly. Document-level bookmarks are not combined." },
     ],
     related: ["rotate-pdf", "organize-pdf", "split-pdf", "jpg-to-pdf", "pdf-compressor", "pdf-tools"],
-    keywords: ["merge", "combine", "join", "pdf"],
+    keywords: ["merge pdf", "merge pdf documents", "merge pdf for free", "merge pdf with adobe acrobat"],
   },
   {
     slug: "split-pdf",
     category: "pdf",
     name: "Split PDF",
     h1: "Split PDF",
-    title: "Split PDF Pages Online Free – By Page Number or Range",
-    updated: "2026-10-27",
+    title: "Split PDF Free – By Page, Range or Every Page",
+    updated: "2026-12-09",
     metaDescription:
-      "Split PDF online free: separate every page into its own file or split by page numbers and custom ranges into multiple PDFs. No limit, no signup, no upload.",
+      "Split a PDF free: every page as its own file, or custom ranges like 1-3, 4-6 into separate PDFs. No page limit, no signup, nothing uploaded to a server.",
     short: "Separate a PDF into single pages or ranges.",
-    intro: "Split a PDF into one file per page, or into multiple PDFs by page number and custom ranges such as 1-3, 4-6. Download the parts individually or all together as a ZIP – free, with no page limit and no upload.",
+    intro:
+      "Short answer: choose \"Every page\" to turn each page into its own PDF, or \"Custom ranges\" and type something like 1-3, 4-6 to split by section — download the parts individually or together as a ZIP. Free, no page cap, and the file never leaves your browser.",
     widget: { type: "pdf", action: "split" },
     popular: false,
     howTo: [
@@ -411,6 +413,12 @@ export const pdfTools: Tool[] = [
           "Splitting is also the easiest way to get a large PDF under an upload limit: split it, then compress the part you need with the PDF Compressor. Need images instead? Convert the pages with PDF to JPG.",
         ],
       },
+      {
+        heading: "A free alternative to iLovePDF's split tool",
+        paragraphs: [
+          "iLovePDF's split tool works the same way but caps free use and asks for an account past a certain file size or daily count. This page has no such limit — split as many PDFs, as often as you need, without signing up.",
+        ],
+      },
     ],
     faqs: [
       { q: "How do I split PDF pages for free?", a: "Add your PDF, choose “Every page” or enter custom ranges like 1-3, 5, and press “Split PDF”. Download each file or all of them as a ZIP." },
@@ -420,7 +428,7 @@ export const pdfTools: Tool[] = [
       { q: "Can I split a PDF on my phone?", a: "Yes. The tool works in Chrome and Safari on Android and iPhone." },
     ],
     related: ["delete-pdf-pages", "extract-pdf-pages", "merge-pdf", "pdf-compressor", "pdf-to-jpg", "compress-pdf-to-200kb", "pdf-tools"],
-    keywords: ["split", "separate", "pages", "pdf", "extract", "range", "page number", "multiple files"],
+    keywords: ["split pdf", "how to split pdf pages", "split pdf free", "split pdf page by page", "ilovepdf split pdf"],
   },
   {
     slug: "jpg-to-pdf",

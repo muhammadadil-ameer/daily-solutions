@@ -14,13 +14,13 @@ export const mediaTools: Tool[] = [
     category: "media",
     name: "Audio & Video Converter",
     h1: "Online Video & Audio Converter",
-    title: "Online Video & Audio Converter – MP4, MP3, MOV Free",
-    updated: "2026-10-27",
+    title: "Online Audio & Video Converter Free – MP4, MP3, MOV",
+    updated: "2026-12-09",
     metaDescription:
-      "Free online video converter and audio converter. Convert to MP4, MP3, WAV, MOV, WebM or GIF, or extract audio from video. No signup, no watermark, no upload.",
+      "Online audio converter and video-to-audio converter, free: MP3, WAV, M4A, FLAC, OGG, MP4, MOV, WebM, GIF. Extract audio from any video. No upload, no signup.",
     short: "Convert popular audio and video formats quickly.",
     intro:
-      "A free online video converter and audio converter in one: convert any video to MP4, extract the audio from a video as MP3, change audio between MP3, WAV, M4A, FLAC and OGG, or make a GIF from a short clip. Everything runs in your browser on Windows, Mac, Android or iPhone – no software download and no watermark.",
+      "Short answer: add your file, pick the output format — MP4 for video, or MP3/WAV/M4A/FLAC/OGG to convert or extract audio — press Convert, and download. It works as both a video converter and a video-to-audio converter in one tool, entirely in your browser on Windows, Mac, Android or iPhone, with no software install.",
     widget: { type: "media" },
     primary: true,
     howTo: [
@@ -74,7 +74,7 @@ export const mediaTools: Tool[] = [
       { q: "Can I convert a video for WhatsApp?", a: "Yes. Convert it to MP4 and choose “Small file” – that gives a widely compatible H.264 video that is easier to send." },
     ],
     related: ["video-to-mp3", "mkv-to-mp4", "webm-to-mp4", "mp4-to-mp3", "m4a-to-mp3", "mov-to-mp4", "wav-to-mp3"],
-    keywords: ["audio", "video", "convert", "mp3", "mp4", "wav", "mov", "m4a", "aac", "ogg", "flac", "webm", "mkv", "avi"],
+    keywords: ["online audio converter", "audio to audio converter", "video to audio converter", "video for audio converter"],
   },
   {
     slug: "m4a-to-mp3",

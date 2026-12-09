@@ -17,13 +17,13 @@ export const imageTools: Tool[] = [
     category: "image",
     name: "Image Converter",
     h1: "Image Converter",
-    title: "Image Converter – Convert Image to JPG, PNG, WebP Free",
-    updated: "2026-10-25",
+    title: "Image Converter Free – JPG, PNG, WebP, AVIF, Bulk",
+    updated: "2026-12-09",
     metaDescription:
-      "Free online image converter: convert images to JPG, PNG, WebP or AVIF, including HEIC, JFIF and JPEG files. Bulk convert without losing quality, no signup.",
+      "Image converter to JPG, PNG or WebP, free and bulk. Works with HEIC, JFIF, AVIF, GIF, BMP and TIFF too — pick a format, convert, download. Runs in your browser.",
     short: "Convert images between JPG, PNG, WebP, HEIC and more.",
     intro:
-      "Convert any image to JPG, PNG, WebP, AVIF, GIF, BMP or TIFF online for free. Works with iPhone HEIC photos, JFIF and JPEG files, and you can convert many images at once. Everything runs in your browser, so your images stay on your device.",
+      "Short answer: add your images, pick the output format (JPG, PNG, WebP, AVIF, GIF, BMP or TIFF), press Convert, and download — one file or a whole batch as a ZIP. It handles iPhone HEIC, JFIF and JPEG input too, and nothing uploads to a server; your browser does the conversion.",
     widget: { type: "image-convert" },
     primary: true,
     howTo: [
@@ -68,6 +68,12 @@ export const imageTools: Tool[] = [
         ],
       },
       {
+        heading: "Converting to JPG or to PNG: which one a form actually wants",
+        paragraphs: [
+          "When an upload form just says \"image file\" without naming a format, JPG is the safer default — it's accepted almost everywhere and produces a smaller file. Reach for PNG output only when the image needs a transparent background or when it's a screenshot/graphic with sharp text, since PNG keeps every pixel exact at the cost of a larger file.",
+        ],
+      },
+      {
         heading: "How this converter handles your files",
         paragraphs: [
           "Decoding and encoding happen inside your web browser using built-in image APIs and WebAssembly libraries. Your images are not sent to our server. Large images may take a few seconds on older phones because the work is done by your own device.",
@@ -92,7 +98,7 @@ export const imageTools: Tool[] = [
       { q: "Is there a file size limit?", a: "Each image can be up to 50 MB. Very large images may be slow on phones with limited memory." },
     ],
     related: ["tiff-to-jpg", "gif-to-jpg", "heic-to-jpg", "webp-to-jpg", "png-to-webp", "jpg-to-webp", "image-resizer"],
-    keywords: ["convert", "format", "jpg", "jpeg", "jfif", "png", "webp", "heic", "avif", "gif", "bmp", "tiff", "bulk"],
+    keywords: ["image converter", "image converter to jpg", "jpg to png image converter", "image converter jpg", "size image converter"],
     popular: false,
   },
   {
