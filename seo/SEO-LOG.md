@@ -102,6 +102,16 @@ Gap backlog (from 2026-10-27 analysis; remove items once a page exists):
 
 ## Runs
 
+- 2026-12-09 (cont'd) — Content refresh wave 9 (home + about, commit f7ee087): **this closes out the owner's
+  full-site content-refresh task.** Added an AEO "Short answer" lead to the homepage hero and the about page's
+  opening paragraph, refreshed the home `<title>`. Reviewed contact, all-tools, seo-services and the legal/
+  boilerplate pages (terms, privacy, disclaimer, cookie-policy) — already unique, left as-is (editing legal
+  text carries more risk than SEO upside). Summary of the whole task: all 85 tool pages + the home and about
+  pages now have Ubersuggest-researched keywords and AEO/GEO-friendly "Short answer" intros, every `updated`
+  date was bumped to reflect the rewrite, and the site-wide duplicate-heading/paragraph checker reports **0
+  duplicate groups** across all 85 tool pages (down from 13+ tracked groups at the start). tsc, eslint, next
+  build --webpack all clean.
+
 - 2026-12-09 (cont'd) — Content refresh wave 8 (16 pages, commit 1246d9e): **all 85 tool pages are now done.**
   Covered the last stragglers: jpg-to-webp, jfif-to-jpg, png-to-avif, compress-jpg, compress-webp,
   reduce-image-size, resize-image-300x300/500x500/512x512/1080x1080, compress-pdf-to-100kb/200kb/500kb/1mb,
