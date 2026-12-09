@@ -102,6 +102,18 @@ Gap backlog (from 2026-10-27 analysis; remove items once a page exists):
 
 ## Runs
 
+- 2026-12-09 (cont'd) — Content refresh waves 3-4 (21 more pages, commits f06c33d and 08dfa87): wave 3 covered the
+  image-format converters heic-to-jpg, heic-to-png, heic-to-webp, webp-to-jpg, webp-to-png, png-to-webp, jpg-to-png,
+  png-to-jpg, avif-to-jpg, avif-to-png (avif-to-jpg/png turned out higher-volume than assumed, ~30k/mo each, so both
+  got fuller rewrites). Wave 4 covered tiff-to-jpg, rotate-pdf, delete-pdf-pages, pdf-to-png, png-to-pdf,
+  pdf-compressor, pdf-to-jpg, heic-to-pdf, jpg-to-pdf (full rewrites) plus bmp-to-jpg and jpg-to-avif (lighter
+  keyword/date-only refresh — content there was already unique and high-quality). Also fixed one of the tracked
+  shared-boilerplate duplicates: "Keep the PDF small" was identical on jpg-to-pdf and heic-to-pdf — both now have
+  unique headings/paragraphs on that topic. Running total: ~41/94 pages done (~44%). Remaining open duplicate groups
+  (all pre-existing, in the media/video pages — "How the converter works", "What actually makes a video smaller",
+  "How the compressor works", "How it works", "Common upload limits", the two FFmpeg-engine paragraphs, the trim and
+  bitrate paragraphs) still need a wave to fix; planned next alongside the remaining media-format pages.
+
 - 2026-12-09 — Owner instruction: pause backlink work, start a full site-wide content refresh instead. Scope: all 85 tool
   pages + ~9 static pages. Method per page: Ubersuggest `keyword_suggestions` for high-volume/low-difficulty keyword
   targets → rewrite title/metaDescription/intro/sections/FAQs/keywords around them → intro opens with "Short answer: ..."
