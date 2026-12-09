@@ -8,11 +8,12 @@ const staticUpdated: Record<string, string> = {
   "/terms/": "2026-10-25",
   "/contact/": "2026-11-26",
   "/privacy/": "2026-11-26",
+  "/about/": "2026-12-09",
 };
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const pages: { path: string; priority: number; updated?: string }[] = [
-    { path: "/", priority: 1 },
+    { path: "/", priority: 1, updated: "2026-12-09" },
     { path: "/all-tools/", priority: 0.7 },
     { path: "/seo-services/", priority: 0.6, updated: "2026-11-26" },
     ...categories.filter((c) => !c.hostTool).map((c) => ({ path: `/${c.slug}/`, priority: 0.8 })),
