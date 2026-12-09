@@ -97,7 +97,7 @@ export const imageTools: Tool[] = [
       { q: "Can I convert several images at once?", a: "Yes. Add multiple images, choose one output format and download them one by one or together as a ZIP file." },
       { q: "Is there a file size limit?", a: "Each image can be up to 50 MB. Very large images may be slow on phones with limited memory." },
     ],
-    related: ["tiff-to-jpg", "gif-to-jpg", "heic-to-jpg", "webp-to-jpg", "png-to-webp", "jpg-to-webp", "image-resizer"],
+    related: ["tiff-to-jpg", "gif-to-jpg", "heic-to-jpg", "webp-to-jpg", "png-to-webp", "jfif-to-jpg", "image-resizer"],
     keywords: ["image converter", "image converter to jpg", "jpg to png image converter", "image converter jpg", "size image converter"],
     popular: false,
   },
@@ -514,7 +514,7 @@ export const imageTools: Tool[] = [
       { q: "What happens to transparent backgrounds?", a: "JPG does not support transparency, so transparent areas become white." },
       { q: "Which quality setting is best?", a: "85–92% is a good default. Go lower if you must meet a strict upload size limit." },
     ],
-    related: ["jpg-to-png", "png-to-webp", "compress-jpg", "image-converter", "image-resizer"],
+    related: ["jpg-to-png", "jfif-to-jpg", "png-to-webp", "compress-jpg", "image-converter"],
     keywords: ["png to jpg", "turn png to jpg", "change from png to jpg", "png to jpg convert online", "transform png to jpg"],
   },
   {

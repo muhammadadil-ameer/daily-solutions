@@ -1,7 +1,8 @@
 import type { Tool } from "@/lib/types";
 
-const healthRelated = ["calorie-calculator", "bmi-calculator", "bmr-calculator", "tdee-calculator", "macro-calculator", "protein-calculator", "calorie-deficit-calculator", "ideal-weight-calculator"];
-const rel = (self: string) => healthRelated.filter((s) => s !== self).slice(0, 5);
+const healthRelated = ["health-calculator", "calorie-calculator", "bmi-calculator", "bmr-calculator", "tdee-calculator", "macro-calculator", "protein-calculator", "calorie-deficit-calculator", "ideal-weight-calculator"];
+/** Every health tool links to every other one (including the hub) — no slice, so none get silently dropped. */
+const rel = (self: string) => healthRelated.filter((s) => s !== self);
 
 export const healthTools: Tool[] = [
   {

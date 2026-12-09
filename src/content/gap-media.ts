@@ -157,7 +157,7 @@ export const gapMediaTools: Tool[] = [
       { q: "What exact WAV format does this produce?", a: "16-bit PCM at the original file's sample rate — the most widely compatible WAV variant, accepted by virtually every editor and device." },
       { q: "Does converting from MP3 to WAV improve the audio quality?", a: "No. It removes further lossy re-compression going forward, but detail already discarded by the original MP3 encoding cannot be recovered." },
     ],
-    related: ["wav-to-mp3", "m4a-to-wav", "flac-to-mp3", "media-converter"],
+    related: ["wav-to-mp3", "wav-to-flac", "flac-to-mp3", "media-converter"],
     keywords: ["mp3 to wav", "mp3 to wav conversion", "convert from mp3 to wav", "mp3 to wav converter", "convert mp3 to wav"],
   },
   {
@@ -192,7 +192,7 @@ export const gapMediaTools: Tool[] = [
       { q: "Which bitrate should I choose for FLAC to MP3?", a: "320 kbps for music you care about, 192 kbps for everyday listening." },
       { q: "Are tags like title and artist kept?", a: "Basic metadata is usually carried over by FFmpeg, but cover art may not be." },
     ],
-    related: ["wav-to-mp3", "mp3-to-wav", "m4a-to-mp3", "media-converter"],
+    related: ["wav-to-mp3", "aac-to-mp3", "m4a-to-mp3", "media-converter"],
     keywords: ["flac to mp3", "flac to mp3 converter", "flac to mp3 320kbps", "flac to mp3 free", "convert flac to mp3 online"],
   },
   {
@@ -234,7 +234,7 @@ export const gapMediaTools: Tool[] = [
       { q: "Which bitrate is best?", a: "128 kbps for speech, 192 kbps for most music, 320 kbps for the highest MP3 quality." },
       { q: "Can I paste a link instead?", a: "No. Only files from your device are supported." },
     ],
-    related: ["mp4-to-mp3", "mov-to-mp3", "m4a-to-mp3", "media-converter"],
+    related: ["mp4-to-mp3", "remove-audio-from-video", "m4a-to-mp3", "media-converter"],
     keywords: ["video to mp3", "change video to mp3", "video to mp3 converter", "video to mp3 free", "extract audio from video"],
   },
   {

@@ -209,7 +209,7 @@ export const mediaTools: Tool[] = [
       { q: "How long does it take?", a: "Roughly as long as the video plays, or longer on phones. Shorter clips finish quickly." },
       { q: "Will the video lose quality?", a: "“High” keeps quality very close to the original. “Small file” reduces size more with some quality loss." },
     ],
-    related: ["webm-to-mp4", "mkv-to-mp4", "mov-to-mp3", "mp4-to-gif", "mp4-to-mp3", "media-converter"],
+    related: ["webm-to-mp4", "mkv-to-mp4", "mov-to-mp3", "mov-to-gif", "mp4-to-mp3", "media-converter"],
     keywords: ["mov to mp4", "switch mov to mp4", "mov to mp4 converter quicktime", "convert mov to mp4 free", "mov to mp4 no quality loss"],
   },
   {
@@ -318,7 +318,7 @@ export const mediaTools: Tool[] = [
       { q: "Is there a watermark?", a: "No." },
       { q: "Does the GIF have sound?", a: "No. GIF does not support audio." },
     ],
-    related: ["mov-to-mp4", "mp4-to-mp3", "image-converter", "media-converter"],
+    related: ["mov-to-mp4", "mov-to-gif", "mp4-to-mp3", "media-converter"],
     keywords: ["mp4 to gif", "make gif from mp4", "mp4 to gif converter", "mp4 to gif free", "video to gif no watermark"],
   },
   {

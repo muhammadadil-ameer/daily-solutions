@@ -209,7 +209,7 @@ function targetSizePage(page: PdfTargetPage): Tool {
     ],
     sections: [{ heading: `Where a ${label} limit is common`, list: uses }, ...sections],
     faqs,
-    related: ["pdf-compressor", "compress-pdf-to-100kb", "compress-pdf-to-200kb", "compress-pdf-to-500kb", "merge-pdf", "split-pdf", "jpg-to-pdf"].filter(
+    related: ["pdf-compressor", "compress-pdf-to-100kb", "compress-pdf-to-200kb", "compress-pdf-to-500kb", "compress-pdf-to-1mb", "merge-pdf", "jpg-to-pdf"].filter(
       (s) => s !== `compress-pdf-to-${label.toLowerCase()}`,
     ),
     keywords: [
@@ -489,7 +489,7 @@ export const pdfTools: Tool[] = [
       { q: "Can I add PNG or HEIC images?", a: "Yes. JPG, PNG, WebP, GIF, BMP, AVIF and HEIC images are accepted." },
       { q: "Is there a limit on the number of images?", a: "No fixed limit. Many large photos may take longer on phones." },
     ],
-    related: ["heic-to-pdf", "png-to-pdf", "pdf-to-jpg", "merge-pdf", "pdf-compressor", "compress-image", "heic-to-jpg"],
+    related: ["heic-to-pdf", "png-to-pdf", "webp-to-pdf", "merge-pdf", "pdf-compressor", "compress-image", "heic-to-jpg"],
     keywords: ["jpg", "image", "photo", "pdf", "convert", "png", "scan"],
   },
   {

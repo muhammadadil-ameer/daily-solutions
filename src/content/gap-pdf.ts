@@ -279,7 +279,7 @@ export const gapPdfTools: Tool[] = [
       { q: "Will my PNG lose quality in the PDF?", a: "No. PNG images are embedded losslessly." },
       { q: "Can I combine PNG and JPG in one PDF?", a: "Yes. Add both kinds of images; they become pages in the order you set." },
     ],
-    related: ["jpg-to-pdf", "pdf-to-png", "heic-to-pdf", "merge-pdf", "pdf-compressor"],
+    related: ["jpg-to-pdf", "webp-to-pdf", "heic-to-pdf", "merge-pdf", "pdf-compressor"],
     keywords: ["png to pdf", "change a png to pdf", "transfer png to pdf", "png to pdf converter", "how to make png to pdf"],
   },
   {
@@ -326,7 +326,7 @@ export const gapPdfTools: Tool[] = [
       { q: "Can I put several HEIC photos in one PDF?", a: "Yes. Each photo becomes one page, in the order you choose." },
       { q: "Are my photos uploaded?", a: "No. Conversion happens in your browser on your own device." },
     ],
-    related: ["heic-to-jpg", "jpg-to-pdf", "png-to-pdf", "pdf-compressor", "compress-pdf-to-200kb"],
+    related: ["heic-to-jpg", "jpg-to-pdf", "webp-to-pdf", "pdf-compressor", "compress-pdf-to-200kb"],
     keywords: ["heic to pdf", "converter heic to pdf", "heic to pdf convert", "heic to pdf converter free", "convert heic photos to pdf"],
   },
   {
