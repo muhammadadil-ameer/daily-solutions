@@ -1,9 +1,6 @@
 import type { Tool } from "@/lib/types";
 
-const UPDATED = "2026-11-27";
-
-const engine =
-  "Trimming runs in your browser with FFmpeg (WebAssembly), so the file is never uploaded. The first run downloads the engine (about 30 MB) once, then it is cached for next time. Files up to 500 MB are supported.";
+const UPDATED = "2026-12-09";
 
 const privacyFaq = {
   q: "Is my file uploaded to a server?",
@@ -16,13 +13,13 @@ export const trimTools: Tool[] = [
     category: "media",
     name: "Video Trimmer",
     h1: "Trim Video Online",
-    title: "Trim Video Online Free – Cut Video Without Losing Quality",
+    title: "Trim Video Online Free – No Quality Loss, No Upload",
     updated: UPDATED,
     metaDescription:
       "Trim and cut video online free. Keep just the part you need from MP4, MOV, AVI, WebM or MKV with no re-encoding, no upload, no signup and no watermark.",
     short: "Cut a clip out of a video, losslessly.",
     intro:
-      "Keep only the part of a video you actually need. Drag the start and end points, or set them from the playhead while you watch, and the clip is cut in your browser – nothing is uploaded. A fast cut copies the original video straight through, so there is no quality loss at all.",
+      "Short answer: set the start and end points with the sliders or the playhead, keep \"Fast & lossless\" selected, press Trim Video, and the clip downloads bit-for-bit identical to the source — nothing is uploaded, and the cut is nearly instant whatever the video's length.",
     widget: { type: "media-trim", kind: "video" },
     howTo: [
       "Add your video file.",
@@ -54,7 +51,12 @@ export const trimTools: Tool[] = [
           "A fast cut returns the same format you put in – an MP4 stays an MP4, a MOV stays a MOV – with the original video and audio untouched. An exact cut returns an MP4 with H.264 video and AAC audio, which plays on practically every phone, computer, TV and website.",
         ],
       },
-      { heading: "How the trimmer works", paragraphs: [engine] },
+      {
+        heading: "How the trimmer works",
+        paragraphs: [
+          "Both cut modes run through FFmpeg compiled to WebAssembly, directly in this browser tab. The engine (~30 MB) downloads once from a CDN and is cached afterward; the fast cut mode in particular only copies the video stream rather than decoding it, which is why it finishes almost instantly regardless of the source length.",
+        ],
+      },
     ],
     faqs: [
       privacyFaq,
@@ -80,19 +82,20 @@ export const trimTools: Tool[] = [
       },
     ],
     related: ["compress-video", "mp3-cutter", "mp4-to-gif", "video-to-mp3", "media-converter"],
+    keywords: ["trim video", "trim video online free", "cut video without losing quality", "video trimmer no upload", "fast lossless video cut"],
   },
   {
     slug: "mp3-cutter",
     category: "media",
     name: "MP3 Cutter",
     h1: "MP3 Cutter Online",
-    title: "MP3 Cutter Online Free – Cut & Trim Audio, No Quality Loss",
+    title: "Free MP3 Cutter Online – No Quality Loss, No Upload",
     updated: UPDATED,
     metaDescription:
       "Free online MP3 cutter. Trim MP3, WAV, M4A, AAC, OGG and FLAC to the part you want with no re-encoding, no upload and no signup. Works in your browser.",
     short: "Cut MP3 and other audio without re-encoding.",
     intro:
-      "Cut a song, a voice note or a podcast down to the part you need. Listen while you set the start and end points, and the audio is cut in your browser with no re-encoding at all – so the piece you keep sounds exactly like the original, and nothing is uploaded.",
+      "Short answer: play the file, set the start and end points with the sliders, press Cut MP3, and the trimmed audio downloads bit-for-bit identical to the original — no re-encoding, no upload, works for MP3, WAV, M4A, AAC, OGG and FLAC alike.",
     widget: { type: "media-trim", kind: "audio" },
     howTo: [
       "Add your MP3 or other audio file.",
@@ -125,7 +128,12 @@ export const trimTools: Tool[] = [
           "For an iPhone ringtone, cut the section you want to 30 seconds or less – anything longer is rejected. Android is more relaxed and will take a longer clip. Set the start a beat before the hook so it does not feel abrupt, and listen back with “Play from start point” before you download.",
         ],
       },
-      { heading: "How the cutter works", paragraphs: [engine] },
+      {
+        heading: "How the cutter works",
+        paragraphs: [
+          "The audio copy runs through FFmpeg compiled to WebAssembly, inside this browser tab rather than on a server. The engine (~30 MB) downloads once from a CDN and is cached afterward; because frames are copied rather than decoded and re-encoded, the cut finishes in a couple of seconds even for a long podcast.",
+        ],
+      },
     ],
     faqs: [
       privacyFaq,
@@ -151,5 +159,6 @@ export const trimTools: Tool[] = [
       },
     ],
     related: ["trim-video", "video-to-mp3", "mp4-to-mp3", "wav-to-mp3", "media-converter"],
+    keywords: ["mp3 cutter", "mp3 cutter online", "cut mp3 without losing quality", "trim mp3 free", "mp3 cutter for ringtone"],
   },
 ];

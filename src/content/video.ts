@@ -1,9 +1,6 @@
 import type { Tool } from "@/lib/types";
 
-const UPDATED = "2026-11-27";
-
-const engine =
-  "Compression runs in your browser with FFmpeg (WebAssembly), so the video is never uploaded. The first run downloads the engine (about 30 MB) once, then it is cached. Videos up to 500 MB are supported.";
+const UPDATED = "2026-12-09";
 
 const sizeHelp = {
   heading: "What actually makes a video smaller",
@@ -26,13 +23,13 @@ export const videoTools: Tool[] = [
     category: "media",
     name: "Video Compressor",
     h1: "Compress Video Online",
-    title: "Compress Video Online Free – Reduce Video File Size",
+    title: "Compress Video Online Free – Handbrake Alternative",
     updated: UPDATED,
     metaDescription:
       "Compress video online free. Reduce MP4, MOV, AVI, WebM and MKV file size with a target size in MB or a quality level. No upload, no signup, no watermark.",
     short: "Make videos smaller for email, chat and uploads.",
     intro:
-      "Make a video small enough to send or upload, without installing anything. Choose a compression level or type the exact size you need in MB, and the video is re-encoded as MP4 in your browser – it is never uploaded.",
+      "Short answer: add your video, choose a compression level or type a target size in MB, press Compress Video, and a smaller MP4 downloads — no install needed, unlike Handbrake or similar desktop compressors, and nothing is uploaded to a server.",
     widget: { type: "video-compress" },
     howTo: [
       "Add your video file.",
@@ -43,7 +40,7 @@ export const videoTools: Tool[] = [
     sections: [
       sizeHelp,
       {
-        heading: "Common upload limits",
+        heading: "Video size limits across chat, email and Discord",
         paragraphs: ["If you are compressing to get past a limit, these are the ones people hit most often:"],
         list: [
           "WhatsApp: 16 MB for a video sent in a chat.",
@@ -58,7 +55,12 @@ export const videoTools: Tool[] = [
           "Because your own device does the encoding, expect roughly the length of the video, and longer on a phone or for 4K footage. A 1-minute clip is usually quick; a 20-minute recording is better handled on a computer. Nothing is uploaded while it runs, and you can cancel at any point.",
         ],
       },
-      { heading: "How the compressor works", paragraphs: [engine] },
+      {
+        heading: "A free alternative to Handbrake, with no install",
+        paragraphs: [
+          "Handbrake does the same job well but needs downloading, installing and learning its settings. This page re-encodes with the same underlying FFmpeg engine — compiled to WebAssembly so it runs in this browser tab — with a target size or a simple quality slider instead of Handbrake's full settings panel.",
+        ],
+      },
     ],
     faqs: [
       privacyFaq,
@@ -80,7 +82,7 @@ export const videoTools: Tool[] = [
       },
     ],
     related: ["media-converter", "mov-to-mp4", "mp4-to-gif", "video-to-mp3", "mkv-to-mp4"],
-    keywords: ["compress video", "video compressor", "reduce video size", "shrink video", "make video smaller"],
+    keywords: ["compress video", "handbrake to compress video", "handbrake compress video", "compress video online free", "video compressor no upload"],
     popular: true,
   },
 
@@ -95,7 +97,7 @@ export const videoTools: Tool[] = [
       "Compress a video to under 10MB online free – the limit for Discord on a free account. Works in your browser, no upload, no signup and no watermark.",
     short: "Get a video under the 10 MB Discord limit.",
     intro:
-      "Discord rejects anything over 10 MB on a free account. Add your clip below – the target is already set to 10 MB – and the video is re-encoded in your browser to fit, without being uploaded anywhere.",
+      "Short answer: add your clip — the target is already set to 10 MB — press Compress Video, and a Discord-ready MP4 downloads, re-encoded in your browser without being uploaded anywhere. Free Discord accounts reject anything over 10 MB, which is the usual reason people land here.",
     widget: { type: "video-compress", targetMB: 10 },
     howTo: [
       "Add your video. The target size is already set to 10 MB.",
@@ -104,13 +106,23 @@ export const videoTools: Tool[] = [
     ],
     sections: [
       {
-        heading: "Getting a video under 10 MB",
+        heading: "Getting a video under 10 MB for Discord",
         paragraphs: [
           "10 MB is a tight limit, so the length of the clip decides how it will look. A 30-second clip can stay at 720p and still look sharp. A five-minute video squeezed into 10 MB will look soft whatever you do – trimming it first gives a far better result than compressing harder.",
         ],
       },
-      sizeHelp,
-      { heading: "How the compressor works", paragraphs: [engine] },
+      {
+        heading: "Why 10 MB specifically, and not some other number",
+        paragraphs: [
+          "Discord picked 10 MB as the free-tier ceiling years ago and has never raised it — Nitro subscribers get a much higher limit instead, which is the usual upsell path. Compressing locally here gets a free account to the same result without paying for Nitro just to post one clip.",
+        ],
+      },
+      {
+        heading: "Re-encoded on your device, target-size aware",
+        paragraphs: [
+          "This tool uses FFmpeg compiled to WebAssembly, running inside this browser tab, and works backward from your 10 MB target to pick a bitrate that fits — rather than a fixed quality setting that might land above or below it. The engine (~30 MB) loads once and your video is never uploaded.",
+        ],
+      },
     ],
     faqs: [
       {
@@ -124,7 +136,7 @@ export const videoTools: Tool[] = [
       privacyFaq,
     ],
     related: ["compress-video", "compress-video-to-25mb", "mp4-to-gif", "media-converter", "mov-to-mp4"],
-    keywords: ["compress video to 10mb", "discord video limit", "10mb video"],
+    keywords: ["compress video to 10mb", "discord video limit", "10mb video", "compress video for discord", "video under 10mb free"],
   },
 
   {
@@ -138,7 +150,7 @@ export const videoTools: Tool[] = [
       "Compress a video to under 25MB online free – the Gmail attachment limit. Runs in your browser, nothing is uploaded, no signup and no watermark.",
     short: "Get a video under the 25 MB email limit.",
     intro:
-      "Gmail and most email providers cap attachments at 25 MB. Add your video – the target is already set to 25 MB – and it is compressed in your browser so it can be attached and sent.",
+      "Short answer: add your video — the target is already set to 25 MB — press Compress Video, and an email-ready MP4 downloads, compressed in your browser so it can be attached and sent. Gmail and most providers cap attachments at 25 MB, which is the usual reason people land here.",
     widget: { type: "video-compress", targetMB: 25 },
     howTo: [
       "Add your video. The target size is already set to 25 MB.",
@@ -147,7 +159,7 @@ export const videoTools: Tool[] = [
     ],
     sections: [
       {
-        heading: "Email attachment limits",
+        heading: "Email attachment limits by provider",
         list: [
           "Gmail: 25 MB total per message, including every attachment.",
           "Outlook.com: 20 MB from the desktop app, 25 MB from the web.",
@@ -161,8 +173,12 @@ export const videoTools: Tool[] = [
           "If the video will not fit at a quality you are happy with, upload it to Google Drive, OneDrive or Dropbox and email the link instead. Gmail offers this automatically once an attachment goes over the limit, and the recipient gets the full-quality video.",
         ],
       },
-      sizeHelp,
-      { heading: "How the compressor works", paragraphs: [engine] },
+      {
+        heading: "Re-encoded to hit 25 MB, not a generic quality level",
+        paragraphs: [
+          "This tool uses FFmpeg compiled to WebAssembly, running inside this browser tab, and works backward from the 25 MB target to choose a bitrate that lands just under it — rather than guessing with a fixed quality slider. The engine (~30 MB) loads once and your video is never uploaded to a server.",
+        ],
+      },
     ],
     faqs: [
       {
@@ -176,6 +192,6 @@ export const videoTools: Tool[] = [
       privacyFaq,
     ],
     related: ["compress-video", "compress-video-to-10mb", "video-to-mp3", "media-converter", "mov-to-mp4"],
-    keywords: ["compress video to 25mb", "email video attachment", "25mb video"],
+    keywords: ["compress video to 25mb", "email video attachment", "25mb video", "compress video for gmail", "video under 25mb free"],
   },
 ];

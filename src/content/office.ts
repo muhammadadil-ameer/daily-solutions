@@ -1,9 +1,6 @@
 import type { Tool } from "@/lib/types";
 
-const UPDATED = "2026-11-29";
-
-const pdfEngine =
-  "Everything happens in your browser with pdf-lib. The PDF is read, changed and saved on your own device, so it is never uploaded and nothing is stored. Files up to 100 MB are supported.";
+const UPDATED = "2026-12-09";
 
 const pdfPrivacyFaq = {
   q: "Is my PDF uploaded to a server?",
@@ -16,13 +13,13 @@ export const officeTools: Tool[] = [
     category: "pdf",
     name: "Add Page Numbers to PDF",
     h1: "Add Page Numbers to a PDF",
-    title: "Add Page Numbers to PDF Online Free – No Upload",
+    title: "Add Page Numbers to PDF Free – Any Position, No Upload",
     updated: UPDATED,
     metaDescription:
       "Add page numbers to a PDF online free. Pick the position and style, skip the cover, start from any number. Runs in your browser, nothing uploaded.",
     short: "Number the pages of a PDF in one step.",
     intro:
-      "Put page numbers on a PDF without opening a PDF editor. Pick where they sit, choose how they read, skip the cover page if there is one, and download the numbered file. The PDF is changed on your own device and never uploaded.",
+      "Short answer: add your PDF, choose where the numbers sit and what number to start from, tick \"Skip the first page\" if there's a cover, press Add Page Numbers, and the numbered file downloads — no PDF editor needed, nothing uploaded.",
     widget: { type: "pdf", action: "page-numbers" },
     howTo: [
       "Add your PDF.",
@@ -53,7 +50,12 @@ export const officeTools: Tool[] = [
           "The numbers are drawn onto each page as real text in Helvetica, not stamped on as an image, so they stay crisp at any zoom and print sharply. The rest of the page is untouched: existing text stays selectable and searchable, and the file size barely moves.",
         ],
       },
-      { heading: "How it works", paragraphs: [pdfEngine] },
+      {
+        heading: "Numbers drawn locally with pdf-lib",
+        paragraphs: [
+          "This page uses pdf-lib to read, number and re-save the PDF entirely inside your browser tab. Nothing is uploaded and nothing is stored on a server — the file goes from your device back to your device, with only the page numbers added.",
+        ],
+      },
     ],
     faqs: [
       pdfPrivacyFaq,
@@ -75,20 +77,20 @@ export const officeTools: Tool[] = [
       },
     ],
     related: ["pdf-tools", "merge-pdf", "watermark-pdf", "organize-pdf", "pdf-compressor"],
-    keywords: ["page numbers", "pdf", "numbering", "pagination", "footer"],
+    keywords: ["add page numbers to pdf", "add page numbers to pdf free", "pdf page numbering online", "number pdf pages", "add page numbers no upload"],
   },
   {
     slug: "watermark-pdf",
     category: "pdf",
     name: "Watermark PDF",
     h1: "Add a Watermark to a PDF",
-    title: "Add Watermark to PDF Online Free – No Upload, No Signup",
+    title: "Watermark PDF Free – DRAFT, CONFIDENTIAL, Any Text",
     updated: UPDATED,
     metaDescription:
       "Add a text watermark to every page of a PDF online free. Diagonal or straight, three strengths, any wording. Runs in your browser – the file is never uploaded.",
     short: "Stamp text across every page of a PDF.",
     intro:
-      "Stamp a word across every page of a PDF – DRAFT, CONFIDENTIAL, a client name, or anything else you type. Choose diagonal or straight and how strong it should be, then download. The PDF is stamped on your own device and never uploaded.",
+      "Short answer: type the word to stamp (DRAFT, CONFIDENTIAL, a client name), pick diagonal or straight and a strength, press Add Watermark, and every page downloads with the stamp applied — the PDF is edited on your own device and never uploaded.",
     widget: { type: "pdf", action: "watermark" },
     howTo: [
       "Add your PDF.",
@@ -120,7 +122,12 @@ export const officeTools: Tool[] = [
           "A watermark marks a document; it does not lock it. Anyone with a PDF editor can remove one, so treat it as a clear label rather than as protection. If a file genuinely must not be opened or altered by others, it needs a password or a rights-managed system, which is a different job from this.",
         ],
       },
-      { heading: "How it works", paragraphs: [pdfEngine] },
+      {
+        heading: "Stamped locally with pdf-lib, nothing uploaded",
+        paragraphs: [
+          "The watermark is drawn onto each page using pdf-lib, running entirely in your browser tab. The file is read, stamped and re-saved on your own device — nothing is sent to a server and nothing is stored anywhere.",
+        ],
+      },
     ],
     faqs: [
       pdfPrivacyFaq,
@@ -142,20 +149,20 @@ export const officeTools: Tool[] = [
       },
     ],
     related: ["pdf-tools", "add-page-numbers-to-pdf", "merge-pdf", "split-pdf", "pdf-compressor"],
-    keywords: ["watermark", "pdf", "draft", "confidential", "stamp"],
+    keywords: ["watermark pdf", "add watermark to pdf free", "pdf watermark online", "stamp text on pdf", "confidential watermark pdf"],
   },
   {
     slug: "remove-audio-from-video",
     category: "media",
     name: "Remove Audio from Video",
     h1: "Remove Audio from a Video",
-    title: "Remove Audio from Video Online Free – Mute Any Video",
+    title: "How to Remove Audio from Video Free – Mute, No Upload",
     updated: UPDATED,
     metaDescription:
       "Remove audio from a video online free. Mute MP4, MOV, AVI, WebM or MKV with no re-encoding, so the picture keeps its original quality. Nothing is uploaded.",
     short: "Strip the sound out of a video, losslessly.",
     intro:
-      "Take the sound off a video and keep the picture exactly as it was. The video track is copied straight into the new file rather than re-encoded, so there is no quality loss and no waiting – and the file never leaves your device.",
+      "Short answer: add your video, press Remove Audio, and a silent version downloads in seconds — the picture is copied through untouched rather than re-encoded, so there's no quality loss, and nothing is uploaded to a server.",
     widget: { type: "video-mute" },
     howTo: [
       "Add your video file.",
@@ -188,9 +195,9 @@ export const officeTools: Tool[] = [
         ],
       },
       {
-        heading: "How it works",
+        heading: "Muted with FFmpeg, inside your browser tab",
         paragraphs: [
-          "Muting runs in your browser with FFmpeg (WebAssembly), so the video is never uploaded. The first run downloads the engine (about 30 MB) once, then it is cached. Videos up to 500 MB are supported.",
+          "Muting runs through FFmpeg compiled to WebAssembly, directly in this browser tab. The engine (about 30 MB) downloads once from a CDN and is cached afterward; videos up to 500 MB are supported, and the file never leaves your device.",
         ],
       },
     ],
@@ -217,6 +224,6 @@ export const officeTools: Tool[] = [
       },
     ],
     related: ["video-to-mp3", "compress-video", "trim-video", "media-converter", "mp4-to-mp3"],
-    keywords: ["remove audio", "mute video", "silent", "no sound", "strip audio"],
+    keywords: ["remove audio from video", "how to remove audio from video", "mute video online free", "strip audio from video", "remove sound from video"],
   },
 ];
