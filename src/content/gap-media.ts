@@ -51,13 +51,13 @@ export const gapMediaTools: Tool[] = [
     category: "media",
     name: "MKV to MP4",
     h1: "MKV to MP4 Converter",
-    title: "MKV to MP4 Converter – Free Online, No Upload",
-    updated: "2026-10-27",
+    title: "MKV to MP4 Converter Free – Ripped Movies & TV",
+    updated: "2026-12-09",
     metaDescription:
       "Convert MKV to MP4 online free. Make MKV videos play on TVs, phones and editors as standard MP4. Files up to 500 MB, no signup, no upload, no watermark.",
     short: "Convert MKV videos to compatible MP4.",
     intro:
-      "MKV is a flexible container, but many TVs, phones and editing apps can’t play it. Convert MKV to MP4 (H.264 + AAC) right in your browser – no software download, no watermark.",
+      "Short answer: add your .mkv file, keep MP4 selected, pick a quality, press Convert, and an MP4 downloads with the main video and audio track — no software download, no watermark, and nothing is uploaded.",
     widget: { type: "media", from: "mkv", to: "mp4" },
     howTo: ["Add your .mkv file.", "MP4 is preselected. Pick a quality.", "Press “Convert” and download the MP4."],
     sections: [
@@ -80,7 +80,7 @@ export const gapMediaTools: Tool[] = [
       { q: "Does the MP4 keep the same audio language as the MKV?", a: "The default or first audio track is kept. If your MKV has multiple language tracks, only the one selected by the source gets carried into the MP4 – alternate language tracks are not preserved." },
     ],
     related: ["webm-to-mp4", "avi-to-mp4", "mov-to-mp4", "video-to-mp3", "media-converter"],
-    keywords: ["mkv to mp4 converter free", "mkv to mp4 converter online", "convert ripped movie mkv to mp4"],
+    keywords: ["mkv to mp4", "mkv to mp4 converter free", "mkv to mp4 converter online", "convert ripped movie mkv to mp4", "mkv to mp4 no upload"],
   },
   {
     slug: "avi-to-mp4",

@@ -195,8 +195,8 @@ function targetSizePage(page: PdfTargetPage): Tool {
     category: "pdf",
     name: `Compress PDF to ${label}`,
     h1: `Compress PDF to ${label}`,
-    title: `Compress PDF to ${label} Online Free – Below ${label}`,
-    updated: "2026-12-03",
+    title: `Compress PDF to ${label} Free – For Forms & Portals`,
+    updated: "2026-12-09",
     metaDescription,
     short: `Shrink a PDF to under ${label} for upload limits.`,
     intro,
@@ -212,7 +212,13 @@ function targetSizePage(page: PdfTargetPage): Tool {
     related: ["pdf-compressor", "compress-pdf-to-100kb", "compress-pdf-to-200kb", "compress-pdf-to-500kb", "merge-pdf", "split-pdf", "jpg-to-pdf"].filter(
       (s) => s !== `compress-pdf-to-${label.toLowerCase()}`,
     ),
-    keywords: ["compress", "pdf", "kb", label.toLowerCase(), "reduce", "size"],
+    keywords: [
+      `compress pdf to ${label.toLowerCase()}`,
+      `compress pdf to ${label.toLowerCase()} online`,
+      `compress pdf to ${label.toLowerCase()} free`,
+      `how to compress pdf to ${label.toLowerCase()}`,
+      `reduce pdf size to ${label.toLowerCase()}`,
+    ],
   };
 }
 

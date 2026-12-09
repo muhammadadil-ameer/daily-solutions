@@ -395,13 +395,13 @@ export const imageTools: Tool[] = [
     category: "image",
     name: "JPG to WebP",
     h1: "JPG to WebP Converter",
-    title: "JPG to WebP Converter – Free, Bulk & Online",
-    updated: "2026-10-27",
+    title: "JPG to WebP Converter Free – Bulk, No Upload",
+    updated: "2026-12-09",
     metaDescription:
       "Convert JPG to WebP online for free. Bulk convert many photos at once, set the quality and download all as ZIP. Smaller images for your website, no upload.",
     short: "Convert JPG photos to lighter WebP files.",
     intro:
-      "Convert JPG or JPEG photos to WebP for a website, blog or online store – one photo or a whole folder in bulk. WebP photos are typically 25–35% smaller than JPG at similar visual quality. This JPG to WebP converter is free, needs no signup and runs in your browser, so your photos are never uploaded.",
+      "Short answer: add one JPG or a whole batch, keep WebP selected, pick a quality (80% is a solid default), press Convert, and download each file or all of them as one ZIP — WebP typically comes out 25–35% smaller than the same JPG at similar visual quality, and nothing is uploaded to a server.",
     widget: { type: "image-convert", from: "jpg", to: "webp" },
     popular: true,
     howTo: [
@@ -441,7 +441,7 @@ export const imageTools: Tool[] = [
       { q: "Can I also resize the photo?", a: "Use the Image Resizer & Compressor to set exact dimensions and output WebP in one step." },
     ],
     related: ["png-to-webp", "webp-to-jpg", "compress-jpg", "compress-webp", "image-resizer", "image-converter"],
-    keywords: ["jpg", "jpeg", "webp", "website", "bulk", "jpg to webp converter"],
+    keywords: ["jpg to webp", "jpg to webp converter", "convert jpg to webp", "jpg to webp conversion", "jpg to webp bulk"],
   },
   {
     slug: "jpg-to-png",
@@ -589,13 +589,13 @@ export const imageTools: Tool[] = [
     category: "image",
     name: "JFIF to JPG",
     h1: "JFIF to JPG Converter",
-    title: "JFIF to JPG Converter – Free Online, Bulk, No Quality Loss",
-    updated: "2026-10-25",
+    title: "JFIF to JPG Converter Free – Bulk, No Quality Loss",
+    updated: "2026-12-09",
     metaDescription:
       "Convert JFIF to JPG online free. Change .jfif images saved from Chrome or WhatsApp into standard .jpg files that every app and form accepts. Bulk, no signup.",
     short: "Turn .jfif images into standard .jpg files.",
     intro:
-      "Saved an image and got a .jfif file that a website or app refuses? JFIF is simply a JPEG with a different extension. Convert it to a normal .jpg here – one file or many at once – right in your browser.",
+      "Short answer: add one or more .jfif files, keep JPG and a 90–100% quality setting, press Convert, and standard .jpg files download — JFIF is just a JPEG with a different extension and header label, so nothing about the picture itself changes.",
     widget: { type: "image-convert", from: "jpg", to: "jpg", fromLabel: "JFIF" },
     howTo: [
       "Add one or more .jfif files.",
@@ -629,6 +629,6 @@ export const imageTools: Tool[] = [
       { q: "Does it work on Android and iPhone?", a: "Yes. Open this page in your phone’s browser, choose the files and download the JPG versions." },
     ],
     related: ["image-converter", "webp-to-jpg", "png-to-jpg", "heic-to-jpg", "compress-jpg", "image-resizer"],
-    keywords: ["jfif", "jpg", "jpeg", "convert", "chrome", "whatsapp"],
+    keywords: ["jfif to jpg", "convert jfif to jpg", "jfif to jpg converter", "change jfif to jpg", "jfif file to jpg"],
   },
 ];

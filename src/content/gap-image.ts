@@ -182,13 +182,13 @@ export const gapImageTools: Tool[] = [
     category: "image",
     name: "PNG to AVIF",
     h1: "PNG to AVIF Converter",
-    title: "PNG to AVIF Converter – Free, Keeps Transparency",
-    updated: "2026-10-27",
+    title: "PNG to AVIF Converter Free – Keeps Transparency",
+    updated: "2026-12-09",
     metaDescription:
       "Convert PNG to AVIF online free and keep transparent backgrounds. Shrink large PNG graphics and screenshots for faster websites. Bulk convert, no upload.",
     short: "Shrink PNGs into AVIF and keep transparency.",
     intro:
-      "PNG files are lossless but often very large. Convert PNG to AVIF to cut the file size dramatically while keeping transparent backgrounds – useful for logos, product photos and website graphics. Convert many files at once in your browser.",
+      "Short answer: add your .png files, keep AVIF selected, pick a quality level, press Convert, and AVIF files download with transparency fully intact — PNG is lossless but often needlessly large, and AVIF typically cuts that size by 50% or more for logos and graphics.",
     widget: { type: "image-convert", from: "png", to: "avif" },
     howTo: [
       "Add your .png files.",
@@ -215,6 +215,6 @@ export const gapImageTools: Tool[] = [
       { q: "Can I convert PNG to AVIF in bulk?", a: "Yes. Add many PNGs at once and download them as a ZIP." },
     ],
     related: ["jpg-to-avif", "avif-to-png", "png-to-webp", "compress-png", "image-converter"],
-    keywords: ["png", "avif", "transparent", "convert", "compress"],
+    keywords: ["png to avif", "convert png to avif", "png to avif converter", "png to avif transparent", "png to avif online"],
   },
 ];

@@ -334,13 +334,13 @@ export const gapPdfTools: Tool[] = [
     category: "pdf",
     name: "WebP to PDF",
     h1: "WebP to PDF Converter",
-    title: "WebP to PDF Converter – Free, Merge into One PDF",
-    updated: "2026-10-27",
+    title: "WebP to PDF Converter Free – Merge Into One File",
+    updated: "2026-12-09",
     metaDescription:
       "Convert WebP to PDF online free. Combine multiple WebP images into one PDF in A4 or Letter size, in the order you choose. No signup, no upload, no watermark.",
     short: "Combine WebP images into one PDF.",
     intro:
-      "Saved images from the web as WebP and need a PDF? Convert WebP to PDF directly – add one or many WebP files, put them in order, choose A4, Letter or fit-to-image pages, and download a single PDF. Everything happens in your browser.",
+      "Short answer: add your .webp files, arrange them in order, choose A4, Letter or fit-to-image, press Create PDF, and one PDF downloads with each WebP as a page — useful when you've saved images from the web as WebP and a form or email needs a single PDF instead.",
     widget: { type: "pdf", action: "images-to-pdf" },
     howTo: [
       "Add your .webp images (JPG, PNG and HEIC can be mixed in).",
@@ -374,6 +374,6 @@ export const gapPdfTools: Tool[] = [
       { q: "Are my images uploaded?", a: "No. The PDF is created in your browser on your own device." },
     ],
     related: ["jpg-to-pdf", "png-to-pdf", "heic-to-pdf", "webp-to-jpg", "pdf-compressor"],
-    keywords: ["webp", "pdf", "convert", "merge", "images", "a4"],
+    keywords: ["webp to pdf", "convert webp to pdf", "webp to pdf converter", "merge webp images to pdf", "webp to pdf free"],
   },
 ];

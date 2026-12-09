@@ -186,7 +186,7 @@ function squarePage({ size, uses, extra, metaUse, kb, sections, faqs, metaDescri
     h1: `Resize Image to ${size}\u00d7${size} Pixels`,
     title: `Resize Image to ${size}x${size} Pixels Online \u2013 Free`,
     metaDescription,
-    updated: "2026-12-03",
+    updated: "2026-12-09",
     short: `Make a ${size}\u00d7${size} square image in one step.`,
     intro: `Resize a photo to exactly ${size} \u00d7 ${size} pixels. The width and height are already set; just add your image and download the result. ${extra} Need a file size limit too? This ${size}x${size} image converter can also keep the JPG under ${kb} KB.`,
     widget: { type: "image-resize", width: size, height: size, focus: "resize" },
@@ -210,7 +210,13 @@ function squarePage({ size, uses, extra, metaUse, kb, sections, faqs, metaDescri
     related: ["image-resizer", "resize-image-300x300", "resize-image-500x500", "resize-image-512x512", "resize-image-1080x1080", "compress-image", "image-converter"].filter(
       (s) => s !== `resize-image-${size}x${size}`,
     ),
-    keywords: ["resize", "square", `${size}x${size}`, "pixels", "dimensions", `${size}x${size} image converter`, `${kb} kb`],
+    keywords: [
+      `resize image ${size}x${size}`,
+      `resize image to ${size}x${size} pixels`,
+      `${size}x${size} image resizer`,
+      `how to resize image ${size}x${size}`,
+      `resize image ${size}x${size} free`,
+    ],
   };
 }
 
@@ -363,13 +369,13 @@ export const resizeTools: Tool[] = [
     category: "image",
     name: "Compress JPG",
     h1: "Compress JPG",
-    title: "Compress JPG Online Free – Below 50KB, 100KB, 200KB",
-    updated: "2026-10-27",
+    title: "Compress JPG File Free – Below 50KB, 100KB, 200KB",
+    updated: "2026-12-09",
     metaDescription:
       "Compress JPG and JPEG images online free: reduce JPG file size below 20KB, 50KB, 100KB or 200KB, or by quality, and resize in the same step. No signup.",
     short: "Shrink JPG and JPEG photos for upload or email.",
     intro:
-      "Reduce the file size of a JPG or JPEG photo for email, online forms and websites. Set a quality level or a maximum size in KB – for example below 100 KB – and change the dimensions in the same step if you want. The output stays JPG so it works everywhere.",
+      "Short answer: add your JPG, either lower the quality slider or type a \"Max file size\" in KB, press Apply, and the compressed JPG downloads at the size shown — resize the dimensions in the same step if the form needs an exact pixel size too.",
     widget: { type: "image-resize", focus: "compress", format: "jpg" },
     howTo: [
       "Add your JPG photo.",
@@ -411,7 +417,7 @@ export const resizeTools: Tool[] = [
       { q: "Is it free and does it work on mobile?", a: "Yes. It is free, needs no signup, and works in Chrome and Safari on Android and iPhone." },
     ],
     related: ["compress-image-to-50kb", "compress-image-to-100kb", "compress-image", "reduce-image-size", "compress-png", "jpg-to-webp"],
-    keywords: ["jpg", "jpeg", "compress", "reduce", "kb", "below", "size", "resize"],
+    keywords: ["compress jpg", "compress jpg online", "compress jpg free", "how to compress jpg", "compress jpg file size"],
   },
   {
     slug: "compress-png",
@@ -474,40 +480,51 @@ export const resizeTools: Tool[] = [
     category: "image",
     name: "Compress WebP",
     h1: "Compress WebP",
-    title: "Compress WebP Images Online – Free WebP Optimizer",
+    title: "Compress WebP Images Free – Page Speed Optimizer",
+    updated: "2026-12-09",
     metaDescription:
       "Compress WebP images further for faster websites. Adjust quality or set a target size in KB. Free and processed in your browser.",
     short: "Optimize WebP images for even faster pages.",
-    intro: "Make WebP images even smaller by lowering quality or dimensions. Ideal for page speed optimization.",
+    intro:
+      "Short answer: add your .webp file, lower the quality slider to around 75–85% or set a max file size in KB, press Apply, and a smaller WebP downloads with transparency intact — re-saving an already-WebP export this way routinely cuts it in half.",
     widget: { type: "image-resize", focus: "compress", format: "webp" },
     howTo: ["Add your WebP image.", "Set quality (70–80% is common for photos) or a maximum file size.", "Press “Apply” and download."],
     sections: [
       {
-        heading: "When to compress WebP again",
+        heading: "Why a WebP export can still be compressed further",
         paragraphs: [
-          "WebP images exported at 100% quality by some tools are much larger than necessary. Re-saving at 75–85% often cuts the size in half. For hero images on a website, aim for under 200 KB; for thumbnails, under 50 KB.",
+          "Design tools and CMS plugins that auto-convert images to WebP often do it at a conservative 90–100% quality to play it safe, which leaves real size on the table. Re-saving that same WebP at 75–85% quality typically halves the file again with no visible difference on a normal screen.",
+          "For a website, treat 200 KB as a reasonable ceiling for a large hero image and 50 KB for a thumbnail or card image; anything heavier is worth running back through here before it ships.",
+        ],
+      },
+      {
+        heading: "AVIF as the next step down in size",
+        paragraphs: [
+          "AVIF typically beats WebP by another 20–30% at a comparable visual quality, and this tool can output it directly instead of WebP. The trade-off is encode time — AVIF takes noticeably longer to compress than WebP — which matters if you're batch-processing dozens of images but not for a one-off save.",
         ],
       },
     ],
     faqs: [
       { q: "Is AVIF smaller than WebP?", a: "Often yes, by 20–30%. You can choose AVIF as output to compare." },
       { q: "Will transparency be kept?", a: "Yes, if you keep WebP or choose AVIF/PNG as output." },
+      { q: "Why is my WebP from a CMS plugin still large?", a: "Many auto-conversion plugins export at 90–100% quality to stay safe. Re-saving at 75–85% here usually cuts the size in half with no visible difference." },
+      { q: "Is my image uploaded to a server?", a: "No. Compression runs in your browser; the file stays on your device." },
     ],
     related: ["compress-image", "png-to-webp", "jpg-to-webp", "image-resizer"],
-    keywords: ["webp", "compress", "optimize"],
+    keywords: ["compress webp", "compress webp image", "webp optimizer", "reduce webp file size", "compress webp online free"],
   },
   {
     slug: "reduce-image-size",
     category: "image",
     name: "Reduce Image Size in KB",
     h1: "Reduce Photo Size in KB (MB to KB)",
-    title: "Reduce Photo Size in KB – MB to KB Photo Size Reducer",
-    updated: "2026-10-25",
+    title: "Reduce Image Size Free – MB to KB Photo Reducer",
+    updated: "2026-12-09",
     metaDescription:
       "Photo size reducer for online forms: reduce image size from MB to KB, e.g. under 20 KB, 50 KB or 100 KB for job, exam and visa applications. Free, no signup.",
     short: "Get any image under an exact KB limit.",
     intro:
-      "Need a photo or signature under 20 KB, 50 KB or 100 KB for a job, exam, admission or visa form? This photo size reducer turns a large MB photo into a small KB file: enter the limit and it finds the best quality that fits.",
+      "Short answer: add your photo, type the KB limit your form asks for (20, 50 or 100 KB are common), press Apply, and the tool finds the highest quality that still lands under that limit — if a very tight limit can't be hit at full size, it also lowers the width so the target is still reachable.",
     widget: { type: "image-resize", focus: "compress", format: "jpg", maxKB: 100 },
     howTo: [
       "Add your photo, signature or document image.",
@@ -538,7 +555,7 @@ export const resizeTools: Tool[] = [
       { q: "Does the form also require specific pixel dimensions?", a: "If so, set the width and height first, then the max size." },
     ],
     related: ["compress-image-to-20kb", "compress-image-to-50kb", "compress-image-to-100kb", "compress-image", "image-resizer", "compress-pdf-to-100kb"],
-    keywords: ["reduce", "reducer", "photo", "kb", "mb to kb", "20kb", "50kb", "100kb", "200kb", "size", "limit", "form", "signature"],
+    keywords: ["reduce image size", "reduce image size in kb", "reduce image size online", "how to reduce image size", "reduce image size for free"],
   },
   ...squarePages.map(squarePage),
 ];
