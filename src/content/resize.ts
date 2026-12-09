@@ -412,12 +412,13 @@ export const resizeTools: Tool[] = [
     category: "image",
     name: "Compress PNG",
     h1: "Compress PNG",
-    title: "Compress PNG – Reduce PNG File Size Online",
+    title: "Compress PNG File Size Online – Free, No Upload",
+    updated: "2026-12-09",
     metaDescription:
-      "Reduce PNG file size by resizing or converting to WebP while keeping transparency. Free online PNG compressor that runs in your browser.",
+      "Compress PNG file size online free: resize the dimensions or convert to WebP to keep transparency at a fraction of the size. Runs in your browser only.",
     short: "Make PNG images smaller while keeping transparency.",
     intro:
-      "PNG files are lossless and can be large. Reduce their size by lowering the dimensions, or by saving as WebP, which keeps transparency at a fraction of the size.",
+      "Short answer: PNG has no quality slider like JPG, so the two things that actually shrink file size are reducing the pixel dimensions and converting to WebP. Pick WebP output below (preselected) if you need to keep a transparent background at a smaller size — everything processes on this device, nothing is uploaded.",
     widget: { type: "image-resize", focus: "compress", format: "webp" },
     howTo: [
       "Add your PNG image.",
@@ -440,6 +441,12 @@ export const resizeTools: Tool[] = [
         ],
       },
       {
+        heading: "A browser-only alternative to upload-based PNG compressors",
+        paragraphs: [
+          "Tools like TinyPNG compress by uploading your file to a server and sending back a smaller copy — fine for a handful of public images, but it means the file leaves your device. Everything above runs with WebAssembly in this browser tab instead, so a PNG with private or confidential content never has to leave your computer to get smaller.",
+        ],
+      },
+      {
         heading: "When to pick JPG instead",
         paragraphs: [
           "If the PNG has no transparent areas — a screenshot of a document, say — JPG often compresses smaller still than WebP, and it's accepted by literally every upload form and image viewer. Reserve WebP for anything where the transparent background actually needs to survive.",
@@ -447,13 +454,14 @@ export const resizeTools: Tool[] = [
       },
     ],
     faqs: [
+      { q: "What's the fastest way to compress a PNG's file size online?", a: "Add it here — WebP output is preselected, which typically lands at 25–50% of the original PNG's size while keeping transparency, with no upload step." },
       { q: "Will WebP keep my transparent background?", a: "Yes. WebP fully supports transparency." },
       { q: "Can I keep the PNG format?", a: "Yes. Select PNG as the output format and reduce dimensions to make it smaller." },
       { q: "How do I compress a PNG without losing quality?", a: "Reduce the pixel dimensions rather than the format — PNG itself has no lossy quality setting, so resizing down is the only way to shrink it while staying pixel-perfect at the new size." },
       { q: "Why is my screenshot PNG so much bigger than a photo of the same size?", a: "Screenshots often contain sharp text and UI edges, which compress worse under PNG's algorithm than the smooth gradients in a typical photo. Converting to WebP usually closes most of that gap." },
     ],
     related: ["compress-image", "png-to-webp", "compress-jpg", "image-resizer"],
-    keywords: ["compress png", "reduce png file size", "png to webp compress", "shrink png without losing quality"],
+    keywords: ["compress png", "compress png file size", "compress png file", "online compress png", "compress png images"],
   },
   {
     slug: "compress-webp",

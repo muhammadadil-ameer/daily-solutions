@@ -196,7 +196,7 @@ function kbTool({ kb, width, uses, intro, sections, faqs, metaDescription }: KbP
     name: `Compress Image to ${kb}KB`,
     h1: `Compress Image to ${kb}KB`,
     title: `Compress Image to ${label} Online Free \u2013 JPG, PNG, Photo`,
-    updated: "2026-12-03",
+    updated: "2026-12-09",
     metaDescription,
     short: `Reduce a photo or signature to under ${kb} KB.`,
     intro,
@@ -210,7 +210,13 @@ function kbTool({ kb, width, uses, intro, sections, faqs, metaDescription }: KbP
     sections: [{ heading: `When you need an image under ${kb} KB`, list: uses }, ...sections],
     faqs,
     related: ["compress-image", "reduce-image-size", "image-resizer", ...pages.filter((p) => p.kb !== kb).map((p) => `compress-image-to-${p.kb}kb`)],
-    keywords: ["compress", "image", "photo", "kb", `${kb}kb`, `${kb} kb`, "reduce", "size", "form"],
+    keywords: [
+      `compress image to ${kb}kb`,
+      `compress image to ${kb} kb`,
+      `how to compress image to ${kb}kb`,
+      `compress image to ${kb}kb online`,
+      `compress image to ${kb}kb without losing quality`,
+    ],
   };
 }
 

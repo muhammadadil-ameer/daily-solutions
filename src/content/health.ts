@@ -289,11 +289,13 @@ export const healthTools: Tool[] = [
     category: "health",
     name: "Protein Calculator",
     h1: "Protein Calculator",
-    title: "Protein Calculator – How Much Protein Do I Need Per Day?",
+    title: "Protein Calculator Online – Daily Grams by Weight & Goal",
+    updated: "2026-12-09",
     metaDescription:
-      "Estimate how much protein you need per day based on your weight, activity and goal. Ranges from 0.8 to 2.2 g per kg.",
+      "Protein calculator online, free: enter weight, activity and goal to get a daily gram range from 0.8 to 2.2 g per kg — plus how to split it across meals.",
     short: "Daily protein needs for your weight and goal.",
-    intro: "Estimate your daily protein needs based on your body weight, activity level and goal.",
+    intro:
+      "Short answer: a sedentary adult needs about 0.8 g of protein per kg of body weight daily (the RDA minimum); someone training regularly needs 1.2–1.6 g/kg; someone building muscle or cutting fat while training needs 1.6–2.2 g/kg. Enter your numbers below for an exact range tailored to your weight and goal.",
     widget: { type: "health", calc: "protein" },
     disclaimer: true,
     howTo: ["Enter your weight.", "Choose your activity and goal.", "Press “Calculate” to see your daily protein range."],
@@ -314,9 +316,15 @@ export const healthTools: Tool[] = [
         ],
       },
       {
-        heading: "Protein while losing weight",
+        heading: "Protein calculator for weight loss specifically",
         paragraphs: [
           "This is where protein matters most and is easiest to under-eat. On a calorie deficit your body will pull from muscle as well as fat unless protein intake is high enough to protect it — which is why the calculator pushes the range up toward 2.0–2.2 g/kg specifically for a cutting goal, higher than the 1.6 g/kg that's enough just to maintain.",
+        ],
+      },
+      {
+        heading: "Why this differs from a generic online protein calculator",
+        paragraphs: [
+          "Many protein calculators online give one flat number regardless of activity, which overstates the need for a sedentary person and understates it for someone training hard. This one asks for both activity level and goal (maintain, build muscle, lose fat) before showing a range, because those two inputs move the target by more than a full gram per kilogram.",
         ],
       },
     ],
@@ -325,9 +333,10 @@ export const healthTools: Tool[] = [
       { q: "Should I use my current or goal weight?", a: "If you have a lot of weight to lose, using your goal weight gives a more realistic target." },
       { q: "How much protein do I need to build muscle?", a: "Most research on resistance-trained adults points to 1.6–2.2 g per kg of body weight per day; eating well above that range hasn't been shown to build muscle any faster." },
       { q: "Is this protein target per day or per meal?", a: "Per day. Split it across your meals rather than trying to hit it in one sitting — see \"Spreading protein across meals\" above." },
+      { q: "How much protein do I need per day to lose weight?", a: "Typically 1.6–2.2 g per kg of your goal weight — higher than maintenance level, because a calorie deficit otherwise pulls from muscle as well as fat." },
     ],
     related: rel("protein-calculator"),
-    keywords: ["protein calculator", "how much protein per day", "protein intake for muscle gain", "grams of protein per kg"],
+    keywords: ["protein calculator", "protein calculator online", "intake protein calculator", "protein calculator lose weight", "protein calculator to lose weight"],
   },
   {
     slug: "calorie-deficit-calculator",
@@ -374,11 +383,13 @@ export const healthTools: Tool[] = [
     category: "health",
     name: "Ideal Weight Calculator",
     h1: "Ideal Weight Calculator",
-    title: "Ideal Weight Calculator – Healthy Weight for Your Height",
+    title: "What Is My Ideal Weight? Calculator by Height (kg & lb)",
+    updated: "2026-12-09",
     metaDescription:
-      "Estimate an ideal body weight for your height using the Devine, Robinson, Miller and Hamwi formulas plus the healthy BMI range.",
+      "What is my ideal weight? Enter your height and sex to see four medical formulas (Devine, Robinson, Miller, Hamwi) plus the healthy BMI range side by side.",
     short: "Healthy weight range for your height.",
-    intro: "Estimate an ideal weight for your height using four classic formulas, alongside the healthy weight range based on BMI.",
+    intro:
+      "Short answer: there is no single \"ideal weight\" number — four widely used formulas (Devine, Robinson, Miller, Hamwi) each give a slightly different estimate for the same height, which is why this page shows all four side by side next to the healthy BMI range, rather than picking one.",
     widget: { type: "health", calc: "ideal-weight" },
     disclaimer: true,
     howTo: ["Enter your sex and height.", "Press “Calculate” to see results from each formula and the healthy BMI range."],
@@ -407,12 +418,13 @@ export const healthTools: Tool[] = [
       },
     ],
     faqs: [
+      { q: "What is my ideal weight?", a: "It depends on which formula you ask: Devine, Robinson, Miller and Hamwi each give a different number for the same height and sex. Enter your height above to see all four plus the healthy BMI range, instead of relying on one figure." },
       { q: "Which formula is best?", a: "None is clearly best. Looking at the range across formulas and the BMI range is more useful than any single result." },
       { q: "Does this work for very short people?", a: "The formulas are designed for heights above 5 feet (152 cm). Below that, use the BMI range." },
       { q: "I'm more muscular than average and my \"ideal weight\" looks too low — what should I do?", a: "Lean on the healthy BMI range (18.5–24.9) instead of any single formula's number; none of these formulas can tell muscle from fat, so a muscular build will naturally read above all four." },
       { q: "Is ideal weight the same for men and women at the same height?", a: "No. Every formula here gives a lower base weight for women than men at the same height, reflecting typical differences in frame and body composition." },
     ],
     related: rel("ideal-weight-calculator"),
-    keywords: ["ideal weight calculator", "healthy weight for height", "devine formula", "ideal body weight kg"],
+    keywords: ["ideal weight calculator", "what is my ideal weight calculator", "ideal weight calculator women", "ideal weight calculator in kg", "ideal weight calculator men"],
   },
 ];

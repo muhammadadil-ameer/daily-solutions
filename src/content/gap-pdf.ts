@@ -99,13 +99,13 @@ export const gapPdfTools: Tool[] = [
     category: "pdf",
     name: "Extract PDF Pages",
     h1: "Extract Pages from PDF",
-    title: "Extract Pages from PDF Online Free – Save as New PDF",
-    updated: "2026-10-27",
+    title: "Extract Pages from PDF Free – No Adobe Acrobat Needed",
+    updated: "2026-12-09",
     metaDescription:
-      "Extract pages from a PDF online free and save them as a new PDF. Pick pages by number or range, keep original quality. No signup, no upload.",
+      "Extract pages from a PDF document free, without Adobe Acrobat. Type page numbers or a range, download a new PDF in seconds. Runs in your browser only.",
     short: "Save selected PDF pages as a new file.",
     intro:
-      "Pull out only the pages you need – a single certificate, one chapter, or pages 3 to 8 – and save them as a new PDF. The original file stays unchanged and the extracted pages keep their full quality.",
+      "Short answer: type the page numbers you want (for example 1, 3-5), press Extract Pages, and a new PDF downloads with only those pages, in the order you listed. Nothing is uploaded — the file is read and rebuilt on your own device.",
     widget: { type: "pdf", action: "extract" },
     howTo: [
       "Add your PDF.",
@@ -114,45 +114,45 @@ export const gapPdfTools: Tool[] = [
     ],
     sections: [
       {
-        heading: "Extract pages and create a new PDF",
+        heading: "Extract pages from a PDF document without Adobe Acrobat",
         paragraphs: [
-          "All the pages you list are saved together in one new PDF, in page order. To get every page as its own separate file instead, use Split PDF with “Every page”.",
+          "Acrobat's page-extraction tool sits behind a paid plan and a desktop install. This page does the same job for free, in a browser tab: the pages you list are pulled out and saved together into one new PDF, in the order you typed them — not necessarily their original order.",
         ],
       },
       {
         heading: "Extract PDF pages as images",
         paragraphs: [
-          "Need the pages as pictures instead? Extract them here, then convert the new PDF with PDF to JPG or PDF to PNG.",
+          "Need the pulled pages as pictures rather than a PDF? Extract them here first, then run the small result through PDF to JPG or PDF to PNG to get one image per page.",
         ],
       },
       {
-        heading: "Why pull pages out instead of just sharing the whole file",
+        heading: "One file to extract, a different tool for each page as its own file",
         paragraphs: [
-          "A 40-page contract or report often has one section someone actually needs – a signature page, an appendix, a single chapter. Sending the whole document means the other person has to find the right pages themselves, and a smaller file is also faster to email or upload where there's a size limit.",
+          "Extract Pages always merges your selection into a single new PDF. If you instead want every page saved as its own separate file — say, splitting a scanned book into individual pages — use Split PDF with its “Every page” option instead.",
         ],
       },
     ],
     faqs: [
-      { q: "How do I extract pages from a PDF for free?", a: "Add the PDF, enter the page numbers, press “Extract Pages” and download the new PDF." },
-      { q: "Can I extract pages as separate files?", a: "Yes. Use Split PDF and choose “Every page” or custom ranges – each range becomes its own file." },
-      { q: "Is the quality kept?", a: "Yes. Pages are copied exactly, so text stays selectable and images are unchanged." },
-      { q: "Can I pick pages out of order, like 5 then 2?", a: "List them in the order you want them to appear – for example 5, 2, 8 – and the new PDF is saved in that order, not the original one." },
+      { q: "How do I extract pages from a PDF document for free?", a: "Add the PDF here, type the page numbers or ranges you want (like 2, 4-6), press “Extract Pages”, and download the new file — no account, no Acrobat license." },
+      { q: "Can I extract pages as separate files instead of one PDF?", a: "Yes, but use Split PDF for that and choose “Every page” or your own ranges — each becomes its own downloadable file." },
+      { q: "Does extracting lower the quality of the pages?", a: "No. Pages are copied byte-for-byte, so text stays selectable and images keep their original resolution." },
+      { q: "Can I pull pages out of order, like page 5 before page 2?", a: "Yes — list them in the order you want, e.g. 5, 2, 8, and the new PDF follows that sequence rather than the original one." },
     ],
     related: ["split-pdf", "delete-pdf-pages", "pdf-to-jpg", "pdf-to-png", "merge-pdf"],
-    keywords: ["extract pages from pdf", "how to extract pages from pdf", "extract pages from pdf free", "save pdf pages as new pdf"],
+    keywords: ["extract pages from pdf", "extract pages from pdf document", "how extract pages from pdf", "extract pages from pdf free", "adobe acrobat extract pages from pdf"],
   },
   {
     slug: "organize-pdf",
     category: "pdf",
     name: "Organize PDF",
     h1: "Organize PDF – Reorder PDF Pages",
-    title: "Organize PDF Online Free – Reorder & Rearrange Pages",
-    updated: "2026-10-27",
+    title: "Organize PDF Pages Free – Drag, Reorder, Remove",
+    updated: "2026-12-09",
     metaDescription:
-      "Organize PDF pages online free: see page thumbnails, move pages up or down to rearrange the order, remove pages and save. No signup, no upload.",
+      "Organize PDF pages free: view every page as a thumbnail, move pages into the right order, drop any you don't need, then save. Nothing leaves your device.",
     short: "Rearrange PDF pages with thumbnails.",
     intro:
-      "See every page of your PDF as a thumbnail, move pages up or down to put them in the right order, remove any you don’t need, and save the reorganized PDF – all in your browser.",
+      "Short answer: open your PDF here, every page shows up as a numbered thumbnail, and the up/down arrows under each one move it into place — press Save New Order when the sequence looks right. No install, no account, no file leaves your browser.",
     widget: { type: "pdf", action: "reorder" },
     howTo: [
       "Add your PDF – page thumbnails appear.",
@@ -161,26 +161,32 @@ export const gapPdfTools: Tool[] = [
     ],
     sections: [
       {
-        heading: "Rearrange pages visually",
+        heading: "Spot and fix a scanned PDF with pages out of order",
         paragraphs: [
-          "Thumbnails make it easy to spot scanned pages that are out of order. Move a page up or down one step at a time; the page number under each thumbnail shows its original position so you never lose track.",
+          "A double-sided document run through a sheet-fed scanner is the classic case: page 2 lands after page 4, or an upside-down sheet gets mixed into the stack. The thumbnail grid shows every page at a glance with its original page number underneath, so a misplaced page is obvious before you move anything.",
         ],
       },
       {
-        heading: "Organize, then rotate or merge",
+        heading: "Free PDF page organizer with no page or file-size catch",
         paragraphs: [
-          "Need to fix sideways pages too? Run Rotate PDF on the saved file. To add pages from another document, combine both files with Merge PDF first, then reorder them here.",
+          "There's no cap on how many times you can reorder a file here and no watermark added to the result — unlike some “free” organizers that gate large PDFs or multi-use behind a paid tier. Every rearrangement happens in this browser tab.",
+        ],
+      },
+      {
+        heading: "After organizing: rotate sideways pages or merge in more",
+        paragraphs: [
+          "If some pages still read sideways after reordering, run the saved file through Rotate PDF next. To fold pages from a second document into the sequence, combine both files with Merge PDF first, then come back here to put every page in order.",
         ],
       },
     ],
     faqs: [
-      { q: "How do I rearrange pages in a PDF?", a: "Add the PDF, use the up and down arrows under each thumbnail to change the order, then press “Save New Order”." },
-      { q: "Can I also delete pages here?", a: "Yes. Use the bin icon under a page to remove it before saving." },
-      { q: "Is page quality affected?", a: "No. Pages are copied exactly in the new order." },
-      { q: "Can I organize a scanned PDF where pages came out of order?", a: "Yes – this is the most common case. The thumbnails let you see each scanned page at a glance, so an upside-down or out-of-sequence page is easy to spot and move into place." },
+      { q: "How do I organize pdf pages for free?", a: "Add the PDF here, use the up and down arrows under each thumbnail to move pages into place, then press “Save New Order” — no signup required." },
+      { q: "Can I remove pages while organizing?", a: "Yes. The bin icon under any thumbnail removes that page before you save the reordered file." },
+      { q: "Does reordering reduce page quality?", a: "No. Every page is copied exactly as-is; only its position in the file changes." },
+      { q: "My scanned PDF has pages in the wrong order — can this fix that?", a: "Yes, that's the most common use: the thumbnails make an out-of-sequence or upside-down scanned page easy to spot and drag into the correct spot." },
     ],
     related: ["rotate-pdf", "delete-pdf-pages", "merge-pdf", "split-pdf", "pdf-tools"],
-    keywords: ["organize pdf pages", "rearrange pdf pages", "reorder pdf pages free", "how to organize pdf pages"],
+    keywords: ["organize pdf pages", "organize pdf pages free", "how to organize pdf pages", "rearrange pdf pages", "reorder pdf pages free"],
   },
   {
     slug: "pdf-to-png",
