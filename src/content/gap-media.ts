@@ -1,8 +1,5 @@
 import type { Tool } from "@/lib/types";
 
-const engine =
-  "Conversion runs in your browser with FFmpeg (WebAssembly), so your file is not uploaded. The first conversion downloads the converter engine (about 30 MB) once; files up to 500 MB are supported.";
-
 /** Audio/video landing pages for queries big converter sites rank for, backed by the existing FFmpeg converter. */
 export const gapMediaTools: Tool[] = [
   {
@@ -10,13 +7,13 @@ export const gapMediaTools: Tool[] = [
     category: "media",
     name: "WebM to MP4",
     h1: "WebM to MP4 Converter",
-    title: "WebM to MP4 Converter – Free Online, No Watermark",
-    updated: "2026-10-27",
+    title: "Converting WebM to MP4 Free – No Watermark",
+    updated: "2026-12-09",
     metaDescription:
       "Convert WebM to MP4 online free with no watermark. Make screen recordings and browser videos play on iPhone, Windows and WhatsApp. No signup, no upload.",
     short: "Make WebM videos play everywhere as MP4.",
     intro:
-      "WebM videos from screen recorders, browsers and downloads often won’t play on iPhone, in WhatsApp or in video editors. Convert WebM to MP4 (H.264 + AAC) so it plays everywhere – free, with no watermark.",
+      "Short answer: add your .webm file, keep MP4 selected, pick High/Balanced/Small file, press Convert, and the video downloads re-encoded as H.264 + AAC MP4 — the format iPhone, WhatsApp and nearly every editor expects. No watermark, no signup.",
     widget: { type: "media", from: "webm", to: "mp4" },
     howTo: ["Add your .webm video.", "MP4 is preselected. Choose High, Balanced or Small file.", "Press “Convert” and download the MP4."],
     sections: [
@@ -34,7 +31,12 @@ export const gapMediaTools: Tool[] = [
           "Small file: smallest size for messaging apps.",
         ],
       },
-      { heading: "How the converter works", paragraphs: [engine] },
+      {
+        heading: "Re-encoded with FFmpeg, inside your browser tab",
+        paragraphs: [
+          "The VP8/VP9-to-H.264 re-encoding runs through FFmpeg compiled to WebAssembly, directly in this browser tab rather than on a remote server. The engine (~30 MB) downloads once from a CDN and is cached after that; your WebM file is never uploaded.",
+        ],
+      },
     ],
     faqs: [
       { q: "Is there a watermark or time limit?", a: "No watermark and no time limit. Files up to 500 MB are supported." },
@@ -42,7 +44,7 @@ export const gapMediaTools: Tool[] = [
       { q: "Can I extract only the audio?", a: "Yes. Choose MP3 as the output format to get the sound only." },
     ],
     related: ["mkv-to-mp4", "avi-to-mp4", "mov-to-mp4", "mp4-to-gif", "media-converter"],
-    keywords: ["webm", "mp4", "video", "convert", "screen recording"],
+    keywords: ["webm to mp4", "converting webm to mp4", "webm to mp4 conversion", "webm to mp4 no watermark", "convert webm to mp4 free"],
   },
   {
     slug: "mkv-to-mp4",
@@ -85,13 +87,13 @@ export const gapMediaTools: Tool[] = [
     category: "media",
     name: "AVI to MP4",
     h1: "AVI to MP4 Converter",
-    title: "AVI to MP4 Converter – Free Online Video Converter",
-    updated: "2026-10-27",
+    title: "AVI to MP4 Format Converter – Free, No Upload",
+    updated: "2026-12-09",
     metaDescription:
       "Convert AVI to MP4 online free. Turn old AVI videos from cameras and PCs into modern MP4 that plays on phones, TVs and YouTube. No signup, no upload.",
     short: "Turn old AVI videos into modern MP4.",
     intro:
-      "AVI is an old Windows video format that phones and many platforms don’t handle well. Convert AVI to MP4 to play it anywhere and to make the file smaller – free and private, in your browser.",
+      "Short answer: add your .avi file, keep MP4 selected, choose a quality, press Convert, and a modern MP4 downloads that plays on phones, TVs and YouTube — usually smaller than the original AVI too. AVI is an old Windows format that many platforms handle poorly today.",
     widget: { type: "media", from: "avi", to: "mp4" },
     howTo: ["Add your .avi video.", "MP4 is preselected. Choose a quality.", "Press “Convert” and download."],
     sections: [
@@ -101,14 +103,19 @@ export const gapMediaTools: Tool[] = [
           "Old AVI files often use outdated codecs and are large. Converting to MP4 with H.264 usually makes them noticeably smaller at the same visual quality, which helps when uploading or sharing.",
         ],
       },
-      { heading: "How the converter works", paragraphs: [engine] },
+      {
+        heading: "No codec pack to install — the decoding happens in-browser",
+        paragraphs: [
+          "Old AVI files sometimes need a codec pack installed before Windows Media Player or another app will even open them. This page sidesteps that: FFmpeg compiled to WebAssembly decodes the AVI and writes the MP4 inside your browser tab, so nothing needs installing and the file is never uploaded.",
+        ],
+      },
     ],
     faqs: [
       { q: "Will my AVI lose quality?", a: "Choose “High” to keep the video visually the same as the original." },
       { q: "Can I upload the MP4 to YouTube?", a: "Yes. MP4 with H.264 and AAC is YouTube’s recommended format." },
     ],
     related: ["mkv-to-mp4", "webm-to-mp4", "mov-to-mp4", "media-converter"],
-    keywords: ["avi", "mp4", "video", "convert"],
+    keywords: ["avi to mp4", "avi to mp4 format", "converter for avi to mp4", "avi to mp4 converter free", "convert old avi to mp4"],
   },
   {
     slug: "mp3-to-wav",
@@ -158,13 +165,13 @@ export const gapMediaTools: Tool[] = [
     category: "media",
     name: "FLAC to MP3",
     h1: "FLAC to MP3 Converter",
-    title: "FLAC to MP3 Converter – Free Online, 320 kbps",
-    updated: "2026-10-27",
+    title: "FLAC to MP3 Converter Free – Up to 320 kbps",
+    updated: "2026-12-09",
     metaDescription:
       "Convert FLAC to MP3 online free at up to 320 kbps. Shrink lossless music files for phones, cars and players that don’t support FLAC. No signup, no upload.",
     short: "Shrink lossless FLAC music to MP3.",
     intro:
-      "FLAC files sound great but are large and not supported by every phone, car stereo or player. Convert FLAC to MP3 at 320 kbps for near-identical sound at a fraction of the size.",
+      "Short answer: add your .flac file, keep MP3 selected at 320 kbps, press Convert, and an MP3 downloads at roughly a quarter of the FLAC's size with sound most listeners can't tell apart from the original. Use this when a phone, car stereo or player simply won't play FLAC.",
     widget: { type: "media", from: "flac", to: "mp3" },
     howTo: ["Add your .flac file.", "MP3 is preselected – choose 320 kbps for the best quality.", "Press “Convert” and download."],
     sections: [
@@ -174,27 +181,32 @@ export const gapMediaTools: Tool[] = [
           "A typical FLAC album track is 25–40 MB; the same track as a 320 kbps MP3 is about 8–10 MB, and at 192 kbps about 5–6 MB. Most listeners can’t tell 320 kbps MP3 from FLAC on everyday headphones.",
         ],
       },
-      { heading: "How the converter works", paragraphs: [engine] },
+      {
+        heading: "Encoded with FFmpeg on your own device",
+        paragraphs: [
+          "This page decodes the FLAC and encodes the MP3 using FFmpeg compiled to WebAssembly, so the conversion happens in your browser tab. The engine (~30 MB) downloads once from a CDN and is cached afterward; your music file is never uploaded.",
+        ],
+      },
     ],
     faqs: [
-      { q: "Which bitrate should I choose?", a: "320 kbps for music you care about, 192 kbps for everyday listening." },
+      { q: "Which bitrate should I choose for FLAC to MP3?", a: "320 kbps for music you care about, 192 kbps for everyday listening." },
       { q: "Are tags like title and artist kept?", a: "Basic metadata is usually carried over by FFmpeg, but cover art may not be." },
     ],
     related: ["wav-to-mp3", "mp3-to-wav", "m4a-to-mp3", "media-converter"],
-    keywords: ["flac", "mp3", "music", "audio", "convert", "lossless"],
+    keywords: ["flac to mp3", "flac to mp3 converter", "flac to mp3 320kbps", "flac to mp3 free", "convert flac to mp3 online"],
   },
   {
     slug: "video-to-mp3",
     category: "media",
     name: "Video to MP3",
     h1: "Video to MP3 Converter",
-    title: "Video to MP3 Converter – Extract Audio from Any Video",
-    updated: "2026-10-27",
+    title: "Change Video to MP3 Free – Any Format, Up to 320kbps",
+    updated: "2026-12-09",
     metaDescription:
       "Convert video to MP3 online free. Extract the audio from MP4, MOV, MKV, AVI or WebM videos at up to 320 kbps. No signup, no upload, works on mobile.",
     short: "Extract audio from any video as MP3.",
     intro:
-      "Extract the sound from any video file – MP4, MOV, MKV, AVI or WebM – and save it as an MP3. Perfect for lectures, interviews, meetings and your own recordings.",
+      "Short answer: add any video file — MP4, MOV, MKV, AVI or WebM — keep MP3 selected, choose a bitrate, press Convert, and only the audio downloads as an MP3. Good for lectures, interviews, meetings or any recording where you only need the sound, not the picture.",
     widget: { type: "media", to: "mp3" },
     howTo: ["Add your video file.", "MP3 is preselected – choose 128, 192 or 320 kbps.", "Press “Convert” and download the MP3."],
     sections: [
@@ -210,7 +222,12 @@ export const gapMediaTools: Tool[] = [
           "The converter works with files on your device; it does not download videos from websites. Only convert content you own or have permission to use.",
         ],
       },
-      { heading: "How the converter works", paragraphs: [engine] },
+      {
+        heading: "Audio extraction runs through FFmpeg, locally",
+        paragraphs: [
+          "Whatever the source format, this page uses FFmpeg compiled to WebAssembly to pull out and re-encode just the audio track, inside your browser tab. The ~30 MB engine loads once and is cached; the video file never leaves your device.",
+        ],
+      },
     ],
     faqs: [
       { q: "Can I convert a video to MP3 on my phone?", a: "Yes. Pick the video from your gallery in Chrome or Safari and download the MP3." },
@@ -218,7 +235,7 @@ export const gapMediaTools: Tool[] = [
       { q: "Can I paste a link instead?", a: "No. Only files from your device are supported." },
     ],
     related: ["mp4-to-mp3", "mov-to-mp3", "m4a-to-mp3", "media-converter"],
-    keywords: ["video", "mp3", "audio", "extract", "convert"],
+    keywords: ["video to mp3", "change video to mp3", "video to mp3 converter", "video to mp3 free", "extract audio from video"],
   },
   {
     slug: "aac-to-mp3",
@@ -226,7 +243,7 @@ export const gapMediaTools: Tool[] = [
     name: "AAC to MP3",
     h1: "AAC to MP3 Converter",
     title: "AAC to MP3 Converter – Free Online, Up to 320 kbps",
-    updated: "2026-10-27",
+    updated: "2026-12-09",
     metaDescription:
       "Convert AAC to MP3 online free at 128, 192 or 320 kbps. Make AAC recordings and songs play in any car stereo, player or app. No signup, no upload, no app.",
     short: "Convert AAC audio to universal MP3.",
@@ -247,7 +264,12 @@ export const gapMediaTools: Tool[] = [
           "Instead of installing iTunes, Apple Music settings or Audacity with extra plugins, open this page, add the file and convert. Files with the .m4a extension are usually AAC too – use the M4A to MP3 converter for those.",
         ],
       },
-      { heading: "How the converter works", paragraphs: [engine] },
+      {
+        heading: "Decoded and re-encoded with FFmpeg, not a remote server",
+        paragraphs: [
+          "The AAC-to-MP3 conversion uses FFmpeg compiled to WebAssembly, running inside this browser tab rather than an upload-based converter. The engine (~30 MB) downloads once and is cached; the audio file itself stays on your device throughout.",
+        ],
+      },
     ],
     faqs: [
       { q: "Does converting AAC to MP3 lose quality?", a: "A little, because both formats are lossy. At 192–320 kbps the difference is very hard to hear." },
@@ -255,7 +277,7 @@ export const gapMediaTools: Tool[] = [
       { q: "Can I convert AAC to WAV instead?", a: "Yes. Choose WAV as the output format for an uncompressed file for editing." },
     ],
     related: ["m4a-to-mp3", "wav-to-mp3", "flac-to-mp3", "ogg-to-mp3", "media-converter"],
-    keywords: ["aac", "mp3", "audio", "convert", "320 kbps"],
+    keywords: ["aac to mp3", "aac to mp3 converter", "convert aac to mp3", "aac to mp3 320kbps", "aac to mp3 free"],
   },
   {
     slug: "mov-to-gif",
@@ -263,7 +285,7 @@ export const gapMediaTools: Tool[] = [
     name: "MOV to GIF",
     h1: "MOV to GIF Converter",
     title: "MOV to GIF Converter – iPhone & Mac Videos to GIF",
-    updated: "2026-10-27",
+    updated: "2026-12-09",
     metaDescription:
       "Convert MOV to GIF online free. Turn short iPhone or Mac screen recordings into high-quality looping GIFs. Pick width and frame rate. No watermark, no upload.",
     short: "Turn short MOV clips into looping GIFs.",
@@ -288,7 +310,12 @@ export const gapMediaTools: Tool[] = [
           "Screen recordings made with Shift-Command-5 on a Mac are MOV files. Convert them here to share a quick demo in a README, chat or support ticket. GIFs have no sound, and the whole clip is converted – trim long recordings first (QuickTime: Edit → Trim) to keep the GIF small.",
         ],
       },
-      { heading: "How the converter works", paragraphs: [engine] },
+      {
+        heading: "Palette generation runs through FFmpeg, in the browser",
+        paragraphs: [
+          "Frame extraction and the per-GIF color palette are both built with FFmpeg compiled to WebAssembly, running in this browser tab. The ~30 MB engine loads once from a CDN; the MOV clip itself is never uploaded, which matters for a screen recording that might show private information.",
+        ],
+      },
     ],
     faqs: [
       { q: "Can I convert MOV to GIF on iPhone?", a: "Yes, in Safari. Short clips work best on a phone." },
@@ -296,7 +323,7 @@ export const gapMediaTools: Tool[] = [
       { q: "Why is my GIF so big?", a: "GIF is an old, inefficient format. Use a shorter clip, a smaller width and 10 fps to reduce the size." },
     ],
     related: ["mp4-to-gif", "mov-to-mp4", "mov-to-mp3", "media-converter"],
-    keywords: ["mov", "gif", "iphone", "mac", "screen recording", "animation"],
+    keywords: ["mov to gif", "mov to gif converter", "iphone video to gif", "mac screen recording to gif", "mov to gif no watermark"],
   },
   {
     slug: "wav-to-flac",
@@ -304,7 +331,7 @@ export const gapMediaTools: Tool[] = [
     name: "WAV to FLAC",
     h1: "WAV to FLAC Converter",
     title: "WAV to FLAC Converter – Free Online, Lossless",
-    updated: "2026-10-27",
+    updated: "2026-12-09",
     metaDescription:
       "Convert WAV to FLAC online free with no quality loss. Shrink WAV recordings and CD rips by about 40–60% while keeping every detail. No signup, no upload.",
     short: "Shrink WAV files losslessly as FLAC.",
@@ -331,7 +358,12 @@ export const gapMediaTools: Tool[] = [
           "The sound is the same. WAV is simpler and preferred by some editing software; FLAC is smaller and supports tags like artist and album. Use FLAC for your library and WAV while you are editing.",
         ],
       },
-      { heading: "How the converter works", paragraphs: [engine] },
+      {
+        heading: "Compressed losslessly with FFmpeg, in your browser",
+        paragraphs: [
+          "The WAV-to-FLAC encoding runs through FFmpeg compiled to WebAssembly, directly in this browser tab. The engine (~30 MB) downloads once from a CDN and is cached afterward; your WAV file is never uploaded anywhere.",
+        ],
+      },
     ],
     faqs: [
       { q: "Will WAV to FLAC reduce quality?", a: "No. FLAC is lossless, so quality stays exactly the same." },
@@ -339,6 +371,6 @@ export const gapMediaTools: Tool[] = [
       { q: "Can I convert FLAC back to WAV?", a: "Yes. Add the FLAC file and choose WAV as the output." },
     ],
     related: ["flac-to-mp3", "wav-to-mp3", "mp3-to-wav", "m4a-to-wav", "media-converter"],
-    keywords: ["wav", "flac", "lossless", "audio", "convert"],
+    keywords: ["wav to flac", "wav to flac converter", "convert wav to flac", "wav to flac lossless", "wav to flac free"],
   },
 ];

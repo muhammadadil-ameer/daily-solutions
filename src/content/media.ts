@@ -1,13 +1,5 @@
 import type { Tool } from "@/lib/types";
 
-const engineNote = {
-  heading: "How the converter works",
-  paragraphs: [
-    "Conversion uses FFmpeg, the widely used open-source media engine, compiled to WebAssembly so it runs inside your browser. The first time you convert, your browser downloads the engine (about 30 MB) from a public CDN; after that it is cached. Your media file itself is not uploaded.",
-    "Because the work is done by your own device, long videos can take a while, especially on phones. Files up to 500 MB are supported; for best results on mobile keep files under 100 MB.",
-  ],
-};
-
 export const mediaTools: Tool[] = [
   {
     slug: "media-converter",
@@ -50,7 +42,12 @@ export const mediaTools: Tool[] = [
           "It converts the whole file; trim long videos in another app first if you only need a short part (for GIFs especially).",
         ],
       },
-      engineNote,
+      {
+        heading: "Runs on FFmpeg, inside your own browser tab",
+        paragraphs: [
+          "Every conversion on this page uses FFmpeg, the open-source media engine behind most desktop and server-side converters, compiled to WebAssembly so it runs directly in your browser instead of on a remote server. The engine (about 30 MB) downloads once from a public CDN the first time you convert, then stays cached for the next one. Your audio or video file itself is never uploaded.",
+        ],
+      },
     ],
     formats: [
       { name: "MP3", desc: "Universal compressed audio. Plays on every device." },
@@ -81,19 +78,19 @@ export const mediaTools: Tool[] = [
     category: "media",
     name: "M4A to MP3",
     h1: "M4A to MP3 Converter",
-    title: "M4A to MP3 Converter – Free Online, Best Quality",
-    updated: "2026-10-26",
+    title: "Change M4A to MP3 Free – Voice Memos & Songs",
+    updated: "2026-12-09",
     metaDescription:
       "Convert M4A to MP3 online free. Turn iPhone voice memos, recordings and songs into MP3 at up to 320 kbps on PC, Android or iPhone. No app, no signup.",
     short: "Convert iPhone voice memos and M4A audio to MP3.",
     intro:
-      "Convert M4A files, such as iPhone voice memos and recordings, to MP3 so they play on any device, car stereo or website. It works online on Windows, Mac, Android and iPhone without installing iTunes, Audacity or any app.",
+      "Short answer: add your .m4a file, pick 128/192/320 kbps, press Convert, and an MP3 downloads that plays on any device, car stereo or website — no iTunes, Audacity or app install needed, on Windows, Mac, Android or iPhone alike.",
     widget: { type: "media", from: "m4a", to: "mp3" },
     popular: true,
     howTo: ["Add your .m4a file.", "MP3 is preselected. Choose 128, 192 or 320 kbps.", "Press “Convert” and download the MP3."],
     sections: [
       {
-        heading: "Which bitrate should I choose?",
+        heading: "Choosing a bitrate for M4A to MP3",
         list: [
           "128 kbps: voice recordings, podcasts and lectures. Smallest files.",
           "192 kbps: good quality music for everyday listening.",
@@ -115,7 +112,12 @@ export const mediaTools: Tool[] = [
           "At the same bitrate M4A (AAC) usually sounds slightly better than MP3, so M4A is not a worse format. MP3 is simply more compatible: older car stereos, some Android apps, website upload forms and many audio players accept only MP3. Convert when a device or site refuses your M4A.",
         ],
       },
-      engineNote,
+      {
+        heading: "Converted locally, with FFmpeg, not uploaded anywhere",
+        paragraphs: [
+          "The decoding and re-encoding happen with FFmpeg compiled to WebAssembly, running inside this browser tab. The engine downloads once (about 30 MB) and is reused for later conversions; the M4A file itself never leaves your device.",
+        ],
+      },
     ],
     faqs: [
       { q: "Is this M4A to MP3 converter free?", a: "Yes. It is free with no signup, and your audio is converted on your own device." },
@@ -125,19 +127,19 @@ export const mediaTools: Tool[] = [
       { q: "How do I convert M4A to MP3 on iPhone?", a: "Save the recording to the Files app, open this page in Safari, choose the file and press “Convert”. The MP3 is saved to Files › Downloads." },
     ],
     related: ["m4a-to-wav", "wav-to-mp3", "mp4-to-mp3", "media-converter"],
-    keywords: ["m4a", "mp3", "voice memo", "iphone", "audio"],
+    keywords: ["m4a to mp3", "change from m4a to mp3", "change m4a to mp3", "m4a to mp3 converter", "m4a to mp3 320kbps"],
   },
   {
     slug: "m4a-to-wav",
     category: "media",
     name: "M4A to WAV",
     h1: "M4A to WAV Converter",
-    title: "M4A to WAV Converter – Free Online, 16-bit PCM",
-    updated: "2026-10-26",
+    title: "M4A to WAV Converter Free – 16-bit PCM Output",
+    updated: "2026-12-09",
     metaDescription:
       "Convert M4A to WAV online free. Get 16-bit PCM WAV files for Audacity, Premiere, a DAW or transcription, on Windows, Mac or iPhone. No upload, no signup.",
     short: "Convert M4A to WAV for audio editing.",
-    intro: "Convert M4A to uncompressed WAV for editing in audio software, transcription services or devices that need WAV.",
+    intro: "Short answer: add your .m4a file, keep WAV selected, press Convert, and an uncompressed 16-bit PCM WAV downloads — ready for Audacity, Premiere, a DAW or a transcription service that won't take compressed audio.",
     widget: { type: "media", from: "m4a", to: "wav" },
     howTo: ["Add your .m4a file.", "WAV is preselected.", "Press “Convert” and download."],
     sections: [
@@ -153,7 +155,12 @@ export const mediaTools: Tool[] = [
           "Audacity on Windows needs the optional FFmpeg library before it can open M4A files. Converting the M4A to WAV first lets you import it straight away without installing anything. On a Mac or iPhone, open this page in Safari, pick the voice memo or song and the WAV is saved to your Downloads folder.",
         ],
       },
-      engineNote,
+      {
+        heading: "No upload: the decode happens in your browser",
+        paragraphs: [
+          "This page uses FFmpeg compiled to WebAssembly to decode the M4A and write the WAV, all inside the browser tab. The ~30 MB engine loads once from a CDN and is cached afterward; the audio file itself is never sent anywhere.",
+        ],
+      },
     ],
     faqs: [
       { q: "Does WAV improve quality?", a: "No. WAV preserves the decoded audio exactly but cannot restore detail lost in the M4A." },
@@ -162,19 +169,19 @@ export const mediaTools: Tool[] = [
       { q: "Is M4A or WAV better?", a: "WAV is better for editing because it is uncompressed; M4A is better for storing and sharing because the files are about ten times smaller." },
     ],
     related: ["m4a-to-mp3", "wav-to-mp3", "media-converter"],
-    keywords: ["m4a", "wav", "audio", "edit"],
+    keywords: ["m4a to wav", "convert m4a to wav", "m4a to wav converter", "m4a to wav free", "m4a to wav for audacity"],
   },
   {
     slug: "mov-to-mp4",
     category: "media",
     name: "MOV to MP4",
     h1: "MOV to MP4 Converter",
-    title: "MOV to MP4 Converter – Free, High Quality, No Upload",
-    updated: "2026-10-25",
+    title: "Switch MOV to MP4 Free – High Quality, No Upload",
+    updated: "2026-12-09",
     metaDescription:
       "Convert MOV to MP4 online free without losing quality. Change iPhone and QuickTime MOV videos to MP4 for Windows, Android and WhatsApp. No signup, no upload.",
     short: "Make iPhone MOV videos play everywhere as MP4.",
-    intro: "Convert MOV videos, such as iPhone recordings and QuickTime exports, to MP4 so they play on Windows, Android and every website.",
+    intro: "Short answer: add your .mov file, keep MP4 selected, choose High quality, press Convert, and the video downloads re-encoded as a widely compatible MP4 — ready for Windows, Android, WhatsApp or any website that won't take Apple's QuickTime format.",
     widget: { type: "media", from: "mov", to: "mp4" },
     popular: true,
     howTo: [
@@ -190,7 +197,12 @@ export const mediaTools: Tool[] = [
           "MOV is Apple’s QuickTime format. MP4 is the universal standard supported by every phone, browser and video platform. The converter re-encodes the video with H.264 and AAC, the most compatible combination.",
         ],
       },
-      engineNote,
+      {
+        heading: "An alternative to a QuickTime-converter desktop app",
+        paragraphs: [
+          "Re-encoding happens with FFmpeg compiled to WebAssembly, running inside this browser tab rather than a desktop QuickTime-converter program. The engine loads once (~30 MB) from a CDN and is reused after that; your video is never uploaded to a server.",
+        ],
+      },
     ],
     faqs: [
       { q: "How do I convert MOV to MP4 without losing quality?", a: "Choose “High” quality. It keeps the video visually the same as the original while producing a widely compatible MP4 (H.264 + AAC)." },
@@ -198,18 +210,19 @@ export const mediaTools: Tool[] = [
       { q: "Will the video lose quality?", a: "“High” keeps quality very close to the original. “Small file” reduces size more with some quality loss." },
     ],
     related: ["webm-to-mp4", "mkv-to-mp4", "mov-to-mp3", "mp4-to-gif", "mp4-to-mp3", "media-converter"],
-    keywords: ["mov", "mp4", "iphone", "video", "quicktime"],
+    keywords: ["mov to mp4", "switch mov to mp4", "mov to mp4 converter quicktime", "convert mov to mp4 free", "mov to mp4 no quality loss"],
   },
   {
     slug: "mov-to-mp3",
     category: "media",
     name: "MOV to MP3",
     h1: "MOV to MP3 Converter",
-    title: "MOV to MP3 – Extract Audio from MOV Video",
+    title: "MOV to MP3 Free – Extract Audio from MOV Video",
+    updated: "2026-12-09",
     metaDescription:
       "Extract the audio track from a MOV video and save it as MP3. Free, works in your browser, no signup.",
     short: "Extract the audio from a MOV video as MP3.",
-    intro: "Extract the sound from a MOV video, such as an iPhone recording of a lecture or a song, and save it as an MP3 file.",
+    intro: "Short answer: add your .mov file, keep MP3 selected, pick a bitrate, press Convert, and only the audio track downloads as an MP3 — the video itself is discarded, which makes this faster than a full video conversion.",
     widget: { type: "media", from: "mov", to: "mp3" },
     howTo: ["Add your .mov video.", "MP3 is preselected. Choose a bitrate.", "Press “Convert” and download the MP3."],
     sections: [
@@ -219,26 +232,31 @@ export const mediaTools: Tool[] = [
           "Extracting audio is much faster than converting video, because only the audio track is processed. This is handy for saving recorded lectures, interviews or performances as audio you can listen to anywhere.",
         ],
       },
-      engineNote,
+      {
+        heading: "Done with FFmpeg in your browser, not a server",
+        paragraphs: [
+          "Audio extraction uses FFmpeg compiled to WebAssembly, so the MOV file is read and the MP3 written entirely in your browser tab. The engine (about 30 MB) is downloaded once and cached; your video is never uploaded.",
+        ],
+      },
     ],
     faqs: [
       { q: "Is the video kept?", a: "No, only the audio is saved in the MP3 file. Your original MOV file is unchanged." },
       { q: "Which bitrate is best for speech?", a: "128 kbps is plenty for speech." },
     ],
     related: ["mp4-to-mp3", "mov-to-mp4", "m4a-to-mp3", "media-converter"],
-    keywords: ["mov", "mp3", "extract audio", "video"],
+    keywords: ["mov to mp3", "convert mov to mp3", "mov to mp3 converter", "extract audio from mov", "mov to mp3 free"],
   },
   {
     slug: "mp4-to-mp3",
     category: "media",
     name: "MP4 to MP3",
     h1: "MP4 to MP3 Converter",
-    title: "MP4 to MP3 Converter – Free Online, High Quality 320kbps",
-    updated: "2026-10-25",
+    title: "Change an MP4 to MP3 Free – Up to 320kbps",
+    updated: "2026-12-09",
     metaDescription:
       "Convert MP4 to MP3 online free. Extract audio from video in high quality (128, 192 or 320 kbps) on PC, Android or iPhone. No app, no signup, no upload.",
     short: "Extract audio from MP4 videos as MP3.",
-    intro: "Extract audio from an MP4 video and save it as MP3. Useful for recorded lectures, podcasts, meetings and your own videos.",
+    intro: "Short answer: add your .mp4 file, pick 128/192/320 kbps, press Convert, and the audio track downloads as an MP3 — useful for recorded lectures, podcasts, meetings or your own videos where you only need the sound.",
     widget: { type: "media", from: "mp4", to: "mp3" },
     popular: false,
     howTo: ["Add your .mp4 video.", "MP3 is preselected. Choose the bitrate.", "Press “Convert” and download."],
@@ -249,7 +267,12 @@ export const mediaTools: Tool[] = [
           "Only convert videos you own or have permission to use. This tool works with files on your device; it does not download videos from websites.",
         ],
       },
-      engineNote,
+      {
+        heading: "A free stand-in for a CloudConvert-style MP4-to-MP3 upload",
+        paragraphs: [
+          "Audio extraction happens with FFmpeg compiled to WebAssembly, running in this browser tab instead of on a remote server. There's no file-size queue or daily cap tied to an account — the engine (~30 MB) loads once and your video never leaves your device.",
+        ],
+      },
     ],
     faqs: [
       { q: "How do I convert MP4 to MP3 in the best quality?", a: "Choose 320 kbps before converting. That is the highest MP3 quality; 192 kbps is enough for most music and 128 kbps for speech." },
@@ -258,18 +281,19 @@ export const mediaTools: Tool[] = [
       { q: "How big will the MP3 be?", a: "About 1 MB per minute at 128 kbps, or 2.4 MB per minute at 320 kbps." },
     ],
     related: ["mov-to-mp3", "mp4-to-gif", "m4a-to-mp3", "media-converter"],
-    keywords: ["mp4", "mp3", "extract audio", "video to audio"],
+    keywords: ["mp4 to mp3", "mp4 to mp3 format", "change an mp4 to mp3", "mp4 to mp3 converter", "extract audio from mp4"],
   },
   {
     slug: "mp4-to-gif",
     category: "media",
     name: "MP4 to GIF",
     h1: "MP4 to GIF Converter",
-    title: "MP4 to GIF Converter – Make GIFs from Video Free",
+    title: "MP4 to GIF Converter Free – No Watermark",
+    updated: "2026-12-09",
     metaDescription:
       "Turn a short MP4 clip into an animated GIF. Choose frame rate and width. Free, in-browser, no watermark.",
     short: "Turn a short video clip into an animated GIF.",
-    intro: "Turn a short MP4 clip into a looping GIF for chats, documentation or social posts. Choose the width and frame rate to control file size.",
+    intro: "Short answer: add a short MP4 clip, choose a width and frame rate, press Convert, and a looping GIF downloads with no watermark — keep clips short and the frame rate modest, since GIF is an inefficient format that gets heavy fast.",
     widget: { type: "media", from: "mp4", to: "gif" },
     howTo: [
       "Add a short MP4 clip (a few seconds is ideal).",
@@ -283,25 +307,31 @@ export const mediaTools: Tool[] = [
           "GIF is an old, inefficient format. A 10-second clip at 480 pixels and 10 fps is often 2–5 MB. Use shorter clips, smaller widths and lower frame rates for smaller files. The converter builds an optimized color palette for each GIF to keep colors accurate.",
         ],
       },
-      engineNote,
+      {
+        heading: "Rendered with FFmpeg, right in the browser",
+        paragraphs: [
+          "The video-to-GIF frame extraction and palette generation both run through FFmpeg compiled to WebAssembly in this browser tab. The engine downloads once (~30 MB) and your clip is never sent to a server — useful if the clip is something you'd rather not upload anywhere.",
+        ],
+      },
     ],
     faqs: [
       { q: "Is there a watermark?", a: "No." },
       { q: "Does the GIF have sound?", a: "No. GIF does not support audio." },
     ],
     related: ["mov-to-mp4", "mp4-to-mp3", "image-converter", "media-converter"],
-    keywords: ["mp4", "gif", "animation", "video"],
+    keywords: ["mp4 to gif", "make gif from mp4", "mp4 to gif converter", "mp4 to gif free", "video to gif no watermark"],
   },
   {
     slug: "wav-to-mp3",
     category: "media",
     name: "WAV to MP3",
     h1: "WAV to MP3 Converter",
-    title: "WAV to MP3 Converter – Shrink Audio Files Free",
+    title: "Transfer WAV to MP3 Free – Shrink Large Audio Files",
+    updated: "2026-12-09",
     metaDescription:
       "Convert large WAV audio files to MP3 and reduce size by up to 90%. Choose bitrate, convert in your browser, no upload.",
     short: "Shrink large WAV recordings into MP3.",
-    intro: "Convert WAV recordings to MP3 to save space and make sharing easier. MP3 files are typically 80–90% smaller than WAV.",
+    intro: "Short answer: add your .wav file, pick a bitrate (192 kbps is a good default), press Convert, and the MP3 downloads at roughly 10-20% of the WAV's size — useful before emailing, messaging or uploading a recording anywhere.",
     widget: { type: "media", from: "wav", to: "mp3" },
     howTo: ["Add your .wav file.", "MP3 is preselected. Choose the bitrate.", "Press “Convert” and download."],
     sections: [
@@ -311,24 +341,30 @@ export const mediaTools: Tool[] = [
           "One minute of CD-quality WAV audio is about 10 MB. The same minute as a 192 kbps MP3 is about 1.4 MB. That makes MP3 better for email, messaging and uploading to websites.",
         ],
       },
-      engineNote,
+      {
+        heading: "Converted locally with FFmpeg — no account, no upload",
+        paragraphs: [
+          "This page encodes the MP3 using FFmpeg compiled to WebAssembly, directly in your browser tab, rather than through an upload-based converter. The engine (~30 MB) loads once from a CDN and is cached; the WAV file itself is never transferred anywhere.",
+        ],
+      },
     ],
     faqs: [
       { q: "Will I hear a difference?", a: "At 192 kbps or 320 kbps most listeners cannot tell MP3 from WAV on normal speakers or headphones." },
     ],
     related: ["mp3-to-wav", "flac-to-mp3", "m4a-to-mp3", "m4a-to-wav", "mp4-to-mp3", "media-converter"],
-    keywords: ["wav", "mp3", "audio", "compress"],
+    keywords: ["wav to mp3", "transfer wav to mp3", "wav to mp3 transfer", "how to convert wav to mp3", "wav to mp3 converter"],
   },
   {
     slug: "ogg-to-mp3",
     category: "media",
     name: "OGG to MP3",
     h1: "OGG to MP3 Converter",
-    title: "OGG to MP3 Converter – Free Online Audio Converter",
+    title: "OGG to MP3 Converter Free – WhatsApp Voice Notes",
+    updated: "2026-12-09",
     metaDescription:
       "Convert OGG audio files, including WhatsApp and Telegram voice messages, to MP3. Free, private, runs in your browser.",
     short: "Convert OGG voice notes and audio to MP3.",
-    intro: "Convert OGG files, such as voice notes saved from WhatsApp or Telegram, to MP3 for playback on any device.",
+    intro: "Short answer: add your .ogg or .opus file, keep MP3 selected, press Convert, and the MP3 downloads ready to play on any device, car stereo or app that doesn't support OGG — this is the common fix for WhatsApp and Telegram voice notes.",
     widget: { type: "media", from: "ogg", to: "mp3" },
     howTo: ["Add your .ogg or .opus file.", "MP3 is preselected.", "Press “Convert” and download."],
     sections: [
@@ -338,12 +374,17 @@ export const mediaTools: Tool[] = [
           "Messaging apps often save voice notes as OGG files with the Opus codec. Some phones, car systems and editing apps cannot play them. Converting to MP3 makes them playable everywhere.",
         ],
       },
-      engineNote,
+      {
+        heading: "Processed with FFmpeg on your own device",
+        paragraphs: [
+          "The OGG/Opus decoding and MP3 encoding both run through FFmpeg compiled to WebAssembly, inside this browser tab. The ~30 MB engine downloads once and is cached afterward; the voice note is never uploaded, which matters for a private conversation.",
+        ],
+      },
     ],
     faqs: [
       { q: "Can I convert .opus files?", a: "Yes, .opus files are accepted and converted the same way." },
     ],
     related: ["m4a-to-mp3", "wav-to-mp3", "media-converter"],
-    keywords: ["ogg", "opus", "mp3", "whatsapp", "voice note"],
+    keywords: ["ogg to mp3", "ogg to mp3 converter", "whatsapp voice note to mp3", "opus to mp3", "ogg to mp3 free"],
   },
 ];
