@@ -30,6 +30,23 @@ Full list of the 16 duplicate-canonical URLs (closest to flipping, prioritize th
 /gif-to-jpg/, /compress-image-to-100kb/, /compress-image-to-50kb/, /compress-image-to-20kb/, /organize-pdf/.
 6 of these were submitted today (see Indexing requests table); 10 remain for the next run.
 
+### Update (2026-12-11)
+
+Snapshot: **4 indexed, 91 not indexed.** Breakdown: Crawled – currently not indexed (47, up from 40),
+Discovered – currently not indexed (31, down from 35), Duplicate-canonical (13, down from 16 — 3 of the
+6 submitted on 12/9 appear to have resolved out of this bucket). All three reasons now show validation
+"Started" (previously only duplicate-canonical was). Re-pulled the current 13 duplicate-canonical URLs:
+/image-tools/, /about/, /mkv-to-mp4/, /compress-image-to-100kb/, /compress-image/, /extract-pdf-pages/,
+/protein-calculator/, /ideal-weight-calculator/, /compress-png/, /mp3-to-wav/, /gif-to-jpg/,
+/compress-image-to-50kb/, /organize-pdf/. The first 4 (image-tools, about, mkv-to-mp4, compress-image)
+were already submitted on 12/9 and recrawled 12/8 but are still duplicate-canonical, so re-submitting them
+won't help until Google re-crawls after the content fixes — skipped them this run. Submitted the 9 URLs
+not yet requested: compress-image-to-100kb, extract-pdf-pages, protein-calculator, ideal-weight-calculator,
+compress-png, mp3-to-wav, gif-to-jpg, compress-image-to-50kb, organize-pdf — **all 9 confirmed
+"Indexing requested"** (no quota wall hit today, unlike 12/9 which capped at 6). /compress-image-to-20kb/
+from the original 16 is no longer in the duplicate-canonical bucket (resolved or reclassified) — not
+re-checked elsewhere this run.
+
 ## Rules for the daily task
 
 - Small, safe fixes go straight to `main` (meta titles/descriptions, typos, internal links, schema, alt text,
@@ -53,7 +70,15 @@ Full list of the 16 duplicate-canonical URLs (closest to flipping, prioritize th
 | /calorie-calculator/ | 2026-12-09 – confirmed "Indexing requested" | Was: Crawled - currently not indexed |
 | /image-tools/ | 2026-12-09 – confirmed "Indexing requested" (1st attempt failed, retry succeeded) | Was: Duplicate, Google chose different canonical |
 | /compress-image/ | 2026-12-09 – confirmed "Indexing requested" | Was: Duplicate, Google chose different canonical |
-| /extract-pdf-pages/ | 2026-12-09 – 2 attempts both failed "We had a problem submitting your indexing request" (likely daily quota hit after 6 successful requests) | Not submitted – retry next run |
+| /extract-pdf-pages/ | 2026-12-09 failed (quota); 2026-12-11 – confirmed "Indexing requested" | Was: Duplicate, Google chose different canonical |
+| /compress-image-to-100kb/ | 2026-12-11 – confirmed "Indexing requested" | Was: Duplicate, Google chose different canonical |
+| /protein-calculator/ | 2026-12-11 – confirmed "Indexing requested" | Was: Duplicate, Google chose different canonical |
+| /ideal-weight-calculator/ | 2026-12-11 – confirmed "Indexing requested" | Was: Duplicate, Google chose different canonical |
+| /compress-png/ | 2026-12-11 – confirmed "Indexing requested" | Was: Duplicate, Google chose different canonical |
+| /mp3-to-wav/ | 2026-12-11 – confirmed "Indexing requested" | Was: Duplicate, Google chose different canonical |
+| /gif-to-jpg/ | 2026-12-11 – confirmed "Indexing requested" (1st attempt silent/no dialog, retry succeeded) | Was: Duplicate, Google chose different canonical |
+| /compress-image-to-50kb/ | 2026-12-11 – confirmed "Indexing requested" | Was: Duplicate, Google chose different canonical |
+| /organize-pdf/ | 2026-12-11 – confirmed "Indexing requested" | Was: Duplicate, Google chose different canonical |
 
 ## Waiting for approval
 
