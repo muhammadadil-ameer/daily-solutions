@@ -47,6 +47,23 @@ compress-png, mp3-to-wav, gif-to-jpg, compress-image-to-50kb, organize-pdf — *
 from the original 16 is no longer in the duplicate-canonical bucket (resolved or reclassified) — not
 re-checked elsewhere this run.
 
+### Update (2026-12-12)
+
+Snapshot unchanged from 12/11: **4 indexed, 91 not indexed** (Crawled=47, Discovered=31, Duplicate-canonical=13).
+Google hasn't processed the 12/11 batch of Request Indexing submissions yet (normal — can take several days
+to flip). Since all 13 duplicate-canonical URLs were already requested within the last 14 days (6 on 12/9,
+9 on 12/11 — some overlap), skipped that bucket this run per the "don't resubmit within 14 days" rule and
+pulled fresh URLs from "Crawled - currently not indexed" (47) instead. First 10 examples in that bucket:
+tdee-calculator, calorie-calculator, health-calculator, bmr-calculator, bmp-to-jpg, compress-image-to-200kb,
+resize-image-500x500, resize-image-300x300, webp-to-jpg, heic-to-png. Skipped calorie-calculator (already
+requested 12/9, within 14-day window). Submitted tdee-calculator and health-calculator — both confirmed
+"Indexing requested" — then the 3rd attempt (bmr-calculator) hit **"Quota Exceeded — you've exceeded your
+daily quota"** (explicit error this time, not the generic failure seen before). Stopped immediately rather
+than retrying. Daily cap appears to be genuinely low (~2-9/day, varies) and shared across all reasons, not
+per-bucket. Remaining from today's shortlist for next run: bmr-calculator, bmp-to-jpg, compress-image-to-200kb,
+resize-image-500x500, resize-image-300x300, webp-to-jpg, heic-to-png (7 left), plus the rest of the 47
+Crawled and 31 Discovered URLs not yet pulled.
+
 ## Rules for the daily task
 
 - Small, safe fixes go straight to `main` (meta titles/descriptions, typos, internal links, schema, alt text,
@@ -79,6 +96,9 @@ re-checked elsewhere this run.
 | /gif-to-jpg/ | 2026-12-11 – confirmed "Indexing requested" (1st attempt silent/no dialog, retry succeeded) | Was: Duplicate, Google chose different canonical |
 | /compress-image-to-50kb/ | 2026-12-11 – confirmed "Indexing requested" | Was: Duplicate, Google chose different canonical |
 | /organize-pdf/ | 2026-12-11 – confirmed "Indexing requested" | Was: Duplicate, Google chose different canonical |
+| /tdee-calculator/ | 2026-12-12 – confirmed "Indexing requested" | Was: Crawled - currently not indexed |
+| /health-calculator/ | 2026-12-12 – confirmed "Indexing requested" | Was: Crawled - currently not indexed |
+| /bmr-calculator/ | 2026-12-12 – "Quota Exceeded" error, not submitted | Crawled - currently not indexed |
 
 ## Waiting for approval
 
