@@ -54,9 +54,19 @@ export function Footer() {
         <Column title="Legal" links={legal} />
       </div>
       <div className="border-t border-line">
-        <p className="container-page py-5 text-xs text-muted">
-          © {site.name}. Free online tools for everyday problems.
-        </p>
+        <div className="container-page flex flex-wrap items-center justify-between gap-3 py-5">
+          <p className="text-xs text-muted">
+            © {site.name}. Free online tools for everyday problems.
+          </p>
+          <a href="https://goodaitools.com/ai/daily-solutions">
+            <img
+              src="https://goodaitools.com/assets/images/badge.png"
+              alt="Listed on Good AI Tools"
+              height="54"
+              width="auto"
+            />
+          </a>
+        </div>
       </div>
     </footer>
   );

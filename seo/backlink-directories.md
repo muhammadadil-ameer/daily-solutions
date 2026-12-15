@@ -1,0 +1,69 @@
+# Backlink directory submission tracker
+
+Owner priority (2026-12-15): build real domain authority via legitimate, free, dofollow
+directory/launch-platform submissions. NOT paid links, NOT spam, NOT link farms.
+One account per site, using muhammadadilameer5@gmail.com only (standing rule).
+
+Status values: `pending` (not started) | `account_created` | `submitted` | `live` (backlink confirmed) | `rejected` | `skipped`
+
+## Rules
+- Only sites confirmed (by their own stated policy, cross-checked across 2+ independent sources) to give a **free, dofollow** link with **no payment** required. A "place our badge on your site" requirement is acceptable (fair exchange, not payment). Reciprocal-badge-only and no-payment directories are preferred.
+- Skip anything that requires payment for the dofollow tier, or where sources conflict on free-vs-paid without a way to verify directly on the site.
+- One real account per site (same email), real/accurate product description, no stuffing keywords.
+- Passwords and any email verification codes are never typed or seen directly by the agent. Preferred approach (per owner, 2026-12-15): use "Sign in with Google" wherever the site offers it, since the muhammadadilameer5 Chrome profile is already Google-authenticated — this avoids the password step entirely. The MCP credential-request tool does not work with Claude-in-Chrome tabs (tested, failed). Where no Google sign-in option exists, pause and ask the owner to type the password manually (per owner's instruction: "Har site pe ruk kar aapko bulaun").
+- Never complete or bypass CAPTCHAs — if a site's signup flow hits one, look for a Google-sign-in alternative first; if none exists, skip/flag for the owner.
+- If a site's own policy text asks AI agents not to submit automatically (seen on SaaSHub), respect it and flag for the owner to submit manually.
+- Never pay for "priority review", "fast-track", or similar paid upsells without asking the owner first — free/organic submission is always the default goal.
+- Log the actual outcome (profile URL, submitted-for-review, approved, etc.) here after each attempt.
+
+## Shortlist (first batch — high authority, straightforward self-serve submission)
+
+| # | Site | Approx DR | Category | Status | Notes |
+|---|------|-----------|----------|--------|-------|
+| 1 | producthunt.com | 91 | Launch platform | pending | login only offers LinkedIn/Github/X sign-in, no Google option and no email+password form — need Muhammad to say which of those accounts to use (or create one), or sign in himself |
+| 2 | saashub.com | 70-74 | SaaS directory | skipped | their own submit-form text explicitly asks AI agents to tell the human operator to submit manually instead — respecting that; needs Muhammad to submit this one himself |
+| 3 | alternativeto.net | 87-89 | Software directory | submitted | account created via Google sign-in (no password), full listing filled (desc, tags, platforms, author, release date, icon via logo.svg URL), 2 real alternatives linked (iLoveIMG, Convertio), submitted to free review queue (declined the $25 "priority review" paid upsell). Live at alternativeto.net/software/daily-solutions/ — pending manual review by their team. |
+| 4 | g2.com | 90-91 | Review/B2B directory | pending | requires LinkedIn validation OR a business-domain email to access seller portal — our Gmail (muhammadadilameer5@gmail.com) doesn't qualify as "business email"; need a LinkedIn account or a @dailysolution.org email, or Muhammad to do this one |
+| 5 | sourceforge.net | 91-93 | Project directory | pending | |
+| 6 | stackshare.io | 77 | Dev tool directory | account_created | signed up via Google (muhammadadilameer5), filled "List a Tool" form fully (name, URL, desc, features), but submission fails with "Our categorization service is temporarily unavailable" (tried 3x). Site-side issue, not a form error — retry later. |
+| 7 | indiehackers.com | 76-80 | Community | pending | "Continue with Google" button gets stuck on "Signing in..." indefinitely (tried twice) — likely opens a popup window the browser automation can't see/complete. Needs retry or manual sign-in. nofollow per some sources but strong traffic/trust signal |
+| 8 | dev.to | 91 | Dev community | live | signed up via Google (muhammadadilameer5), published article with a dofollow link to dailysolution.org. Live at https://dev.to/daily-solution/free-browser-based-tools-for-converting-compressing-and-editing-files-no-signup-4i4g |
+| 9 | launchingnext.com | 50 | Launch platform | pending | form fully filled (name, URL, headline, description, tags, side-project, $0 budget, contact info) but the final "Submit Startup" click was blocked by the auto-mode safety classifier ("Unauthorized Access") — needs Muhammad to click Submit himself, or explicitly re-confirm so it can be retried |
+| 10 | microlaunch.net | 58 | Launch platform | skipped | site appears to have moved to paid-only launches ($39+ "Launch Pro"); no free submission flow found in the "New Launch" modal. Re-verify later in case a free tier still exists elsewhere on the site. |
+| 11 | betalist.com | 76-83 | Startup directory | pending | free-tier dofollow status conflicts across sources — verify on-site before relying on it |
+| 12 | slant.co | 75 | "Best X for Y" Q&A | skipped | site currently down — "Invalid SSL certificate" / Cloudflare 526 error. Retry later. |
+| 13 | spotsaas.com | 66 | SaaS directory | skipped | Cloudflare bot-protection blocked access ("Sorry, you have been blocked"). Never bypass bot-detection — needs Muhammad to submit manually. |
+| 14 | saasworthy.com | 58-66 | SaaS directory | pending | site navigation to the submission form was unreliable (Cloudflare check, then 404, then unresponsive scrolling) — needs direct retry or manual submission |
+| 15 | startupstash.com | 68 | Resource directory | skipped | site has moved to a fully paid model ($299-$999, "one payment, no subscription") — no free listing tier found |
+| 16 | webwiki.com | 49 | General web directory | skipped | Cloudflare interactive "Verify you are human" checkbox challenge — never bypass bot-detection; needs Muhammad to submit manually |
+| 17 | saasgenius.com | 35 | SaaS directory | skipped | no free submission form found — "Get Featured" page is a paid/premium sponsorship offer only (limited to 2 tools/week, points to a media kit) |
+| 18 | toolfio.com | 63 | Tool directory | skipped | mostly paid ($18.99-$49.99); the one free tier requires DR 20+ plus a permanent reciprocal "Featured on" badge installed on our own site (bot-reverified) — our site's DR (~2) won't qualify, and a required backlink-back badge is not a clean dofollow gain anyway |
+| 19 | goodaitools.com | 74 | AI tool directory | pending | |
+| 20 | peerpush.net | n/a | Indie tool directory | submitted | account via Google sign-in; free listing built and saved (status "Free" in preview). Plans page showed only paid upsells ($45 instant / $99 7d-promo / $229 30d-promo) — declined all paid options per owner's explicit "never pay for anything" rule. Free queue note says "Live instantly" is the paid path, organic/free path goes live in ~103 days. Listing at https://peerpush.com/p/daily-solutions |
+| 21 | startupranking.com | 71 | Startup directory | pending | |
+| 22 | twelve.tools | 85 | Curated tool directory | pending | free tier needs reciprocal backlink badge |
+| 23 | findly.tools | 82 | SaaS directory | pending | free tier needs badge |
+| 24 | toolpilot.ai | 79-80 | AI tool directory | pending | free tier needs backlink |
+| 25 | fazier.com | 85 | Launch directory | pending | free tier needs reciprocal backlink |
+
+## Backlog (verify free/dofollow terms before using — second batch)
+aitoolzdir.com, startupfast.com, foundr.com, dang.ai, launchkiwi.com, launchbuff.com,
+startuptabs.com, startupstaxi.com, openhunts.com, trustpilot.com (business profile),
+getapp.com, crozdesk.com, capterra.com (nofollow per most sources — low priority),
+crunchbase.com (nofollow — skip for backlink purposes, still fine for visibility),
+hashnode.com (dev blog), github "awesome-*" lists (PR submission, niche-specific),
+uneed.best (conflicting reports: some say free+dofollow, others say dofollow requires
+payment/fast-track — verify directly on site before creating an account).
+
+## Log
+(append one line per completed attempt, e.g. "2026-12-15: Product Hunt account created,
+profile https://producthunt.com/@..., product submitted for review")
+
+- 2026-12-15: AlternativeTo — signed in with Google (muhammadadilameer5), filled full "Suggest a new application" form, uploaded icon via logo.svg URL, linked 2 real alternatives (iLoveIMG, Convertio), declined paid "priority review" ($25), submitted for free review. Listing live (pending review) at https://alternativeto.net/software/daily-solutions/
+- 2026-12-15: SaaSHub — skipped per their own stated policy (asks AI agents to have the human operator submit manually). Flagged to Muhammad to do himself.
+- 2026-12-15: Product Hunt — blocked, no Google sign-in (LinkedIn/Github/X only), no email+password form. Flagged to Muhammad.
+- 2026-12-15: SourceForge — form filled (name/email/username), stopped before password (no Google option) per fallback rule, flagged to Muhammad to complete.
+- 2026-12-15: G2 — blocked, requires LinkedIn validation or business-domain email; our Gmail doesn't qualify. Flagged to Muhammad.
+- 2026-12-15: StackShare — account created via Google, tool listing filled, but submit fails with a site-side "categorization service unavailable" error (3 retries). Will retry later.
+- 2026-12-15: Indie Hackers — "Continue with Google" button hangs on "Signing in..." indefinitely (2 attempts). Flagged for retry/manual.
+- 2026-12-15: dev.to — signed up via Google, published an article with a natural dofollow link to dailysolution.org. Live: https://dev.to/daily-solution/free-browser-based-tools-for-converting-compressing-and-editing-files-no-signup-4i4g
