@@ -169,6 +169,24 @@ Gap backlog (from 2026-10-27 analysis; remove items once a page exists):
 
 ## Runs
 
+- 2026-12-15 (cont'd) — Canonical-conflict investigation + GSC revalidation, per explicit owner request mid-day
+  ("Vercel aur main domain ke darmiyan confirmed canonical conflict resolve karein"). Diagnosis: the "Duplicate,
+  Google chose different canonical than user" issue (9 pages) is caused by Google's stale cached canonical
+  choice of `https://dailysolutions.vercel.app/<path>/` (confirmed via GSC URL Inspection on
+  `/compress-image-to-50kb/`) — a bare vercel.app alias that is **not** part of this Vercel project (it now
+  404s at Vercel's edge; our project's real aliases are `dailysolutions-muhammadadilameer5-1565.vercel.app`
+  and the git-main alias, both confirmed live-redirecting correctly to dailysolution.org via the existing
+  `next.config.ts` redirect rules). Ruled out as causes: our own canonical tags/metadataBase (all correctly
+  self-reference dailysolution.org), robots.txt/sitemap.xml/public/ (zero stale vercel.app references, grep
+  confirmed), Vercel domain settings (only the two custom domains are configured; the dead alias isn't ours to
+  reclaim). No code change was needed — this is purely Google needing to re-crawl and drop the dead candidate.
+  Action taken: clicked "START NEW VALIDATION" on the GSC issue (previous validation had failed 12/12 while 6/9
+  URLs were still improving/pending) and submitted "Request Indexing" for 4 of the 9 affected URLs
+  (compress-image-to-50kb, mp3-to-wav, compress-image-to-100kb, about) before hitting the daily Request
+  Indexing quota. Remaining 5 (image-tools, compress-image, mkv-to-mp4, extract-pdf-pages, organize-pdf) still
+  need Request Indexing — do these first on the next run, then continue down the regular daily indexing
+  checklist. Expect Google's re-validation to take days, same as last time.
+
 - 2026-12-09 (cont'd) — Content refresh wave 9 (home + about, commit f7ee087): **this closes out the owner's
   full-site content-refresh task.** Added an AEO "Short answer" lead to the homepage hero and the about page's
   opening paragraph, refreshed the home `<title>`. Reviewed contact, all-tools, seo-services and the legal/
