@@ -41,10 +41,10 @@ Status values: `pending` (not started) | `account_created` | `submitted` | `live
 | 19 | goodaitools.com | 74 | AI tool directory | submitted (pending badge review) | account via Google sign-in; free plan requires a "Featured on Good AI Tools" dofollow badge on our own homepage/footer — added it to Footer.tsx, committed + pushed (commit 3a3b93d), confirmed live on site, then submitted for review. No payment involved. Will go live after their team verifies the badge. |
 | 20 | peerpush.net | n/a | Indie tool directory | submitted | account via Google sign-in; free listing built and saved (status "Free" in preview). Plans page showed only paid upsells ($45 instant / $99 7d-promo / $229 30d-promo) — declined all paid options per owner's explicit "never pay for anything" rule. Free queue note says "Live instantly" is the paid path, organic/free path goes live in ~103 days. Listing at https://peerpush.com/p/daily-solutions |
 | 21 | startupranking.com | 71 | Startup directory | pending | |
-| 22 | twelve.tools | 85 | Curated tool directory | pending | free tier needs reciprocal backlink badge |
+| 22 | twelve.tools | 85 | Curated tool directory | live | no login needed — AI auto-filled listing from site, added reciprocal dofollow link in footer (Footer.tsx, committed+pushed), verified live, confirmed. Listing: https://twelve.tools (search "Daily Solutions"). Manage link saved: https://twelve.tools/edit?hash=xunifp6oljqxismzaycj |
 | 23 | findly.tools | 82 | SaaS directory | pending | free tier needs badge |
 | 24 | toolpilot.ai | 79-80 | AI tool directory | pending | free tier needs backlink |
-| 25 | fazier.com | 85 | Launch directory | pending | free tier needs reciprocal backlink |
+| 25 | fazier.com | 86 | Launch directory | pending | "Continue with Google" opens a popup window this browser-automation tooling can't interact with (same as Indie Hackers) — clicked twice, no effect. Free "Basic" plan exists (needs a "Launched on Fazier" badge on our site, no payment) — retry later or complete sign-in manually. |
 
 ## Backlog (verify free/dofollow terms before using — second batch)
 aitoolzdir.com, startupfast.com, foundr.com, dang.ai, launchkiwi.com, launchbuff.com,
