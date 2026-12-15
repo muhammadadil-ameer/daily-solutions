@@ -828,3 +828,40 @@ Gap backlog (from 2026-10-27 analysis; remove items once a page exists):
      zero change to indexing status, no data lost in this case (reinstated same day via the same
      verified file), but also no benefit - confirms the earlier diagnosis that the real lever is
      domain authority/backlinks, not GSC property housekeeping.
+
+- 2026-12-15 — Full-day session: (1) checked indexing status per owner's request, no change (still
+  4/94 indexed, no good news). (2) Owner asked for an in-depth investigation of the site itself
+  before pursuing GSC/Google Help routes. Confirmed no technical blocker (robots.txt, sitemap, GSC
+  URL Inspection, raw HTML content all fine); root cause is low domain authority (DR ~2) + young
+  domain age (~2 months) in a hyper-competitive niche - needs backlinks, not a technical fix.
+  (3) Owner then explicitly asked to start a broad backlink-building push across ~top-50
+  dofollow-giving directories (not just one site as before), creating accounts with the
+  muhammadadilameer5@gmail.com email, using "Sign in with Google" wherever offered instead of typing
+  passwords. Built out seo/backlink-directories.md as a 25-site shortlist + tracker and worked
+  through it via Claude-in-Chrome browser automation. Owner also reconfirmed mid-session: never pay
+  for any paid plan/program during this initiative.
+  Results as of end of session:
+    - Live: dev.to (published article with dofollow link), twelve.tools (listing live, reciprocal
+      footer link added to Footer.tsx and deployed).
+    - Submitted/pending: AlternativeTo.net (free review queue, declined $25 priority-review upsell),
+      PeerPush.net (free listing built, declined paid promotion tiers), GoodAITools.com (submitted
+      for review; required a reciprocal "Featured on" badge, added to Footer.tsx and deployed).
+    - Account created but blocked by site-side error: StackShare.io ("categorization service
+      temporarily unavailable" - retry later).
+    - Needs owner's manual input / blocked by browser-automation limits (flagged, not completed):
+      Product Hunt (no Google/email login path), G2 (needs LinkedIn/business email), SourceForge
+      (stopped before password field per the never-type-passwords rule), Indie Hackers and
+      Fazier.com (Google OAuth opens a popup window this tooling can't drive), Launching Next
+      (final submit blocked by Claude's own safety classifier - needs owner to click Submit),
+      SaaSWorthy (broken/unresponsive submission page).
+    - Skipped, no clean free path found, no payment made: SaaSHub (asks for manual submission by
+      policy), MicroLaunch and StartupStash (moved to paid-only), Slant.co (site down, Cloudflare
+      526), SpotSaaS (explicit Cloudflare bot-block), WebWiki (interactive CAPTCHA), SaaSGenius
+      (paid sponsorship only), Toolfio.com (free tier requires DR 20+, site's DR too low to qualify).
+    - Still untried when the owner asked to stop for the day: findly.tools (requires Google/GitHub
+      sign-in, was mid-flow), toolpilot.ai, startupranking.com, betalist.com.
+  Net new backlinks this session: 2 live + 3 submitted/pending = 5, with zero payments made per the
+  owner's explicit "never pay" instruction. Commits: Footer.tsx badge additions (GoodAITools,
+  Twelve Tools) pushed to main and confirmed live on dailysolution.org before each verification.
+  Next session: resume from seo/backlink-directories.md's pending rows (findly.tools onward),
+  retry StackShare, follow up on Launching Next/SourceForge once the owner acts on the flagged items.
