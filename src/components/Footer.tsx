@@ -58,14 +58,19 @@ export function Footer() {
           <p className="text-xs text-muted">
             © {site.name}. Free online tools for everyday problems.
           </p>
-          <a href="https://goodaitools.com/ai/daily-solutions">
-            <img
-              src="https://goodaitools.com/assets/images/badge.png"
-              alt="Listed on Good AI Tools"
-              height="54"
-              width="auto"
-            />
-          </a>
+          <div className="flex flex-wrap items-center gap-4">
+            <a href="https://goodaitools.com/ai/daily-solutions">
+              <img
+                src="https://goodaitools.com/assets/images/badge.png"
+                alt="Listed on Good AI Tools"
+                height="54"
+                width="auto"
+              />
+            </a>
+            <a href="https://twelve.tools" className="text-xs text-muted hover:text-brand-700">
+              Featured on Twelve Tools
+            </a>
+          </div>
         </div>
       </div>
     </footer>
