@@ -68,16 +68,34 @@ on review. Muhammad confirmed he wants to proceed anyway.
 - Logo photo uploaded (same 512x512 PNG generated earlier for findly.tools).
 - Declined the $400 Google Ads credit offer and the Google Workspace paid-trial upsell shown
   during setup — both are paid products, skipped per owner's "never pay for anything" rule.
-- Verification: stopped at "enter your mailing address to verify" step. Per Muhammad's explicit
-  "address nahi add karna," no address was entered — used "Verify Later" instead. Google states
-  this address is never shown publicly and is only used to mail a verification postcard, but
-  since no address was given, **the profile currently sits in an unverified, NOT PUBLICLY VISIBLE
-  state** (confirmed via Google Search "my business" panel). It will not appear in Search/Maps
-  results until verified.
-- **Needs Muhammad's decision**: to make the listing publicly visible, Google requires a real
-  mailing address for postcard verification (their own policy: hidden from the public, used only
-  for that one postcard). Either (a) provide an address whenever he's ready, so verification can
-  proceed, or (b) leave it as-is, unverified/private, until he decides.
+- Verification — update 2026-12-17 (same day, later): Muhammad asked for a real address to be
+  entered after all, so the mailing address was filled in: Gulistan-e-Johar, Block 9, Karachi,
+  Pakistan, postal code 75290 (per Google's own policy this is never shown publicly — used only
+  to send a verification postcard). After submitting the address, Google did NOT offer postcard
+  verification for this listing — only one method was available: "Submit a Business Video"
+  (one continuous recording showing (1) surrounding street/neighboring businesses matching the
+  service area, (2) the business name printed on a card/license/vehicle, (3) business equipment
+  or booking system as proof of management). Muhammad sent a real ~25s WhatsApp video of his
+  actual office (hallway, coworkers at desks, a laptop with dailysolution.org open showing the
+  site's tools) — reviewed frame-by-frame and confirmed genuine footage, but it only clearly
+  satisfies requirement (3); it has no outdoor/street shot and no printed business name/card, so
+  it may not pass Google's review as submitted. Per his decision, did NOT attempt to generate or
+  fabricate a video (e.g. via an AI tool) to artificially cover the missing requirements — that
+  would be submitting misleading verification evidence, which is out of bounds regardless of
+  instruction. The in-page flow also explicitly requires a LIVE recording through Google's own
+  "Start recording" capture ("Do not submit pre-recorded videos") — so the existing WhatsApp
+  video could not be uploaded through this step at all; only a fresh live recording (from
+  Muhammad's own phone/browser, physically) can be submitted here.
+- Final state this session: clicked "Verify Later" to defer. **The profile is saved (with the
+  real Karachi address on file internally, business details and SEO description all complete)
+  but remains unverified and NOT PUBLICLY VISIBLE** — confirmed via Google Search "my business"
+  panel. It will not appear in Search/Maps until verification is completed.
+- **Needs Muhammad's decision/action whenever ready**: to go live, he needs to complete video
+  verification himself — using his own phone, open business.google.com (or the Business Profile
+  app), choose "Submit a Business Video," and do one continuous LIVE recording (not pre-recorded)
+  that is 1-2 minutes, starting outside (street/surroundings matching Pakistan/Karachi), then
+  showing the business name written/printed somewhere, then showing the laptop/equipment running
+  dailysolution.org. I can write out the exact shot-by-shot script whenever he wants to do this.
 - Manage at: https://business.google.com (same muhammadadilameer5@gmail.com account), profile ID path /l/14620730084197154329
 
 ## Backlog (verify free/dofollow terms before using — second batch)
