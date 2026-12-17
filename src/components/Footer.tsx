@@ -70,6 +70,18 @@ export function Footer() {
             <a href="https://twelve.tools" className="text-xs text-muted hover:text-brand-700">
               Featured on Twelve Tools
             </a>
+            <a
+              href="https://findly.tools/daily-solutions?utm_source=daily-solutions&utm_medium=badge"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <img
+                src="https://findly.tools/badges/findly-tools-badge-light.svg"
+                alt="Featured on Findly.tools"
+                width="175"
+                height="55"
+              />
+            </a>
           </div>
         </div>
       </div>
