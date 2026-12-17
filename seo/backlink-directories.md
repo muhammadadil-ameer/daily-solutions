@@ -46,6 +46,40 @@ Status values: `pending` (not started) | `account_created` | `submitted` | `live
 | 24 | toolpilot.ai | 79-80 | AI tool directory | pending | 2026-12-17: tried 3x via browser (/, /submit, /submit-tool) — page fails to load in-browser each time ("showing error page"), though it's reachable via plain web fetch externally. Likely a bot-protection/rendering issue specific to this browser session. Retry later or do manually. |
 | 25 | fazier.com | 86 | Launch directory | pending | "Sign up with Google" opens a popup window this browser-automation tooling can't interact with (same root cause as Indie Hackers) — tried 3 times total (2026-12-15 x2, 2026-12-17 x1), no effect each time. Free "Basic" plan exists (needs a "Launched on Fazier" badge on our site, no payment). Needs Muhammad to complete the Google sign-in manually once. |
 
+## Google Business Profile (GMB)
+
+Created 2026-12-17 at Muhammad's request ("GMB profile bhi bna do, address nahi, full SEO optimized").
+Risk flagged and acknowledged beforehand: Google's own eligibility guidance states GMB is
+meant for storefronts and service-area businesses with face-to-face customer contact —
+a purely online tools site may not technically qualify and the profile could be suspended
+on review. Muhammad confirmed he wants to proceed anyway.
+
+- Business name: Daily Solutions
+- Category: Software company (no plain "Website" category exists in GMB's list despite it being commonly recommended)
+- Mode: Service-area business (no public address) — service area set to Pakistan
+- Phone: 0303 4605607 (as given)
+- Website: https://dailysolution.org/
+- Hours: Open 24 hours, all 7 days (accurate for an online tool — always available)
+- Description (604/750 chars, no URL — Google rejected the first draft because it contained
+  a URL in the description field, "Invalid value"): SEO-focused description covering the main
+  tool categories (image conversion/compression, PDF editing/merging, audio/video conversion,
+  calculators like BMI/calorie), no-signup/no-cost angle, and target audience (students,
+  freelancers, professionals).
+- Logo photo uploaded (same 512x512 PNG generated earlier for findly.tools).
+- Declined the $400 Google Ads credit offer and the Google Workspace paid-trial upsell shown
+  during setup — both are paid products, skipped per owner's "never pay for anything" rule.
+- Verification: stopped at "enter your mailing address to verify" step. Per Muhammad's explicit
+  "address nahi add karna," no address was entered — used "Verify Later" instead. Google states
+  this address is never shown publicly and is only used to mail a verification postcard, but
+  since no address was given, **the profile currently sits in an unverified, NOT PUBLICLY VISIBLE
+  state** (confirmed via Google Search "my business" panel). It will not appear in Search/Maps
+  results until verified.
+- **Needs Muhammad's decision**: to make the listing publicly visible, Google requires a real
+  mailing address for postcard verification (their own policy: hidden from the public, used only
+  for that one postcard). Either (a) provide an address whenever he's ready, so verification can
+  proceed, or (b) leave it as-is, unverified/private, until he decides.
+- Manage at: https://business.google.com (same muhammadadilameer5@gmail.com account), profile ID path /l/14620730084197154329
+
 ## Backlog (verify free/dofollow terms before using — second batch)
 aitoolzdir.com, startupfast.com, foundr.com, dang.ai, launchkiwi.com, launchbuff.com,
 startuptabs.com, startupstaxi.com, openhunts.com, trustpilot.com (business profile),
@@ -70,3 +104,4 @@ profile https://producthunt.com/@..., product submitted for review")
 - 2026-12-15: Indie Hackers — "Continue with Google" button hangs on "Signing in..." indefinitely (2 attempts). Flagged for retry/manual.
 - 2026-12-15: dev.to — signed up via Google, published an article with a natural dofollow link to dailysolution.org. Live: https://dev.to/daily-solution/free-browser-based-tools-for-converting-compressing-and-editing-files-no-signup-4i4g
 - 2026-12-17: StartupRanking.com — signed in with Google, free registration, filled full listing (name, slogan, country/state, founded date, business type, industry, 300+ char description, contact email), claimed ownership via HTML file upload (public/startupranking1372358322163310.html, committed+pushed+verified live), declined the $99 "SR Faster Approval" paid upsell. Status: Claimed, waiting for free review (~80 days). Listing: https://www.startupranking.com/startup/daily-solutions
+- 2026-12-17: Created Google Business Profile (GMB) for Daily Solutions, signed in with muhammadadilameer5@gmail.com. Category "Software company" (no exact "Website" category exists), service-area mode (Pakistan, no public address) per Muhammad's "address nahi" instruction, phone 0303 4605607, hours set to Open 24 hours every day, SEO-written 604-char description (first draft was rejected — Google disallows a URL inside the description field), logo photo uploaded. Declined the $400 Google Ads credit and the Google Workspace paid trial shown mid-setup (both paid, per no-payment rule). Stopped at mailing-address verification and used "Verify Later" rather than enter an address — profile is saved but currently NOT PUBLICLY VISIBLE until verified. Full detail in the "Google Business Profile (GMB)" section above, including the decision Muhammad still needs to make about providing a verification address.
