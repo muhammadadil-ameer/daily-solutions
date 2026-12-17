@@ -169,6 +169,22 @@ Gap backlog (from 2026-10-27 analysis; remove items once a page exists):
 
 ## Runs
 
+- 2026-12-17 — GSC auto-reverify experiment, per owner request ("delete property + DNS/HTML code too, then
+  tell me when it's deleted"). Goal: find out why the dailysolution.org property kept auto-verifying after a
+  delete+re-add in GSC. Removed the hardcoded Google Search Console verification meta-tag value from
+  `src/lib/site.ts` (`googleVerification` had a literal fallback `"KTp97x04-..."`; changed to an empty-string
+  fallback so the meta tag disappears entirely unless `NEXT_PUBLIC_GSC_VERIFICATION` is set in Vercel, which it
+  is not), committed/pushed, confirmed via a fresh no-cache fetch of the live homepage that the
+  `<meta name="google-site-verification">` tag is gone and no standalone verification HTML file exists in the
+  repo. Also removed the Google Analytics "association" linked to the property in GSC Settings > Associations
+  (this does not touch the live GA tracking tag, just the GSC-side link). Deleted the property again and
+  re-added it as a URL-prefix property — **it auto-verified again**, still reporting "HTML file, HTML tag" as
+  the methods. Conclusion: this is not caused by anything live on the site or any Vercel/GA association — Google
+  retains an account-level "verified owner of this domain" memory tied to the Google account
+  (muhammadadilameer5@gmail.com) once any method has succeeded before, independent of whether the live proof
+  still exists. There is no code-side fix for this; it would need a different Google account (fresh
+  verification) or waiting out however long Google retains that memory (undocumented). No further action taken.
+
 - 2026-12-15 (cont'd) — Canonical-conflict investigation + GSC revalidation, per explicit owner request mid-day
   ("Vercel aur main domain ke darmiyan confirmed canonical conflict resolve karein"). Diagnosis: the "Duplicate,
   Google chose different canonical than user" issue (9 pages) is caused by Google's stale cached canonical
