@@ -167,3 +167,49 @@ indexed", 5 duplicate-canonical), everything already tried (rewrote 12 near-dupl
 removed thin/duplicate content on calculator pages, removed a stray noindex header on the
 vercel.app host, resubmitted sitemap + requested indexing), and asked 3 specific questions.
 Thread live at: https://support.google.com/webmasters/thread/481824338
+
+## Strategy pivot: single focused Debt Payoff Calculator (2026-12-18)
+
+A reply in the GSC Help Community thread above (from Raúl Revuelta, Diamond Product Expert)
+gave the real root cause: "Crawled - currently not indexed" on our tool pages wasn't a
+content-quality problem — it's that the tool categories (image converter, PDF tools, etc.)
+are already covered by many other sites, so Google doesn't need another copy in its index.
+Niche saturation, not thin content.
+
+Muhammad's decision: delete the ~94 non-indexed pages (all image/PDF/media/health tools)
+and rebuild the site around 2-3 new, high-RPM, low-competition tools instead. Researched
+candidate keywords via Ubersuggest (CPC/competition/volume/pd) — the site's actual ranking
+keywords had CPC $0.13-$0.56; finance-calculator keywords ran $1.60-$6.68 CPC with much lower
+competition (e.g. amortization calculator: vol 301,000, competition 0.05; debt payoff
+calculator: vol 18,100, competition 0.16, CPC $4.89). Presented the comparison as a chart;
+Muhammad selected **Debt Payoff Calculator** as the one to build, then confirmed (after a
+second check given the scope) to proceed with just this one for now rather than waiting to
+build 2-3 before deleting anything.
+
+**Built**: a native Debt Payoff Calculator at `/debt-payoff-calculator/` — own avalanche/
+snowball simulation engine (`src/lib/debt.ts`, up to 10 debts, month-by-month interest +
+minimum-payment + rolling-extra-payment simulation), a React calculator component
+(`src/components/tools/DebtPayoffCalculator.tsx`), and a full SEO page (facts, how-to,
+avalanche-vs-snowball explainer, FAQ with schema, HowTo + WebApplication JSON-LD). Commit
+8c9b009. Verified the simulation logic by hand (avalanche vs. snowball diverge correctly
+when debt order differs, minimum-only baseline matches, insufficient-payment case returns
+a graceful "won't pay off in 50 years" result instead of hanging).
+
+**Deleted**: all ~90 image/PDF/media/health tool pages and their content system
+(`src/content/*`, the `[slug]` dynamic route, every per-category tool component), plus the
+now-unused npm dependencies (ffmpeg.wasm, pdf-lib, pdfjs-dist, jsquash, heic2any, utif,
+gifenc, fflate) and their asset-copy script. Rewrote homepage, header/footer nav, 404 page,
+sitemap, `llms.txt`, and every static page (about/privacy/terms/disclaimer/seo-services) to
+match the new single-tool focus. Added a 301 redirect from every one of the ~77 removed
+tool/category URLs to the homepage, so no existing backlink, bookmark or stray crawl hits a
+dead page. Commit 66e67a2. Both commits built clean (`npm run build`) and lint-clean before
+pushing; live site verified afterward (homepage H1 "Pay Off Your Debt Faster", calculator
+page renders the full form).
+
+**Not yet done / next steps**: request indexing for `/debt-payoff-calculator/` and the
+updated homepage in GSC (the old URL Inspection → Request Indexing flow); watch the GSC
+Page Indexing report over the next 1-2 weeks to see whether the new page gets indexed faster
+than the old ones did, which is the actual test of the Community expert's diagnosis; consider
+building the Amortization Calculator or Credit Card Payoff Calculator next if this one
+indexes and ranks well (both were strong candidates in the research above but weren't built
+this round, per Muhammad's choice to ship one tool first).
