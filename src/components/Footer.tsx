@@ -53,7 +53,7 @@ export function Footer() {
       <div className="border-t border-line">
         <div className="container-page flex flex-wrap items-center justify-between gap-3 py-5">
           <p className="text-xs text-muted">
-            © {site.name}. Free online tools for everyday problems.
+            © {site.name}. Free debt and loan calculators.
           </p>
           <div className="flex flex-wrap items-center gap-4">
             <a href="https://goodaitools.com/ai/daily-solutions">
