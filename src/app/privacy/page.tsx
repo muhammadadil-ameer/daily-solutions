@@ -14,13 +14,13 @@ export default function Privacy() {
     <StaticPage title="Privacy Policy" path="/privacy/" intro="Last updated: November 26, 2026">
       <p>
         This policy explains what information {site.name} (“we”, “us”) collects when you use {site.url.replace(/^https?:\/\//, "")} and
-        how it is used. The short version: the debt payoff calculator runs in your browser and your numbers are never
+        how it is used. The short version: our calculators run in your browser and your numbers are never
         uploaded to our server.
       </p>
 
-      <h2>Numbers you enter into the calculator</h2>
+      <h2>Numbers you enter into our calculators</h2>
       <p>
-        The debt payoff calculator runs entirely inside your web browser using JavaScript. When you enter a debt&apos;s
+        Our calculators run entirely inside your web browser using JavaScript. When you enter a debt&apos;s
         balance, interest rate or minimum payment, it is calculated in your browser&apos;s memory and the result is
         shown to you there.
       </p>

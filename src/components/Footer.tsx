@@ -2,10 +2,15 @@ import Link from "next/link";
 import { site } from "@/lib/site";
 import { Logo } from "./Header";
 
+const calculators = [
+  { href: "/debt-payoff-calculator/", label: "Debt Payoff Calculator" },
+  { href: "/credit-card-payoff-calculator/", label: "Credit Card Payoff Calculator" },
+  { href: "/amortization-calculator/", label: "Amortization Calculator" },
+];
+
 const company = [
   { href: "/about/", label: "About" },
   { href: "/contact/", label: "Contact" },
-  { href: "/debt-payoff-calculator/", label: "Debt Payoff Calculator" },
   { href: "/seo-services/", label: "Hire an SEO Expert" },
 ];
 
@@ -41,6 +46,7 @@ export function Footer() {
           <Logo />
           <p className="mt-3 max-w-xs text-sm leading-relaxed text-muted">{site.tagline}</p>
         </div>
+        <Column title="Calculators" links={calculators} />
         <Column title="Company" links={company} />
         <Column title="Legal" links={legal} />
       </div>

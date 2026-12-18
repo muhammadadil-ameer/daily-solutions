@@ -5,11 +5,29 @@ import { ArrowRight, BoltIcon, CheckIcon, GiftIcon, ShieldIcon, SparkIcon, UserO
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: { absolute: `Free Debt Payoff Calculator – Avalanche vs. Snowball | ${site.name}` },
+  title: { absolute: `Free Debt & Loan Calculators – Payoff Plans and Amortization | ${site.name}` },
   description: site.description,
   alternates: { canonical: "/" },
-  openGraph: { title: `Free Debt Payoff Calculator | ${site.name}`, description: site.description, url: "/" },
+  openGraph: { title: `Free Debt & Loan Calculators | ${site.name}`, description: site.description, url: "/" },
 };
+
+const calculators = [
+  {
+    href: "/debt-payoff-calculator/",
+    title: "Debt Payoff Calculator",
+    text: "Compare the avalanche and snowball methods across all your debts and see your exact debt-free date.",
+  },
+  {
+    href: "/credit-card-payoff-calculator/",
+    title: "Credit Card Payoff Calculator",
+    text: "See exactly how many months until your card is paid off, and how much interest you'll pay.",
+  },
+  {
+    href: "/amortization-calculator/",
+    title: "Amortization Calculator",
+    text: "Get your monthly payment, total interest, and a full year-by-year schedule for any fixed-rate loan.",
+  },
+];
 
 const steps = [
   { icon: CheckIcon, title: "Add your debts", text: "Enter each credit card or loan's balance, interest rate and minimum payment." },
@@ -43,8 +61,8 @@ export default function Home() {
             Pay Off Your Debt Faster
           </h1>
           <p className="mx-auto mt-4 max-w-2xl text-lg text-muted">
-            Add your credit cards and loans, compare the avalanche and snowball methods, and see exactly how many
-            months until you&apos;re debt-free — free, no signup, calculated right in your browser.
+            Three free calculators for credit cards and loans: compare payoff strategies, plan a single card, or get a
+            full loan amortization schedule — free, no signup, calculated right in your browser.
           </p>
           <div className="mt-8 flex justify-center">
             <Link href="/debt-payoff-calculator/" className="btn btn-primary inline-flex items-center gap-2 px-6 py-3 text-base">
@@ -55,6 +73,26 @@ export default function Home() {
       </section>
 
       <div className="container-page space-y-20 pt-16">
+        <section aria-labelledby="calculators">
+          <SectionHeading id="calculators" title="Our Calculators" />
+          <ul className="grid gap-4 sm:grid-cols-3">
+            {calculators.map((c) => (
+              <li key={c.href}>
+                <Link
+                  href={c.href}
+                  className="card group flex h-full flex-col p-5 transition hover:-translate-y-0.5 hover:border-brand-200 hover:shadow-[0_8px_24px_-12px_rgba(37,99,235,0.25)]"
+                >
+                  <span className="font-semibold text-ink">{c.title}</span>
+                  <span className="mt-1 flex-1 text-sm leading-relaxed text-muted">{c.text}</span>
+                  <span className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-brand-700">
+                    Open calculator <ArrowRight width={16} height={16} className="transition group-hover:translate-x-0.5" />
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+
         <section aria-labelledby="how">
           <SectionHeading id="how" title="How It Works" />
           <ol className="grid gap-4 sm:grid-cols-3">

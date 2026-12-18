@@ -4,7 +4,9 @@ import { MobileMenu } from "./MobileMenu";
 
 export const navItems = [
   { href: "/", label: "Home" },
-  { href: "/debt-payoff-calculator/", label: "Debt Payoff Calculator" },
+  { href: "/debt-payoff-calculator/", label: "Debt Payoff" },
+  { href: "/credit-card-payoff-calculator/", label: "Credit Card Payoff" },
+  { href: "/amortization-calculator/", label: "Amortization" },
   { href: "/about/", label: "About" },
   { href: "/contact/", label: "Contact" },
 ];
