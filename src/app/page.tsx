@@ -189,6 +189,21 @@ export default function Home() {
           <SectionHeading id="faq" title="Frequently Asked Questions" />
           <FaqList faqs={homeFaqs} />
         </section>
+
+        <section aria-labelledby="related" className="mx-auto max-w-3xl pb-4">
+          <SectionHeading id="related" title="More Free Calculators" />
+          <p className="text-muted">
+            Trying to get out of debt faster? The free{" "}
+            <a
+              href="https://payoffplan-debt-calculator.vercel.app/"
+              className="font-semibold text-brand-700 hover:underline"
+            >
+              Debt Payoff Plan Calculator
+            </a>{" "}
+            lets you compare snowball vs. avalanche payoff strategies and see exactly how much interest you'll save
+            and when you'll be debt-free.
+          </p>
+        </section>
       </div>
     </>
   );
