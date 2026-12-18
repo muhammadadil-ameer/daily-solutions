@@ -4,37 +4,26 @@ import { LAST_UPDATED, StaticPage } from "@/components/StaticPage";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Disclaimer & Tool Limitations",
-  description: `Disclaimer for ${site.name}: our health calculators give estimates for general information only and are not medical advice. Read the limits of the tools.`,
+  title: "Disclaimer & Calculator Limitations",
+  description: `Disclaimer for ${site.name}: our debt payoff calculator gives estimates for general information only and is not financial advice. Read the limits of the calculator.`,
   alternates: { canonical: "/disclaimer/" },
 };
 
 export default function Disclaimer() {
   return (
     <StaticPage title="Disclaimer" path="/disclaimer/" intro={`Last updated: ${LAST_UPDATED}`}>
-      <h2>Health and fitness calculators</h2>
+      <h2>Debt payoff calculator</h2>
       <p>
-        The <Link href="/health-tools/">health and fitness calculators</Link> on {site.name} (including calorie, BMI,
-        BMR, TDEE, macro, protein, calorie deficit and ideal weight calculators) provide estimates for general
-        informational purposes only. They are not medical advice and are not a substitute for professional diagnosis or
-        treatment.
+        The <Link href="/debt-payoff-calculator/">debt payoff calculator</Link> on {site.name} provides estimates for
+        general informational purposes only. It is not financial advice and is not a substitute for advice from a
+        licensed financial advisor or credit counselor.
       </p>
       <ul>
-        <li>Results are based on population formulas and can differ significantly from your actual needs.</li>
-        <li>The calculators do not diagnose any condition. A BMI category is not a diagnosis.</li>
-        <li>
-          Calculators are designed for healthy adults. They are not suitable for children, teenagers, pregnant or
-          breastfeeding women, or people with medical conditions such as diabetes, kidney disease or eating disorders.
-        </li>
-        <li>Always consult a doctor or registered dietitian before making significant changes to your diet, exercise or medication.</li>
+        <li>Results assume fixed interest rates (APRs) and on-time payments every month, for the extra payment amount you enter.</li>
+        <li>Your actual lender&apos;s rates, fees, promotional terms or minimum payment rules may differ from what you enter, which changes your real results.</li>
+        <li>The calculator does not account for new debt added after you start a plan, variable or promotional interest rates, or fees such as late payments or balance transfers.</li>
+        <li>Always consult a licensed financial advisor or a nonprofit credit-counseling service before making major financial decisions.</li>
       </ul>
-      <p>If you think you may have a medical emergency, contact your doctor or local emergency services immediately.</p>
-
-      <h2>File tools</h2>
-      <p>
-        Conversion and compression results can vary depending on the input file. Always keep your original files and check
-        results before using them for important purposes.
-      </p>
 
       <h2>External links</h2>
       <p>We are not responsible for the content of external websites linked from this site.</p>

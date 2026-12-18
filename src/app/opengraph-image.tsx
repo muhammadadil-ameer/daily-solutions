@@ -40,10 +40,10 @@ export default function OpengraphImage() {
           <div style={{ fontSize: 44, fontWeight: 700, color: "#0f172a" }}>{site.name}</div>
         </div>
         <div style={{ marginTop: 48, fontSize: 68, fontWeight: 800, color: "#0f172a", lineHeight: 1.1 }}>
-          Simple Tools for Everyday Problems
+          Debt Payoff Calculator
         </div>
         <div style={{ marginTop: 24, fontSize: 32, color: "#475569" }}>
-          Image converter · PDF tools · Audio &amp; video · Health calculators
+          Avalanche vs. snowball · Free · No signup
         </div>
       </div>
     ),

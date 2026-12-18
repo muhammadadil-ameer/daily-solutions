@@ -1,6 +1,4 @@
 import Link from "next/link";
-import { ToolGrid } from "@/components/Blocks";
-import { popularTools } from "@/content";
 
 export default function NotFound() {
   return (
@@ -13,13 +11,11 @@ export default function NotFound() {
           <Link href="/" className="btn btn-primary">
             Go to homepage
           </Link>
-          <Link href="/all-tools/" className="btn btn-secondary">
-            Browse all tools
+          <Link href="/debt-payoff-calculator/" className="btn btn-secondary">
+            Try the Debt Payoff Calculator
           </Link>
         </div>
       </div>
-      <h2 className="mt-16 mb-5 text-xl font-bold text-ink">Popular tools</h2>
-      <ToolGrid tools={popularTools().slice(0, 8)} cols={4} />
     </div>
   );
 }

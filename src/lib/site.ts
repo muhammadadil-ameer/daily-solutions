@@ -1,6 +1,6 @@
 export const site = {
   name: "Daily Solutions",
-  tagline: "Simple online tools that solve everyday problems.",
+  tagline: "A free debt payoff calculator that shows exactly when you'll be debt-free.",
   url: (process.env.NEXT_PUBLIC_SITE_URL || "https://dailysolution.org").replace(/\/$/, ""),
   email: "muhammadadilameer5@gmail.com",
   // Public identifiers (they appear in page HTML anyway); env vars override them per environment.
@@ -14,7 +14,7 @@ export const site = {
   /** Default sitemap lastmod for pages without their own `updated` date (YYYY-MM-DD). */
   launchDate: "2026-10-24",
   description:
-    "Free online tools to convert, resize and compress images, edit PDFs, convert audio and video, and calculate calories and BMI. No signup, runs in your browser.",
+    "Free debt payoff calculator. Compare the avalanche and snowball methods, see your debt-free date and total interest, and plan a faster payoff. No signup, runs in your browser.",
 };
 
 /** "Hire an SEO expert" page, linked from every tool page and the footer. */

@@ -1,12 +1,11 @@
 import Link from "next/link";
-import { categories, categoryHref, popularTools, primaryTools, toolHref } from "@/content";
 import { site } from "@/lib/site";
 import { Logo } from "./Header";
 
 const company = [
   { href: "/about/", label: "About" },
   { href: "/contact/", label: "Contact" },
-  { href: "/all-tools/", label: "All Tools" },
+  { href: "/debt-payoff-calculator/", label: "Debt Payoff Calculator" },
   { href: "/seo-services/", label: "Hire an SEO Expert" },
 ];
 
@@ -35,21 +34,13 @@ function Column({ title, links }: { title: string; links: { href: string; label:
 }
 
 export function Footer() {
-  const tools = primaryTools().map((t) => ({ href: toolHref(t), label: t.name }));
-  const hubs = categories.map((c) => ({ href: categoryHref(c.id), label: c.name }));
-  const popular = popularTools()
-    .slice(0, 8)
-    .map((t) => ({ href: toolHref(t), label: t.name }));
   return (
     <footer className="mt-20 border-t border-line bg-surface">
-      <div className="container-page grid gap-10 py-12 sm:grid-cols-2 lg:grid-cols-6">
+      <div className="container-page grid gap-10 py-12 sm:grid-cols-2 lg:grid-cols-4">
         <div>
           <Logo />
           <p className="mt-3 max-w-xs text-sm leading-relaxed text-muted">{site.tagline}</p>
         </div>
-        <Column title="Categories" links={hubs} />
-        <Column title="Tools" links={tools} />
-        <Column title="Popular tools" links={popular} />
         <Column title="Company" links={company} />
         <Column title="Legal" links={legal} />
       </div>

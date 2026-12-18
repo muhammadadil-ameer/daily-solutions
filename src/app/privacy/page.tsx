@@ -14,19 +14,20 @@ export default function Privacy() {
     <StaticPage title="Privacy Policy" path="/privacy/" intro="Last updated: November 26, 2026">
       <p>
         This policy explains what information {site.name} (“we”, “us”) collects when you use {site.url.replace(/^https?:\/\//, "")} and
-        how it is used. The short version: your files are processed in your browser and are never uploaded to our server.
+        how it is used. The short version: the debt payoff calculator runs in your browser and your numbers are never
+        uploaded to our server.
       </p>
 
-      <h2>Files you use with our tools</h2>
+      <h2>Numbers you enter into the calculator</h2>
       <p>
-        The image, PDF, audio and video tools run entirely inside your web browser using JavaScript and WebAssembly.
-        When you choose a file, it is read from your device into your browser’s memory, processed there, and the result
-        is offered back to you as a download.
+        The debt payoff calculator runs entirely inside your web browser using JavaScript. When you enter a debt&apos;s
+        balance, interest rate or minimum payment, it is calculated in your browser&apos;s memory and the result is
+        shown to you there.
       </p>
       <ul>
-        <li>Your files are <strong>not uploaded</strong> to our server or to any third party.</li>
-        <li>We do not store your files. They remain in your browser’s memory only until you close or reload the page.</li>
-        <li>We cannot see, access or recover your files.</li>
+        <li>Your balances, rates and payment amounts are <strong>not uploaded</strong> to our server or to any third party.</li>
+        <li>We do not store what you enter. It remains in your browser&apos;s memory only until you close or reload the page.</li>
+        <li>We cannot see, access or recover what you entered.</li>
       </ul>
 
       <h2>Information you enter in calculators</h2>
@@ -52,8 +53,8 @@ export default function Privacy() {
       </p>
       <p>
         We also use Microsoft Clarity to see how visitors use our pages, through heatmaps and session replays (mouse
-        movements, clicks and scrolling). The tool area of each page, where file names, previews and the values you enter
-        appear, is masked so it is not captured in replays. Your files themselves are never sent to Clarity. Clarity
+        movements, clicks and scrolling). The calculator area of each page, where the values you enter appear, is
+        masked so it is not captured in replays. What you enter is never sent to Clarity. Clarity
         uses cookies and processes data such as your IP address and device information. Learn more in the{" "}
         <a href="https://privacy.microsoft.com/privacystatement" rel="noopener noreferrer" target="_blank">
           Microsoft Privacy Statement
@@ -71,11 +72,6 @@ export default function Privacy() {
       <ul>
         <li>
           <strong>Vercel</strong> hosts the website.
-        </li>
-        <li>
-          <strong>jsDelivr</strong> (a public CDN) delivers the FFmpeg engine used by the audio and video converter. When
-          you start your first media conversion, your browser downloads this engine from jsDelivr, which receives standard
-          request data such as your IP address. Your media file is not sent to jsDelivr.
         </li>
         <li>
           <strong>Google Analytics</strong>, as described above.

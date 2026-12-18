@@ -18,4 +18,4 @@ export function StaticPage({ title, path, intro, children }: { title: string; pa
   );
 }
 
-export const LAST_UPDATED = "October 24, 2026";
+export const LAST_UPDATED = "December 18, 2026";

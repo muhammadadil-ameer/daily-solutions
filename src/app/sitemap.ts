@@ -1,28 +1,34 @@
 import type { MetadataRoute } from "next";
-import { categories, tools } from "@/content";
 import { absoluteUrl, site } from "@/lib/site";
 
-/** Last content change of the static pages. Update when editing one of them. */
+/** Last content change of each page. Update when editing one of them. */
 const staticUpdated: Record<string, string> = {
+  "/": "2026-12-18",
+  "/debt-payoff-calculator/": "2026-12-18",
+  "/seo-services/": "2026-11-26",
   "/cookie-policy/": "2026-10-25",
   "/terms/": "2026-10-25",
   "/contact/": "2026-11-26",
   "/privacy/": "2026-11-26",
   "/about/": "2026-12-09",
+  "/disclaimer/": "2026-10-25",
 };
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const pages: { path: string; priority: number; updated?: string }[] = [
-    { path: "/", priority: 1, updated: "2026-12-09" },
-    { path: "/all-tools/", priority: 0.7 },
-    { path: "/seo-services/", priority: 0.6, updated: "2026-11-26" },
-    ...categories.filter((c) => !c.hostTool).map((c) => ({ path: `/${c.slug}/`, priority: 0.8 })),
-    ...tools.map((t) => ({ path: `/${t.slug}/`, priority: t.primary ? 0.9 : 0.8, updated: t.updated })),
-    ...["/about/", "/contact/", "/privacy/", "/terms/", "/cookie-policy/", "/disclaimer/"].map((path) => ({ path, priority: 0.3 })),
+  const pages: { path: string; priority: number }[] = [
+    { path: "/", priority: 1 },
+    { path: "/debt-payoff-calculator/", priority: 0.9 },
+    { path: "/seo-services/", priority: 0.6 },
+    { path: "/about/", priority: 0.3 },
+    { path: "/contact/", priority: 0.3 },
+    { path: "/privacy/", priority: 0.3 },
+    { path: "/terms/", priority: 0.3 },
+    { path: "/cookie-policy/", priority: 0.3 },
+    { path: "/disclaimer/", priority: 0.3 },
   ];
   return pages.map((p) => ({
     url: absoluteUrl(p.path),
-    lastModified: p.updated ?? staticUpdated[p.path] ?? site.launchDate,
+    lastModified: staticUpdated[p.path] ?? site.launchDate,
     changeFrequency: "monthly",
     priority: p.priority,
   }));

@@ -46,8 +46,8 @@ export function MobileMenu({ items }: { items: { href: string; label: string }[]
                 </li>
               ))}
             </ul>
-            <Link href="/all-tools/" onClick={() => setOpen(false)} className="btn btn-primary mt-4 w-full">
-              All Tools
+            <Link href="/debt-payoff-calculator/" onClick={() => setOpen(false)} className="btn btn-primary mt-4 w-full">
+              Try the Calculator
             </Link>
           </nav>
         </div>

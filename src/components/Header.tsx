@@ -4,10 +4,7 @@ import { MobileMenu } from "./MobileMenu";
 
 export const navItems = [
   { href: "/", label: "Home" },
-  { href: "/image-tools/", label: "Image Tools" },
-  { href: "/pdf-tools/", label: "PDF Tools" },
-  { href: "/media-tools/", label: "Media Tools" },
-  { href: "/health-tools/", label: "Health Tools" },
+  { href: "/debt-payoff-calculator/", label: "Debt Payoff Calculator" },
   { href: "/about/", label: "About" },
   { href: "/contact/", label: "Contact" },
 ];
@@ -43,8 +40,8 @@ export function Header() {
           </ul>
         </nav>
         <div className="flex items-center gap-2">
-          <Link href="/all-tools/" className="btn btn-primary hidden min-h-9 px-4 py-2 sm:inline-flex">
-            All Tools
+          <Link href="/debt-payoff-calculator/" className="btn btn-primary hidden min-h-9 px-4 py-2 sm:inline-flex">
+            Try the Calculator
           </Link>
           <MobileMenu items={navItems} />
         </div>

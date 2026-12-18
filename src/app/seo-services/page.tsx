@@ -358,9 +358,9 @@ export default function SeoServices() {
         </section>
 
         <p className="text-center text-sm text-muted">
-          Looking for the free tools instead? Browse{" "}
-          <Link href="/all-tools/" className="font-medium text-brand-700 hover:underline">
-            all free online tools
+          Looking for the free tool instead? Try the{" "}
+          <Link href="/debt-payoff-calculator/" className="font-medium text-brand-700 hover:underline">
+            Debt Payoff Calculator
           </Link>
           .
         </p>

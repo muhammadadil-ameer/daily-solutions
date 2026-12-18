@@ -1,5 +1,4 @@
 import type { SVGProps } from "react";
-import type { CategoryId } from "@/lib/types";
 
 type P = SVGProps<SVGSVGElement>;
 
@@ -143,16 +142,3 @@ export const TrashIcon = (p: P) => (
   </Svg>
 );
 
-export function ToolIcon({ slug, category, ...p }: P & { slug: string; category: CategoryId }) {
-  if (category === "image" && /resiz|compress|reduce/.test(slug)) return <ResizeIcon {...p} />;
-  switch (category) {
-    case "image":
-      return <ImageIcon {...p} />;
-    case "pdf":
-      return <PdfIcon {...p} />;
-    case "media":
-      return <MediaIcon {...p} />;
-    case "health":
-      return <HeartIcon {...p} />;
-  }
-}
