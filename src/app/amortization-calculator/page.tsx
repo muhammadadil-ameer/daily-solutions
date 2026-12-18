@@ -1,10 +1,24 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Ad } from "@/components/Ad";
-import { Breadcrumbs, FaqList, JsonLd } from "@/components/Blocks";
-import { CheckIcon } from "@/components/Icons";
+import { Breadcrumbs, FaqList, JsonLd, QuickAnswer, RelatedCalculators } from "@/components/Blocks";
+import { CheckIcon, HouseIcon } from "@/components/Icons";
 import AmortizationCalculator from "@/components/tools/AmortizationCalculator";
-import { absoluteUrl, seoPath, site } from "@/lib/site";
+import { absoluteUrl, author, seoPath, site } from "@/lib/site";
+import { LAST_UPDATED } from "@/components/StaticPage";
+
+const relatedCalcs = [
+  {
+    href: "/debt-payoff-calculator/",
+    title: "Debt Payoff Calculator",
+    text: "Juggling several debts at once? Compare avalanche and snowball across all of them.",
+  },
+  {
+    href: "/credit-card-payoff-calculator/",
+    title: "Credit Card Payoff Calculator",
+    text: "Focused on just your credit cards, with the same payoff-strategy comparison.",
+  },
+];
 
 const TITLE = "Amortization Calculator – Free Loan Payment Schedule";
 const DESCRIPTION =
@@ -50,11 +64,28 @@ export default function AmortizationCalculatorPage() {
       <div className="border-b border-line bg-gradient-to-b from-brand-50/60 to-white">
         <div className="container-page pt-6 pb-8">
           <Breadcrumbs items={[{ name: "Home", href: "/" }, { name: "Amortization Calculator", href: PATH }]} />
-          <h1 className="mt-4 text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">Amortization Calculator</h1>
+          <div className="mt-4 flex items-start gap-3">
+            <span className="hidden size-11 shrink-0 place-items-center rounded-xl bg-brand-600 text-white sm:grid">
+              <HouseIcon width={22} height={22} />
+            </span>
+            <div>
+              <h1 className="text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">Amortization Calculator</h1>
+              <p className="mt-1 text-xs text-muted">
+                By {author.name}, {author.jobTitle} · Last updated {LAST_UPDATED}
+              </p>
+            </div>
+          </div>
           <p className="mt-3 max-w-3xl text-base leading-relaxed text-muted sm:text-lg">
             Enter your loan amount, interest rate and term to see your monthly payment, total interest, and a full
             year-by-year payment schedule — free and in your browser.
           </p>
+          <div className="mt-4 max-w-3xl">
+            <QuickAnswer>
+              An amortization calculator shows the fixed monthly payment for a loan, and breaks down how much of each
+              year&apos;s payments goes to interest versus principal, based on your loan amount, interest rate and
+              term. It works for any fixed-rate installment loan — mortgage, auto, personal or student loan.
+            </QuickAnswer>
+          </div>
         </div>
       </div>
 
@@ -122,6 +153,13 @@ export default function AmortizationCalculatorPage() {
           <Ad placement="tool-bottom" className="mt-10" />
         </article>
 
+        <section aria-labelledby="related" className="mx-auto mt-10 max-w-3xl">
+          <h2 id="related" className="mb-4 text-xl font-bold tracking-tight text-ink">
+            More calculators
+          </h2>
+          <RelatedCalculators items={relatedCalcs} />
+        </section>
+
         <p className="mt-10 rounded-2xl border border-line bg-surface px-5 py-4 text-center text-sm text-muted">
           Need an SEO specialist or SEO expert for your website?{" "}
           <Link href={seoPath} className="font-semibold text-brand-700 hover:underline">
@@ -167,6 +205,8 @@ export default function AmortizationCalculatorPage() {
           featureList: facts,
           offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
           publisher: { "@id": `${site.url}/#organization` },
+          author: { "@type": "Person", name: author.name, jobTitle: author.jobTitle, sameAs: author.sameAs },
+          dateModified: "2026-12-18",
         }}
       />
     </>

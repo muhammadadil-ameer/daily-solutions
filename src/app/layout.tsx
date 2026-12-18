@@ -13,7 +13,7 @@ const adsenseClient = "ca-pub-2235440105254747";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  title: { default: `Free Online Tools – ${site.name}`, template: `%s | ${site.name}` },
+  title: { default: `Free Debt & Loan Calculators – ${site.name}`, template: `%s | ${site.name}` },
   description: site.description,
   applicationName: site.name,
   openGraph: { type: "website", siteName: site.name, locale: "en_US" },

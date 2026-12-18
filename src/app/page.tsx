@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { FaqList, SectionHeading } from "@/components/Blocks";
+import { FaqList, RelatedCalculators, SectionHeading } from "@/components/Blocks";
 import { ArrowRight, BoltIcon, CheckIcon, GiftIcon, ShieldIcon, SparkIcon, UserOffIcon } from "@/components/Icons";
 import { site } from "@/lib/site";
 
@@ -43,10 +43,10 @@ const benefits = [
 ];
 
 const homeFaqs = [
-  { q: "Is the debt payoff calculator free?", a: "Yes. The calculator is completely free to use, with no signup and no limit on how many times you run it." },
-  { q: "Avalanche or snowball — which is better?", a: "Avalanche (highest interest rate first) usually saves the most money in total interest. Snowball (smallest balance first) pays off individual debts sooner, which keeps many people more motivated. The calculator shows both so you can compare the real numbers for your own debts." },
-  { q: "Is my financial information stored anywhere?", a: "No. All calculations run in your browser using JavaScript. Nothing you enter is uploaded, saved or sent to any server." },
-  { q: "How many debts can I add?", a: "You can add up to 10 debts — credit cards, car loans, student loans or personal loans — in a single plan." },
+  { q: "Are these calculators free?", a: "Yes. All three calculators — Debt Payoff, Credit Card Payoff and Amortization — are completely free to use, with no signup and no limit on how many times you run them." },
+  { q: "Which calculator should I use?", a: "Use the Debt Payoff Calculator if you're juggling several debts (cards and loans together) and want to compare payoff strategies. Use the Credit Card Payoff Calculator if you're focused on just your cards. Use the Amortization Calculator for a single fixed-rate loan, like a mortgage or auto loan, when you want the full payment schedule." },
+  { q: "Is my financial information stored anywhere?", a: "No. All calculations run in your browser using JavaScript. Nothing you enter into any of the calculators is uploaded, saved or sent to any server." },
+  { q: "Avalanche or snowball — which is better?", a: "Avalanche (highest interest rate first) usually saves the most money in total interest. Snowball (smallest balance first) pays off individual debts sooner, which keeps many people more motivated. The Debt Payoff and Credit Card Payoff calculators show both so you can compare the real numbers for your own debts." },
 ];
 
 export default function Home() {
@@ -75,22 +75,7 @@ export default function Home() {
       <div className="container-page space-y-20 pt-16">
         <section aria-labelledby="calculators">
           <SectionHeading id="calculators" title="Our Calculators" />
-          <ul className="grid gap-4 sm:grid-cols-3">
-            {calculators.map((c) => (
-              <li key={c.href}>
-                <Link
-                  href={c.href}
-                  className="card group flex h-full flex-col p-5 transition hover:-translate-y-0.5 hover:border-brand-200 hover:shadow-[0_8px_24px_-12px_rgba(37,99,235,0.25)]"
-                >
-                  <span className="font-semibold text-ink">{c.title}</span>
-                  <span className="mt-1 flex-1 text-sm leading-relaxed text-muted">{c.text}</span>
-                  <span className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-brand-700">
-                    Open calculator <ArrowRight width={16} height={16} className="transition group-hover:translate-x-0.5" />
-                  </span>
-                </Link>
-              </li>
-            ))}
-          </ul>
+          <RelatedCalculators items={calculators} />
         </section>
 
         <section aria-labelledby="how">
@@ -110,7 +95,7 @@ export default function Home() {
         </section>
 
         <section aria-labelledby="why">
-          <SectionHeading id="why" title="Why Use This Calculator?" />
+          <SectionHeading id="why" title="Why Use These Calculators?" />
           <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {benefits.map((b) => (
               <li key={b.title} className="flex gap-4 rounded-2xl bg-surface p-5">

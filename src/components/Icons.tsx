@@ -141,4 +141,24 @@ export const TrashIcon = (p: P) => (
     <path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13" />
   </Svg>
 );
+export const CardIcon = (p: P) => (
+  <Svg {...p}>
+    <rect x="2.5" y="5" width="19" height="14" rx="2.5" />
+    <path d="M2.5 10h19" />
+    <path d="M6 15h5" />
+  </Svg>
+);
+export const HouseIcon = (p: P) => (
+  <Svg {...p}>
+    <path d="M4 10.5 12 4l8 6.5" />
+    <path d="M6 9v10h12V9" />
+    <path d="M10 19v-6h4v6" />
+  </Svg>
+);
+export const AvalancheIcon = (p: P) => (
+  <Svg {...p}>
+    <path d="M3 17h18" />
+    <path d="m5 17 4-9 3 5 2-3 5 7" />
+  </Svg>
+);
 

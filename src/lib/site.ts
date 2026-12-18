@@ -20,6 +20,13 @@ export const site = {
 /** "Hire an SEO expert" page, linked from every tool page and the footer. */
 export const seoPath = "/seo-services/";
 
+/** E-E-A-T byline/schema author for the calculators: same person as /seo-services/. */
+export const author = {
+  name: "Muhammad Adil",
+  jobTitle: "SEO Specialist",
+  sameAs: "https://www.linkedin.com/in/muhammad-adil-seo/",
+};
+
 export function absoluteUrl(path: string) {
   return `${site.url}${path.startsWith("/") ? path : `/${path}`}`;
 }

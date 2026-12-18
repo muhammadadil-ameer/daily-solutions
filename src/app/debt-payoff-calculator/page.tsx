@@ -1,10 +1,24 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Ad } from "@/components/Ad";
-import { Breadcrumbs, FaqList, JsonLd } from "@/components/Blocks";
-import { CheckIcon } from "@/components/Icons";
+import { Breadcrumbs, FaqList, JsonLd, QuickAnswer, RelatedCalculators } from "@/components/Blocks";
+import { AvalancheIcon, CheckIcon } from "@/components/Icons";
 import DebtPayoffCalculator from "@/components/tools/DebtPayoffCalculator";
-import { absoluteUrl, seoPath, site } from "@/lib/site";
+import { absoluteUrl, author, seoPath, site } from "@/lib/site";
+import { LAST_UPDATED } from "@/components/StaticPage";
+
+const relatedCalcs = [
+  {
+    href: "/credit-card-payoff-calculator/",
+    title: "Credit Card Payoff Calculator",
+    text: "Focused on just your credit cards, with the same avalanche vs. snowball comparison.",
+  },
+  {
+    href: "/amortization-calculator/",
+    title: "Amortization Calculator",
+    text: "For a single fixed-rate loan — mortgage, auto or personal — get the full payment schedule.",
+  },
+];
 
 const TITLE = "Debt Payoff Calculator – Avalanche vs. Snowball, Free";
 const DESCRIPTION =
@@ -54,11 +68,29 @@ export default function DebtPayoffCalculatorPage() {
       <div className="border-b border-line bg-gradient-to-b from-brand-50/60 to-white">
         <div className="container-page pt-6 pb-8">
           <Breadcrumbs items={[{ name: "Home", href: "/" }, { name: "Debt Payoff Calculator", href: PATH }]} />
-          <h1 className="mt-4 text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">Debt Payoff Calculator</h1>
+          <div className="mt-4 flex items-start gap-3">
+            <span className="hidden size-11 shrink-0 place-items-center rounded-xl bg-brand-600 text-white sm:grid">
+              <AvalancheIcon width={22} height={22} />
+            </span>
+            <div>
+              <h1 className="text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">Debt Payoff Calculator</h1>
+              <p className="mt-1 text-xs text-muted">
+                By {author.name}, {author.jobTitle} · Last updated {LAST_UPDATED}
+              </p>
+            </div>
+          </div>
           <p className="mt-3 max-w-3xl text-base leading-relaxed text-muted sm:text-lg">
             Add your credit cards and loans, pick avalanche or snowball, and see exactly when you&apos;ll be debt-free and
             how much interest you&apos;ll pay — compared side by side, free and in your browser.
           </p>
+          <div className="mt-4 max-w-3xl">
+            <QuickAnswer>
+              A debt payoff calculator shows exactly how many months it will take to clear a group of debts, and how
+              much interest you&apos;ll pay, under two common strategies: debt avalanche (paying the highest-interest
+              debt first, to minimize total interest) and debt snowball (paying the smallest balance first, to clear
+              individual debts faster). Enter your debts below to see both for your own numbers.
+            </QuickAnswer>
+          </div>
         </div>
       </div>
 
@@ -127,6 +159,13 @@ export default function DebtPayoffCalculatorPage() {
           <Ad placement="tool-bottom" className="mt-10" />
         </article>
 
+        <section aria-labelledby="related" className="mx-auto mt-10 max-w-3xl">
+          <h2 id="related" className="mb-4 text-xl font-bold tracking-tight text-ink">
+            More calculators
+          </h2>
+          <RelatedCalculators items={relatedCalcs} />
+        </section>
+
         <p className="mt-10 rounded-2xl border border-line bg-surface px-5 py-4 text-center text-sm text-muted">
           Need an SEO specialist or SEO expert for your website?{" "}
           <Link href={seoPath} className="font-semibold text-brand-700 hover:underline">
@@ -173,6 +212,8 @@ export default function DebtPayoffCalculatorPage() {
           featureList: facts,
           offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
           publisher: { "@id": `${site.url}/#organization` },
+          author: { "@type": "Person", name: author.name, jobTitle: author.jobTitle, sameAs: author.sameAs },
+          dateModified: "2026-12-18",
         }}
       />
     </>

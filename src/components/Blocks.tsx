@@ -1,7 +1,8 @@
 import Link from "next/link";
+import type { ReactNode } from "react";
 import { absoluteUrl } from "@/lib/site";
 import type { Faq } from "@/lib/types";
-import { ChevronDown } from "./Icons";
+import { ArrowRight, ChevronDown } from "./Icons";
 
 export function JsonLd({ data }: { data: object }) {
   return (
@@ -83,6 +84,48 @@ export function FaqList({ faqs, withSchema = true }: { faqs: Faq[]; withSchema?:
         />
       )}
     </>
+  );
+}
+
+/**
+ * A short, standalone, quotable answer placed right under the H1. This is the single highest-
+ * leverage thing a page can do for AI Overviews / ChatGPT / Perplexity-style answer engines,
+ * which tend to lift a clear, self-contained paragraph like this almost verbatim.
+ */
+export function QuickAnswer({ children }: { children: ReactNode }) {
+  return (
+    <div className="rounded-2xl border border-brand-100 bg-brand-50/70 px-5 py-4 text-sm leading-relaxed text-ink sm:text-base">
+      <span className="mr-1.5 font-semibold text-brand-700">Quick answer:</span>
+      {children}
+    </div>
+  );
+}
+
+export interface RelatedCalc {
+  href: string;
+  title: string;
+  text: string;
+}
+
+/** Cross-links between the three calculators, so link equity and users flow between all of them. */
+export function RelatedCalculators({ items }: { items: RelatedCalc[] }) {
+  return (
+    <ul className="not-prose grid gap-4 sm:grid-cols-2">
+      {items.map((c) => (
+        <li key={c.href}>
+          <Link
+            href={c.href}
+            className="card group flex h-full flex-col p-5 transition hover:-translate-y-0.5 hover:border-brand-200 hover:shadow-[0_8px_24px_-12px_rgba(37,99,235,0.25)]"
+          >
+            <span className="font-semibold text-ink">{c.title}</span>
+            <span className="mt-1 flex-1 text-sm leading-relaxed text-muted">{c.text}</span>
+            <span className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-brand-700">
+              Open calculator <ArrowRight width={16} height={16} className="transition group-hover:translate-x-0.5" />
+            </span>
+          </Link>
+        </li>
+      ))}
+    </ul>
   );
 }
 
