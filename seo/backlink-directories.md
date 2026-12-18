@@ -143,3 +143,27 @@ profile https://producthunt.com/@..., product submitted for review")
 - 2026-12-17: Blogger.com — signed in with Google (muhammadadilameer5), used Muhammad's existing "Muhammad Adil SEO" blog, published a new genuine post with a natural dofollow link to dailysolution.org (verified no rel=nofollow in HTML view). Live at https://muhammad-adil-seo.blogspot.com/
 - 2026-12-17: Substack.com — created a new free publication (muhammadadil839677.substack.com) via email sign-up + Gmail magic-link confirmation, published a genuine post with a natural dofollow link to dailysolution.org (verified rel attribute is null via JS). Skipped social-bookmarking sites this round (Pearltrees/Scoop.it have adult-content keyword pollution, Flipboard traffic is dead, Diigo traffic too low) — see "Social bookmarking sites" note above. Live at https://muhammadadil839677.substack.com/p/how-to-pick-the-right-free-online
 - 2026-12-18: Per Muhammad's request, added outbound dofollow anchor-text links to https://payoffplan-debt-calculator.vercel.app/ (another of his own sites) in two places: (1) a new "More Free Calculators" section near the end of the dailysolution.org homepage (src/app/page.tsx, anchor text "Debt Payoff Plan Calculator", committed+pushed, commit 088b455), and (2) inside the existing Blogger post "5 Free Online Tools Every Blogger and Marketer Should Bookmark in 2026" on muhammad-adil-seo.blogspot.com — added one sentence under the "Everyday calculators" point with the same anchor text, edited directly in HTML view, verified live with no rel=nofollow via JS.
+
+## Google Search Console support outreach (2026-12-18)
+
+Muhammad asked to find any GSC "helpline" and message them about the indexing issue.
+Researched: Google Search Console has NO phone/email helpline — it's a free product with
+zero private 1:1 support. Confirmed (via GSC's own Help panel + support.google.com docs)
+only two real channels exist:
+1. "Report an Indexing Issue" private form — Google's own text says this is ONLY for
+   confirmed Google-side bugs, explicitly "indexing is never guaranteed and cannot be
+   expedited through this form." Our issue (thin/duplicate content, not a bug) likely
+   doesn't qualify and would probably be ignored.
+2. Google Search Central Help Community — a PUBLIC forum where real Googlers/SEO experts
+   reply, typically within 24 hours. This is the realistic "ask Google for help" channel.
+Flagged the public-vs-private distinction to Muhammad before acting (he wasn't necessarily
+expecting a public post); he chose the Help Community route.
+
+Posted (as muhammadadilameer5@gmail.com, public display name "Muhammad Adil 3135"):
+Thread "94 of 98 pages not indexed despite content-quality fixes" in the Crawling, Indexing
+and Ranking category. Described the exact Page indexing report breakdown (55 pages
+"Crawled - currently not indexed" with failed validation, 34 "Discovered - currently not
+indexed", 5 duplicate-canonical), everything already tried (rewrote 12 near-duplicate pages,
+removed thin/duplicate content on calculator pages, removed a stray noindex header on the
+vercel.app host, resubmitted sitemap + requested indexing), and asked 3 specific questions.
+Thread live at: https://support.google.com/webmasters/thread/481824338
