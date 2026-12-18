@@ -206,10 +206,24 @@ dead page. Commit 66e67a2. Both commits built clean (`npm run build`) and lint-c
 pushing; live site verified afterward (homepage H1 "Pay Off Your Debt Faster", calculator
 page renders the full form).
 
-**Not yet done / next steps**: request indexing for `/debt-payoff-calculator/` and the
-updated homepage in GSC (the old URL Inspection → Request Indexing flow); watch the GSC
-Page Indexing report over the next 1-2 weeks to see whether the new page gets indexed faster
-than the old ones did, which is the actual test of the Community expert's diagnosis; consider
-building the Amortization Calculator or Credit Card Payoff Calculator next if this one
-indexes and ranks well (both were strong candidates in the research above but weren't built
-this round, per Muhammad's choice to ship one tool first).
+**Update (2026-12-18, same day)**: Muhammad clarified the original ask was for the **top 3**
+calculators (high RPM, low competition, fast-indexing, English-market), not just one. Built
+the other two from the same Ubersuggest research shortlist:
+- **Amortization Calculator** (`/amortization-calculator/`) — standard fixed-rate loan
+  amortization (`src/lib/amortization.ts`), monthly payment/total interest/year-by-year
+  schedule, optional extra payment. vol 301,000, competition 0.05 (very low), CPC $1.77.
+  Verified math against the known $300k/6%/30yr mortgage payment ($1,798.65/mo).
+- **Credit Card Payoff Calculator** (`/credit-card-payoff-calculator/`) — reuses the
+  existing debt-payoff simulation engine (`src/lib/debt.ts`) with credit-card-specific
+  copy/labels to target that keyword directly, no logic duplication. vol 27,100,
+  competition 0.22, CPC $3.50.
+
+Wired all 3 into nav, footer, a new "Our Calculators" homepage section, sitemap, and
+`llms.txt`; updated about/privacy/terms/disclaimer pages from singular "the calculator" to
+plural "our calculators". Commit 744c212. Built clean, lint-clean, verified live (homepage
+shows all 3 cards, amortization-calculator page renders its form correctly).
+
+**Not yet done / next steps**: request indexing for all 3 tool pages + the homepage in GSC
+(URL Inspection → Request Indexing); watch the GSC Page Indexing report over the next 1-2
+weeks to see whether these new pages get indexed faster than the old ~90 tools did, which is
+the real test of the Community expert's niche-saturation diagnosis.
