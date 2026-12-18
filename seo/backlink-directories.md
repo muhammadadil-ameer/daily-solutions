@@ -223,6 +223,41 @@ Wired all 3 into nav, footer, a new "Our Calculators" homepage section, sitemap,
 plural "our calculators". Commit 744c212. Built clean, lint-clean, verified live (homepage
 shows all 3 cards, amortization-calculator page renders its form correctly).
 
+**Update (2026-12-18, same day again)**: Muhammad asked for 4 more things across all 3
+calculator pages: unique content (no duplication), content that can rank in AI engines/AI
+Overview (not just classic Google SERPs), full interlinking between pages, and attractive
+per-page design, plus meta data. Done:
+- **Uniqueness check**: read all 3 pages side by side — facts lists, FAQs, and the two
+  explanatory H2 sections on each page are genuinely distinct content (different numbers,
+  different angles), not reworded copies of each other. Only shared text is UI chrome
+  (disclaimer box wording, CTA footer line), which search engines treat as boilerplate, not
+  duplicate content.
+- **AEO / AI Overview optimization**: added a "Quick answer" callout (new `QuickAnswer`
+  component in Blocks.tsx) right under each H1 — a short, self-contained, quotable
+  definition, which is the main thing answer engines (Google AI Overview, ChatGPT,
+  Perplexity) lift directly. FAQPage JSON-LD was already present on every page (via the
+  existing FaqList component); added Person `author` (Muhammad Adil, SEO Specialist, with
+  LinkedIn `sameAs`) + `dateModified` to each page's WebApplication schema, and a visible
+  "By Muhammad Adil, SEO Specialist · Last updated ..." byline under each H1, for E-E-A-T.
+- **Interlinking**: new `RelatedCalculators` component (Blocks.tsx) adds a "More calculators"
+  section near the bottom of all 3 tool pages, each linking to the other two — full mesh
+  instead of the one-way links that existed before (only credit-card and amortization linked
+  to debt-payoff; debt-payoff linked to neither). Homepage's "Our Calculators" section reuses
+  the same component.
+- **Design**: added a distinct colored icon badge per calculator hero (avalanche-chart icon
+  for Debt Payoff, credit-card icon for Credit Card Payoff, house icon for Amortization — 2
+  new icons added to Icons.tsx) so the 3 pages read as distinct tools, not 3 copies of one
+  template.
+- **Metadata**: also fixed 2 stale leftovers from the tool-removal pivot — `layout.tsx`'s
+  default page title still said "Free Online Tools" (now "Free Debt & Loan Calculators"),
+  and the footer copyright line still said "Free online tools for everyday problems" (now
+  "Free debt and loan calculators").
+
+Commits: 73186e4 (main interlink/AEO/design pass), plus a small follow-up fixing the footer
+tagline and an `llms.txt` line. Built clean, lint-clean, verified live (Quick answer + byline
++ More calculators section all confirmed rendering on the Debt Payoff Calculator page;
+homepage title and footer text confirmed updated).
+
 **Not yet done / next steps**: request indexing for all 3 tool pages + the homepage in GSC
 (URL Inspection → Request Indexing); watch the GSC Page Indexing report over the next 1-2
 weeks to see whether these new pages get indexed faster than the old ~90 tools did, which is
