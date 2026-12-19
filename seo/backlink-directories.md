@@ -262,3 +262,38 @@ homepage title and footer text confirmed updated).
 (URL Inspection → Request Indexing); watch the GSC Page Indexing report over the next 1-2
 weeks to see whether these new pages get indexed faster than the old ~90 tools did, which is
 the real test of the Community expert's niche-saturation diagnosis.
+
+## Update (2026-12-19): GSC indexing check + Request Indexing submitted
+
+Checked Google Search Console (muhammadadilameer5@gmail.com account, property
+`https://dailysolution.org/` — note: it's a URL-prefix property, not the `sc-domain:` one;
+had to pick it from the property-switcher dropdown, not a direct resource_id link).
+
+**Page Indexing report** (Overview/Pages) still shows the old, stale numbers — 94 not
+indexed / 4 indexed — because that report lags; it hasn't re-crawled since the pivot yet.
+Ignore that chart for now; it will update over the next days/weeks as Google recrawls.
+
+**Per-URL check via URL Inspection** (live, real-time):
+- `/` (homepage) — already **indexed** ("URL is on Google"). Since the homepage content
+  changed significantly in the pivot, submitted **Request Indexing** anyway to get the new
+  content recrawled faster. Request accepted ("Indexing requested" — added to priority
+  crawl queue).
+- `/debt-payoff-calculator/` — **not indexed**, "URL is unknown to Google" (never crawled
+  yet). Submitted **Request Indexing** — accepted.
+- `/credit-card-payoff-calculator/` — same: **unknown to Google**. Submitted **Request
+  Indexing** — accepted.
+- `/amortization-calculator/` — same: **unknown to Google**. Submitted **Request Indexing**
+  — accepted.
+
+**Sitemap check**: `/sitemap.xml` is submitted and was last read **today (Dec 19, 2026)**,
+status "Success", 11 pages discovered — so the sitemap itself is current and Google is
+already pulling it regularly. The 3 new tool pages are in it.
+
+All 4 target URLs are now in Google's priority crawl queue. Per Google's own guidance,
+resubmitting the same URL again won't change its queue position, so there's nothing more to
+submit right now — just wait for the crawl.
+
+**Next step**: check the GSC Page Indexing report again in 3-7 days to see whether the 3
+calculator pages (and the refreshed homepage) get indexed, and how fast, compared to how
+long the old ~90 tool pages took. This is the direct test of whether the niche-saturation
+pivot worked.
