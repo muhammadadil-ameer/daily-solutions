@@ -351,3 +351,32 @@ account via "Sign in with Google" — site was already registered there from bef
 **Still to do**: write 2-3 topical-depth guide articles that interlink with the calculators,
 and find genuine (non-spammy) backlink/community opportunities (relevant subreddits, Quora,
 forums) — both now in progress.
+
+## Update (2026-12-21, same day): Published 3 guide articles + submitted for indexing
+
+Published 3 new topical-depth guide pages, each with unique ~900-1100 word original content,
+Quick Answer callout, FAQ (with FAQPage schema), Article schema (with author/dateModified),
+and full interlinking to/from the relevant calculator(s):
+- /debt-avalanche-vs-snowball/ — links to Debt Payoff + Credit Card Payoff calculators
+- /how-credit-card-interest-works/ — links to Credit Card Payoff calculator + the avalanche
+  vs. snowball guide
+- /how-amortization-works/ — links to Amortization calculator + Debt Payoff calculator
+
+Added a "Guides" section to the homepage and a "Guides" column to the footer (5-column
+layout now) so the guides are discoverable from every page, not just linked from the
+calculators. Added all 3 to sitemap.ts. Build clean, lint clean, verified all 3 live via
+WebFetch (H1, Quick Answer, FAQ, and calculator links all confirmed present) plus the
+homepage's new Guides section. Commit dee7f78.
+
+Submitted all 3 new guide URLs for indexing in both GSC and Bing Webmaster Tools (same
+muhammadadilameer5@gmail.com account): all 6 requests ("Indexing requested" in GSC,
+"Request indexing" submitted in Bing) went through successfully.
+
+**Why**: this directly targets the authority/topical-depth gap both GSC and Bing flagged —
+3 isolated calculator pages read as thin to search engines; 3 interlinked explainer guides
+make the site look like an actual small finance resource, which is one of the few
+site-side levers available while real backlinks and traffic build up over time.
+
+**Still open**: genuine backlink/community-traffic opportunities (relevant subreddits,
+Quora, forums) — drafts to be prepared for the user's review before any posting, since
+posting under the user's identity needs their own judgment and approval.
