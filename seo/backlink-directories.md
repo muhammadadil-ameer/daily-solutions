@@ -406,3 +406,28 @@ more answers that naturally include a link to the relevant guide/calculator page
 it genuinely helps the answer. (A scheduled task for this follow-up was attempted but
 blocked by the platform's automation policy for scheduled-task creation; the follow-up will
 need to happen in a future conversation turn instead.)
+
+## Update (2026-12-21, later same day): Indexing status checkpoint + directory note
+
+**GSC "Page indexing" overview (property: https://dailysolution.org/)**: 4 pages indexed
+(homepage + 3 leftover old URLs: /pdf-tools/, /webp-to-pdf/, /privacy/), 97 not indexed
+(61 "Crawled - currently not indexed", 34 "Discovered - currently not indexed", 2 duplicate-
+canonical). None of the 3 calculators or 3 new guide articles are indexed yet, but all are
+now in the "Crawled - currently not indexed" bucket (confirmed individually for
+/debt-payoff-calculator/ and /debt-avalanche-vs-snowball/, both moved from "Discovered" to
+"Crawled - currently not indexed" within ~1 day of publishing + manual indexing request) —
+this is the expected next stage, not a regression; next stage is full indexing once
+authority signals build up.
+
+**Directory note**: evaluated a "free tool directory" (fazier.com/launches/toollisted) found
+via search — rejected it. It's a low-trust meta-directory page surrounded by unrelated,
+sketchy-looking listings (crypto/virtual-card-for-ads products etc.); a backlink from a
+page like that risks looking like a low-quality/spam signal rather than helping authority.
+Will only pursue directories/backlink sources with clear topical relevance and real domain
+trust (Bing/GSC-style legitimate tool directories, personal-finance-relevant sites,
+genuine community engagement) per the "quality over quantity" authority-building plan.
+
+**Standing priority (per user, 2026-12-21)**: all future work on this site is to focus
+entirely on solving the indexing problem until the 3 calculators (and their supporting
+guides) are indexed and bringing organic traffic. Non-indexing work (cosmetic changes,
+unrelated features) is deprioritized until this is resolved.
