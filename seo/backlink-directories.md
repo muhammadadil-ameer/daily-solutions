@@ -322,3 +322,32 @@ index pages in a crowded vertical.
 being read, the gate is authority/trust, not crawl access. The real next steps are backlink
 building, real traffic/engagement, and (optionally) more supporting content to build topical
 depth, discussed with the user on 2026-12-21.
+
+## Update (2026-12-21): Bing Webmaster Tools — confirmed set up, requested indexing
+
+User asked for a real, durable fix to the indexing problem (not just repeated Request
+Indexing clicks). Explained the real diagnosis (Google: pages are "Crawled - currently not
+indexed" — a trust/authority gate, not a technical error — same root cause as the earlier
+niche-saturation finding) and agreed next steps: (1) Bing Webmaster Tools, (2) topical-depth
+guide articles, (3) genuine backlink/community-traffic opportunities. User also floated
+abandoning the site for a brand-new domain/niche — talked through why that doesn't solve
+anything (new domain = same authority-building problem, plus costs money, which breaks the
+no-paid-anything rule) and why "zero competition + high RPM" is a contradiction; user agreed
+to stay on dailysolution.org and build authority instead.
+
+Checked Bing Webmaster Tools (signed in with the same muhammadadilameer5@gmail.com Google
+account via "Sign in with Google" — site was already registered there from before):
+- Bing's own Top Recommendation says the same thing as the Google diagnosis: "Your site does
+  not have enough inbound links from high quality domains." Independent confirmation of the
+  authority gap from a second search engine.
+- Sitemap already submitted and successfully crawled (11 URLs, last crawl Dec 19).
+- IndexNow is already active and auto-submitting pages (Next.js/Vercel integration) — the
+  homepage and all 3 calculators were auto-pushed via IndexNow today at 12:17, no setup
+  needed.
+- Manually ran URL Inspection + "Request indexing" in Bing for all 3 calculator pages
+  (debt-payoff, credit-card-payoff, amortization) — all were "Discovered but not crawled";
+  all 3 indexing requests submitted successfully, well within the 100 URLs/day quota.
+
+**Still to do**: write 2-3 topical-depth guide articles that interlink with the calculators,
+and find genuine (non-spammy) backlink/community opportunities (relevant subreddits, Quora,
+forums) — both now in progress.
