@@ -431,3 +431,30 @@ genuine community engagement) per the "quality over quantity" authority-building
 entirely on solving the indexing problem until the 3 calculators (and their supporting
 guides) are indexed and bringing organic traffic. Non-indexing work (cosmetic changes,
 unrelated features) is deprioritized until this is resolved.
+
+## Update (2026-12-21, later same day): 2 more Quora answers + guest-post opportunity found
+
+**Quora**: posted 2 more genuine, no-link answers (account now has 4 total non-promotional
+answers, still in the "build history before adding links" phase):
+3. "How do I figure out how fast I can pay off my mortgage with extra payments?" — answered
+   with amortization-calculator-first approach, no link.
+4. "What is the impact of making only the minimum payment on a credit card balance?..." —
+   answered with a concrete $5,000/22% APR example, no link.
+
+**Guest-post research (user asked for sites with real blog-posting + dofollow links)**:
+Found a genuinely good match: **debtpayoffplanner.com/guest-articles/** — a 1M+ download
+debt-payoff app's official guest article program. Confirmed: allows 2 dofollow links per
+article (one in the author box to our site, one at the end to a specific resource like our
+Debt Payoff Calculator or Debt Avalanche vs. Snowball guide). Free, no payment, genuinely
+editorial (not spammy) — fits all standing rules. Requires a pre-approval pitch email to
+articles@debtpayoffplanner.com with a proposed title + abstract before writing, and content
+must target their app users (motivation/accountability/pitfall topics), not be SEO-first.
+
+Other sites surfaced in research (Credit.com, CuraDebt, ModestMoney, etc.) were lower
+priority: Credit.com needs a pitch + 2-week editorial wait with no guaranteed dofollow;
+CuraDebt explicitly wants "credentialed financial pros"; several "guest post" roundup pages
+found were themselves SEO listicles, not real target sites — skipped.
+
+**Next step**: draft and send a pre-approval pitch email to articles@debtpayoffplanner.com
+(pending user's go-ahead to send, per the standing rule that sending any message on the
+user's behalf needs explicit confirmation each time).
