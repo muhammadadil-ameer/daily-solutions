@@ -297,3 +297,28 @@ submit right now — just wait for the crawl.
 calculator pages (and the refreshed homepage) get indexed, and how fast, compared to how
 long the old ~90 tool pages took. This is the direct test of whether the niche-saturation
 pivot worked.
+
+## Update (2026-12-21): Indexing status re-check — real diagnosis found
+
+Re-checked all 3 calculator pages in GSC (muhammadadilameer5@gmail.com). Status changed
+from "unknown to Google" (Dec 19) to **"Crawled - currently not indexed"** for all 3:
+- /debt-payoff-calculator/
+- /credit-card-payoff-calculator/
+- /amortization-calculator/
+
+This is meaningful: Google *did* crawl all 3 pages (discovery/crawl budget is no longer the
+blocker), but is choosing not to add them to the index. "Crawled - currently not indexed" is
+Google's own quality/confidence gate, not a technical error — it almost always means Google's
+algorithms read the page and judged it not valuable/differentiated enough yet, usually because
+of near-zero domain authority + zero backlinks in a very competitive, already-saturated
+keyword space (debt payoff / credit card payoff / amortization calculators are dominated by
+NerdWallet, Bankrate, Calculator.net, CalculatorSoup, Credit Karma, etc.). This confirms and
+sharpens the GSC Community expert's original "niche saturation" diagnosis from before the
+pivot: it's not enough to have a unique, well-built page — a brand-new domain also needs
+external trust signals (backlinks, real referral traffic, topical depth) before Google will
+index pages in a crowded vertical.
+
+**Conclusion**: clicking Request Indexing again will not fix this — the pages are already
+being read, the gate is authority/trust, not crawl access. The real next steps are backlink
+building, real traffic/engagement, and (optionally) more supporting content to build topical
+depth, discussed with the user on 2026-12-21.
