@@ -29,6 +29,27 @@ const calculators = [
   },
 ];
 
+const guides = [
+  {
+    href: "/debt-avalanche-vs-snowball/",
+    title: "Debt Avalanche vs. Snowball",
+    text: "A plain-English comparison of both payoff methods, with a worked example.",
+    cta: "Read guide",
+  },
+  {
+    href: "/how-credit-card-interest-works/",
+    title: "How Credit Card Interest Works",
+    text: "Why minimum payments barely move your balance, explained step by step.",
+    cta: "Read guide",
+  },
+  {
+    href: "/how-amortization-works/",
+    title: "How Loan Amortization Works",
+    text: "Why your payment stays the same every month but the interest/principal split doesn't.",
+    cta: "Read guide",
+  },
+];
+
 const steps = [
   { icon: CheckIcon, title: "Add your debts", text: "Enter each credit card or loan's balance, interest rate and minimum payment." },
   { icon: BoltIcon, title: "Pick a strategy", text: "Choose avalanche (highest interest first) or snowball (smallest balance first)." },
@@ -76,6 +97,15 @@ export default function Home() {
         <section aria-labelledby="calculators">
           <SectionHeading id="calculators" title="Our Calculators" />
           <RelatedCalculators items={calculators} />
+        </section>
+
+        <section aria-labelledby="guides">
+          <SectionHeading
+            id="guides"
+            title="Guides"
+            sub="Plain-English explainers behind the math, if you want to understand the why, not just the numbers."
+          />
+          <RelatedCalculators items={guides} />
         </section>
 
         <section aria-labelledby="how">

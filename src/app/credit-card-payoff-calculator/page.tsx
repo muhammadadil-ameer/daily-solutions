@@ -20,6 +20,21 @@ const relatedCalcs = [
   },
 ];
 
+const relatedGuides = [
+  {
+    href: "/how-credit-card-interest-works/",
+    title: "How Credit Card Interest Works",
+    text: "Why minimum payments barely move your balance, explained with a worked example.",
+    cta: "Read guide",
+  },
+  {
+    href: "/debt-avalanche-vs-snowball/",
+    title: "Debt Avalanche vs. Snowball",
+    text: "Have more than one card? Here's how to decide which to pay off first.",
+    cta: "Read guide",
+  },
+];
+
 const TITLE = "Credit Card Payoff Calculator – Free, See Your Debt-Free Date";
 const DESCRIPTION =
   "Free credit card payoff calculator. Enter your balance, APR and minimum payment to see exactly how many months until it's paid off and how much interest you'll pay.";
@@ -158,6 +173,13 @@ export default function CreditCardPayoffCalculatorPage() {
             More calculators
           </h2>
           <RelatedCalculators items={relatedCalcs} />
+        </section>
+
+        <section aria-labelledby="related-guides" className="mx-auto mt-10 max-w-3xl">
+          <h2 id="related-guides" className="mb-4 text-xl font-bold tracking-tight text-ink">
+            Learn more
+          </h2>
+          <RelatedCalculators items={relatedGuides} />
         </section>
 
         <p className="mt-10 rounded-2xl border border-line bg-surface px-5 py-4 text-center text-sm text-muted">

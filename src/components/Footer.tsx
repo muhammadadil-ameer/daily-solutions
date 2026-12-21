@@ -8,6 +8,12 @@ const calculators = [
   { href: "/amortization-calculator/", label: "Amortization Calculator" },
 ];
 
+const guides = [
+  { href: "/debt-avalanche-vs-snowball/", label: "Avalanche vs. Snowball" },
+  { href: "/how-credit-card-interest-works/", label: "How Credit Card Interest Works" },
+  { href: "/how-amortization-works/", label: "How Amortization Works" },
+];
+
 const company = [
   { href: "/about/", label: "About" },
   { href: "/contact/", label: "Contact" },
@@ -41,12 +47,13 @@ function Column({ title, links }: { title: string; links: { href: string; label:
 export function Footer() {
   return (
     <footer className="mt-20 border-t border-line bg-surface">
-      <div className="container-page grid gap-10 py-12 sm:grid-cols-2 lg:grid-cols-4">
-        <div>
+      <div className="container-page grid gap-10 py-12 sm:grid-cols-2 lg:grid-cols-5">
+        <div className="lg:col-span-1">
           <Logo />
           <p className="mt-3 max-w-xs text-sm leading-relaxed text-muted">{site.tagline}</p>
         </div>
         <Column title="Calculators" links={calculators} />
+        <Column title="Guides" links={guides} />
         <Column title="Company" links={company} />
         <Column title="Legal" links={legal} />
       </div>

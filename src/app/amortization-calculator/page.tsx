@@ -20,6 +20,15 @@ const relatedCalcs = [
   },
 ];
 
+const relatedGuides = [
+  {
+    href: "/how-amortization-works/",
+    title: "How Loan Amortization Works",
+    text: "Why your payment stays the same every month but the interest/principal split doesn't.",
+    cta: "Read guide",
+  },
+];
+
 const TITLE = "Amortization Calculator – Free Loan Payment Schedule";
 const DESCRIPTION =
   "Free amortization calculator. Enter your loan amount, interest rate and term to see your monthly payment, total interest, and a full year-by-year payment schedule.";
@@ -158,6 +167,13 @@ export default function AmortizationCalculatorPage() {
             More calculators
           </h2>
           <RelatedCalculators items={relatedCalcs} />
+        </section>
+
+        <section aria-labelledby="related-guides" className="mx-auto mt-10 max-w-3xl">
+          <h2 id="related-guides" className="mb-4 text-xl font-bold tracking-tight text-ink">
+            Learn more
+          </h2>
+          <RelatedCalculators items={relatedGuides} />
         </section>
 
         <p className="mt-10 rounded-2xl border border-line bg-surface px-5 py-4 text-center text-sm text-muted">

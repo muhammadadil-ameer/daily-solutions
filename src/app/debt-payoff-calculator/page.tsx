@@ -20,6 +20,15 @@ const relatedCalcs = [
   },
 ];
 
+const relatedGuides = [
+  {
+    href: "/debt-avalanche-vs-snowball/",
+    title: "Debt Avalanche vs. Snowball",
+    text: "A plain-English comparison of both methods, with a worked example, to help you choose.",
+    cta: "Read guide",
+  },
+];
+
 const TITLE = "Debt Payoff Calculator – Avalanche vs. Snowball, Free";
 const DESCRIPTION =
   "Free debt payoff calculator. Enter your credit cards and loans, compare the avalanche and snowball methods, and see exactly how many months until you're debt-free and how much interest you'll save.";
@@ -164,6 +173,13 @@ export default function DebtPayoffCalculatorPage() {
             More calculators
           </h2>
           <RelatedCalculators items={relatedCalcs} />
+        </section>
+
+        <section aria-labelledby="related-guides" className="mx-auto mt-10 max-w-3xl">
+          <h2 id="related-guides" className="mb-4 text-xl font-bold tracking-tight text-ink">
+            Learn more
+          </h2>
+          <RelatedCalculators items={relatedGuides} />
         </section>
 
         <p className="mt-10 rounded-2xl border border-line bg-surface px-5 py-4 text-center text-sm text-muted">

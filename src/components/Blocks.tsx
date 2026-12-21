@@ -105,9 +105,11 @@ export interface RelatedCalc {
   href: string;
   title: string;
   text: string;
+  /** Call-to-action label on the card; defaults to "Open calculator" for tool links. */
+  cta?: string;
 }
 
-/** Cross-links between the three calculators, so link equity and users flow between all of them. */
+/** Cross-links between the three calculators (or between calculators and guide articles), so link equity and users flow between all of them. */
 export function RelatedCalculators({ items }: { items: RelatedCalc[] }) {
   return (
     <ul className="not-prose grid gap-4 sm:grid-cols-2">
@@ -120,7 +122,8 @@ export function RelatedCalculators({ items }: { items: RelatedCalc[] }) {
             <span className="font-semibold text-ink">{c.title}</span>
             <span className="mt-1 flex-1 text-sm leading-relaxed text-muted">{c.text}</span>
             <span className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-brand-700">
-              Open calculator <ArrowRight width={16} height={16} className="transition group-hover:translate-x-0.5" />
+              {c.cta ?? "Open calculator"}{" "}
+              <ArrowRight width={16} height={16} className="transition group-hover:translate-x-0.5" />
             </span>
           </Link>
         </li>
