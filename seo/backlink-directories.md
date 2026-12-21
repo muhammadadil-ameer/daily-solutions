@@ -458,3 +458,13 @@ found were themselves SEO listicles, not real target sites — skipped.
 **Next step**: draft and send a pre-approval pitch email to articles@debtpayoffplanner.com
 (pending user's go-ahead to send, per the standing rule that sending any message on the
 user's behalf needs explicit confirmation each time).
+
+## Update (2026-12-21, later same day): Guest-post pitch sent
+
+Sent the pre-approval pitch email to articles@debtpayoffplanner.com from
+muhammadadilameer5@gmail.com (user approved the draft). Proposed title: "5 Quiet Habits That
+Reset Your Debt Payoff Progress (Without You Noticing)" - targets their "avoiding common
+pitfalls" / "accelerating payoff" app-user themes, not an SEO-first angle, per their
+guidelines. Awaiting their reply. If approved: write up to 3000 words, include 1 dofollow
+link in the author box (dailysolution.org) + 1 dofollow link at the end to a specific
+resource (likely /debt-payoff-calculator/ or /debt-avalanche-vs-snowball/).
